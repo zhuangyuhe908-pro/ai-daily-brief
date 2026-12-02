@@ -1,0 +1,32 @@
+name: Daily AI & Stock Brief
+
+on:
+  schedule:
+    # UTC 23:00 = 台灣時間 (UTC+8) 隔天早上 07:00
+    # 想改 08:00 就填 "0 0 * * *"；想改 06:30 就填 "30 22 * * *"
+    - cron: "0 23 * * *"
+  workflow_dispatch: # 允許你在 GitHub 網頁手動按按鈕立刻測試
+
+jobs:
+  run-brief:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run daily brief script
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DISCORD_WEBHOOK_STOCK: ${{ secrets.DISCORD_WEBHOOK_STOCK }}
+          DISCORD_WEBHOOK_AI: ${{ secrets.DISCORD_WEBHOOK_AI }}
+        run: python main.py
