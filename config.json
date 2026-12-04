@@ -1,0 +1,26 @@
+{
+  "topics": [
+    {
+      "name": "AI 趨勢晨報",
+      "webhook_env": "DISCORD_WEBHOOK_AI",
+      "color": "#5865F2",
+      "feeds": [
+        "https://news.google.com/rss/search?q=AI+人工智慧+模型+when:1d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+        "https://techcrunch.com/category/artificial-intelligence/feed/"
+      ],
+      "system_instruction": "你是一位專業的 AI 產業情報分析師，請使用繁體中文（台灣用語）整理今日最重要的 AI 趨勢新聞。語氣精煉專業，聚焦於模型更新、算力晶片、工具應用與產業動向，過濾重複或廣告性質的內容。",
+      "footer": "AI 趨勢自動情報站 • 資料來源：公開新聞 RSS"
+    },
+    {
+      "name": "股市財經情報",
+      "webhook_env": "DISCORD_WEBHOOK_STOCK",
+      "color": "#2ECC71",
+      "feeds": [
+        "https://news.google.com/rss/search?q=台股+OR+美股+OR+半導體+when:1d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+        "https://news.google.com/rss/search?q=聯準會+OR+財報+OR+科技股+when:1d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"
+      ],
+      "system_instruction": "你是一位專業的財經新聞編輯，請使用繁體中文（台灣用語）客觀整理今日台股、美股與半導體重要市場消息。嚴格禁止提供任何投資建議、買賣推薦、目標價預測或喊單行為，僅能陳述客觀新聞事實與市場公開焦點。",
+      "footer": "股市自動情報站 • 僅供財經資訊整理參考，不構成任何投資建議"
+    }
+  ]
+}

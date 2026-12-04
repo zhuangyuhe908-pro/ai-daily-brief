@@ -1,5 +1,32 @@
+import json
+import os
 import time
-from google.genai import errors
+from datetime import datetime, timezone, timedelta
+
+import feedparser
+import requests
+from dotenv import load_dotenv
+from google import genai
+from google.genai import errors, types
+from pydantic import BaseModel, Field
+
+load_dotenv()
+
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
+
+FALLBACK_MODELS = [
+    "gemini-3.8-flash",
+    "gemini-3.7-flash",
+    "gemini-3.6-flash",
+    "gemini-4-neon",
+    "gemini-4-hydrogen",
+]
+
+
+def load_config(path: str = "config.json") -> dict:
+    with open(path, "r", encoding="utf-8") as f:
+        return json.load(f)
+
 
 def generate_with_retry(client, model, contents, config=None, max_retries=3, delay=20):
     for attempt in range(1, max_retries + 1):
@@ -15,53 +42,7 @@ def generate_with_retry(client, model, contents, config=None, max_retries=3, del
                 print(f"等待 {delay} 秒後重試...")
                 time.sleep(delay)
             else:
-                raise  # 試了 3 次還是失敗才真正報錯
-import os
-from datetime import datetime, timezone, timedelta
-import feedparser
-import requests
-from dotenv import load_dotenv
-from google import genai
-from google.genai import types
-from pydantic import BaseModel, Field
-
-load_dotenv()
-
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
-WEBHOOK_AI = os.getenv("DISCORD_WEBHOOK_AI", "").strip()
-WEBHOOK_STOCK = os.getenv("DISCORD_WEBHOOK_STOCK", "").strip()
-
-# 雙主題 RSS 新聞來源
-TOPICS = [
-    {
-        "name": "AI 趨勢晨報",
-        "webhook": WEBHOOK_AI,
-        "color": 0x5865F2,  # 藍紫色
-        "feeds": [
-            "https://news.google.com/rss/search?q=AI+人工智慧+模型+when:1d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
-            "https://techcrunch.com/category/artificial-intelligence/feed/",
-        ],
-        "system_instruction": (
-            "你是一位專業的 AI 產業情報分析師，請使用繁體中文（台灣用語）整理今日最重要的 AI 趨勢新聞。"
-            "語氣精煉專業，聚焦於模型更新、算力晶片、工具應用與產業動向，過濾重複或廣告性質的內容。"
-        ),
-        "footer": "AI 趨勢自動情報站 • 資料來源：公開新聞 RSS",
-    },
-    {
-        "name": "股市財經情報",
-        "webhook": WEBHOOK_STOCK,
-        "color": 0x2ECC71,  # 綠色
-        "feeds": [
-            "https://news.google.com/rss/search?q=台股+OR+美股+OR+半導體+when:1d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
-            "https://news.google.com/rss/search?q=聯準會+OR+財報+OR+科技股+when:1d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
-        ],
-        "system_instruction": (
-            "你是一位專業的財經新聞編輯，請使用繁體中文（台灣用語）客觀整理今日台股、美股與半導體重要市場消息。"
-            "嚴格禁止提供任何投資建議、買賣推薦、目標價預測或喊單行為，僅能陳述客觀新聞事實與市場公開焦點。"
-        ),
-        "footer": "股市自動情報站 • 僅供財經資訊整理參考，不構成任何投資建議",
-    },
-]
+                raise
 
 
 class NewsItem(BaseModel):
@@ -70,6 +51,11 @@ class NewsItem(BaseModel):
     summary: str = Field(description="客觀重點摘要，盡量保留具體公司名或數據（80字內）")
     takeaway: str = Field(description="一句話點出值得關注的產業或市場焦點（45字內）")
     url: str = ""
+
+
+class DailyBrief(BaseModel):
+    headline: str = Field(description="今日一句話核心主軸（30字內）")
+    items: list[NewsItem] = Field(description="精選重點新聞清單（3到5則）")
 
 
 def fetch_news(feed_urls: list[str], limit_per_feed: int = 8) -> tuple[str, dict[str, str]]:
@@ -91,16 +77,6 @@ def fetch_news(feed_urls: list[str], limit_per_feed: int = 8) -> tuple[str, dict
     return "\n".join(articles), link_map
 
 
-FALLBACK_MODELS = [
-    "gemini-3.8-flash",
-    "gemini-3.7-flash",
-    "gemini-3.6-flash",
-    "gemini-4-neon",
-    "gemini-4-hydrogen",
-]
-class DailyBrief(BaseModel):
-    headline: str = Field(description="今日一句話核心主軸（30字內）")
-    items: list[NewsItem] = Field(description="精選重點新聞清單（3到5則）")
 def generate_brief(
     client: genai.Client,
     topic_name: str,
@@ -169,17 +145,20 @@ def send_to_discord(webhook_url: str, topic_name: str, color: int, footer: str, 
     else:
         print(f"[失敗] 推播「{topic_name}」錯誤（狀態碼 {res.status_code}）：{res.text}")
 
+
 def main():
     if not GEMINI_API_KEY:
         print("[錯誤] 讀不到 GEMINI_API_KEY，請檢查 .env 格式並記得按 Ctrl+S 存檔。")
         return
 
+    config = load_config()
     client = genai.Client(api_key=GEMINI_API_KEY)
 
-    for topic in TOPICS:
+    for topic in config["topics"]:
         print(f"\n正在處理：{topic['name']}...")
-        if not topic["webhook"]:
-            print(f"[跳過] 未設定 {topic['name']} 的 Discord Webhook。")
+        webhook_url = os.getenv(topic["webhook_env"], "").strip()
+        if not webhook_url:
+            print(f"[跳過] 未設定 {topic['name']} 的 Discord Webhook（{topic['webhook_env']}）。")
             continue
 
         raw_news, link_map = fetch_news(topic["feeds"])
@@ -187,8 +166,9 @@ def main():
             print(f"[警告] {topic['name']} 沒有抓到新聞。")
             continue
 
+        color_int = int(topic["color"].lstrip("#"), 16)
         brief = generate_brief(client, topic["name"], topic["system_instruction"], raw_news, link_map)
-        send_to_discord(topic["webhook"], topic["name"], topic["color"], topic["footer"], brief)
+        send_to_discord(webhook_url, topic["name"], color_int, topic["footer"], brief)
 
 
 if __name__ == "__main__":
