@@ -4,7 +4,7 @@ on:
   schedule:
     # UTC 23:00 = 台灣時間 (UTC+8) 隔天早上 07:00
     # 想改 08:00 就填 "0 0 * * *"；想改 06:30 就填 "30 22 * * *"
-    - cron: "0 23 * * *"
+    - cron: "7 23 * * *"
   workflow_dispatch: # 允許你在 GitHub 網頁手動按按鈕立刻測試
 
 jobs:

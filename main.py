@@ -1,3 +1,21 @@
+import time
+from google.genai import errors
+
+def generate_with_retry(client, model, contents, config=None, max_retries=3, delay=20):
+    for attempt in range(1, max_retries + 1):
+        try:
+            return client.models.generate_content(
+                model=model,
+                contents=contents,
+                config=config,
+            )
+        except errors.ServerError as e:
+            print(f"第 {attempt} 次呼叫失敗（伺服器忙碌）：{e}")
+            if attempt < max_retries:
+                print(f"等待 {delay} 秒後重試...")
+                time.sleep(delay)
+            else:
+                raise  # 試了 3 次還是失敗才真正報錯
 import os
 from datetime import datetime, timezone, timedelta
 import feedparser
@@ -95,7 +113,8 @@ def generate_brief(
     for model_name in FALLBACK_MODELS:
         try:
             print(f"  -> 嘗試呼叫 {model_name}...")
-            response = client.models.generate_content(
+            response = generate_with_retry(
+                client=client,
                 model=model_name,
                 contents=prompt,
                 config=types.GenerateContentConfig(
