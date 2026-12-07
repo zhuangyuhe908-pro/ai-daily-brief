@@ -109,7 +109,53 @@ def generate_brief(
             last_error = e
     raise last_error
 
+def send_to_line(topic_name: str, brief: DailyBrief):
+    token = os.getenv("LINE_CHANNEL_ACCESS_TOKEN")
+    user_id = os.getenv("LINE_USER_ID")
+    if not token or not user_id:
+        print(f"⚠️ 未設定 LINE 金鑰，跳過 LINE 推播（{topic_name}）")
+        return
 
+    # 組合純文字訊息內容
+    lines = [f"【{topic_name}】", ""]
+    if hasattr(brief, "summary") and brief.summary:
+        lines.append(f"📌 重點總結：\n{brief.summary}\n")
+
+    # 自動抓出新聞清單欄位（相容 items / news / articles 等命名）
+    news_list = getattr(brief, "items", None) or getattr(brief, "news", None) or []
+    for idx, item in enumerate(news_list, 1):
+        title = getattr(item, "title", "")
+        desc = getattr(item, "summary", "") or getattr(item, "content", "")
+        url = getattr(item, "url", "") or getattr(item, "link", "")
+        lines.append(f"{idx}. {title}")
+        if desc:
+            lines.append(f"   {desc}")
+        lines.append("")
+
+    text_message = "\n".join(lines).strip()
+    # LINE 單則純文字上限為 5000 字，保險起見做個截斷
+    if len(text_message) > 4900:
+        text_message = text_message[:4900] + "\n...(內容過長已截斷)"
+
+    headers = {
+        "Content-Type": "application/json",
+        "Authorization": f"Bearer {token}",
+    }
+    payload = {
+        "to": user_id,
+        "messages": [{"type": "text", "text": text_message}],
+    }
+
+    resp = requests.post(
+        "https://api.line.me/v2/bot/message/push",
+        headers=headers,
+        json=payload,
+        timeout=15,
+    )
+    if resp.status_code == 200:
+        print(f"✅ 已成功推播「{topic_name}」至 LINE！")
+    else:
+        print(f"❌ LINE 推播失敗 ({resp.status_code}): {resp.text}")
 def send_to_discord(webhook_url: str, topic_name: str, color: int, footer: str, brief: DailyBrief):
     tw_now = datetime.now(timezone(timedelta(hours=8)))
     date_str = tw_now.strftime("%Y/%m/%d")
@@ -169,6 +215,7 @@ def main():
         color_int = int(topic["color"].lstrip("#"), 16)
         brief = generate_brief(client, topic["name"], topic["system_instruction"], raw_news, link_map)
         send_to_discord(webhook_url, topic["name"], color_int, topic["footer"], brief)
+        send_to_line(topic["name"], brief)
 
 
 if __name__ == "__main__":
