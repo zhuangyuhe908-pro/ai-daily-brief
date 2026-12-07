@@ -301,6 +301,8 @@ def send_to_discord(webhook_url: str, topic_name: str, color: int, footer: str, 
 
 
 def main():
+    from datetime import datetime, timezone, timedelta
+
     if not GEMINI_API_KEY:
         print("[錯誤] 讀不到 GEMINI_API_KEY，請檢查 .env 格式並記得按 Ctrl+S 存檔。")
         return
@@ -308,12 +310,20 @@ def main():
     config = load_config()
     client = genai.Client(api_key=GEMINI_API_KEY)
 
+    # 記錄台灣時間，準備把 5 份晨報存進字典
+    tw_time = datetime.now(timezone(timedelta(hours=8))).strftime("%Y/%m/%d %H:%M")
+    # 先讀取舊資料，避免某主題塞車被跳過時，把原本的資料洗掉
+    if os.path.exists("latest_briefs.json"):
+        with open("latest_briefs.json", "r", encoding="utf-8") as f:
+            try:
+                saved_briefs = json.load(f)
+            except json.JSONDecodeError:
+                saved_briefs = {}
+    else:
+        saved_briefs = {}
+
     for topic in config["topics"]:
         print(f"\n正在處理：{topic['name']}...")
-        webhook_url = os.getenv(topic["webhook_env"], "").strip()
-        if not webhook_url:
-            print(f"[跳過] 未設定 {topic['name']} 的 Discord Webhook（{topic['webhook_env']}）。")
-            continue
 
         raw_news, link_map = fetch_news(topic["feeds"])
         if not raw_news:
@@ -321,10 +331,36 @@ def main():
             continue
 
         color_int = int(topic["color"].lstrip("#"), 16)
-        brief = generate_brief(client, topic["name"], topic["system_instruction"], raw_news, link_map)
-        send_to_discord(webhook_url, topic["name"], color_int, topic["footer"], brief)
-        send_to_line(topic["name"], brief, topic["color"])
+        try:
+            brief = generate_brief(client, topic["name"], topic["system_instruction"], raw_news, link_map)
+        except Exception as e:
+            print(f"[跳過] {topic['name']} 生成失敗（伺服器忙碌）：{e}")
+            continue
 
+        # 1. 存入資料庫字典（以關鍵字當作索引，之後 LINE 按鈕點選就能秒回）
+        keyword = topic.get("keyword", topic["name"])
+        saved_briefs[keyword] = {
+            "name": topic["name"],
+            "color": topic["color"],
+            "updated_at": tw_time,
+            "brief": brief.model_dump() if hasattr(brief, "model_dump") else brief
+        }
+
+        # 2. 有設定 Discord Webhook 才推播（留空就只存檔，不洗版）
+        webhook_env = topic.get("webhook_env", "").strip()
+        webhook_url = os.getenv(webhook_env, "").strip() if webhook_env else ""
+        if webhook_url:
+            send_to_discord(webhook_url, topic["name"], color_int, topic["footer"], brief)
+        else:
+            print(f"[略過 Discord] {topic['name']} 未設定 Webhook，僅存檔給 LINE 點選。")
+
+        # 3. 關閉 LINE 主動推播（改由圖文選單點選觸發，不洗版也不扣額度）
+        # send_to_line(topic["name"], brief, topic["color"])
+
+    # 全部跑完後，存成 latest_briefs.json
+    with open("latest_briefs.json", "w", encoding="utf-8") as f:
+        json.dump(saved_briefs, f, ensure_ascii=False, indent=2)
+    print(f"\n✅ 已成功將 {len(saved_briefs)} 份晨報存入 latest_briefs.json！")
 
 if __name__ == "__main__":
     main()
