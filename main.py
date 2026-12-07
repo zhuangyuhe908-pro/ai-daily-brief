@@ -109,33 +109,135 @@ def generate_brief(
             last_error = e
     raise last_error
 
-def send_to_line(topic_name: str, brief: DailyBrief):
+def send_to_line(topic_name: str, brief: DailyBrief, color: str = "#1e293b"):
     token = os.getenv("LINE_CHANNEL_ACCESS_TOKEN")
     user_id = os.getenv("LINE_USER_ID")
     if not token or not user_id:
         print(f"⚠️ 未設定 LINE 金鑰，跳過 LINE 推播（{topic_name}）")
         return
 
-    # 組合純文字訊息內容
-    lines = [f"【{topic_name}】", ""]
-    if hasattr(brief, "summary") and brief.summary:
-        lines.append(f"📌 重點總結：\n{brief.summary}\n")
+    # 確保主題色是標準 #RRGGBB 格式
+    theme_color = color.strip() if color else "#1e293b"
+    if not theme_color.startswith("#"):
+        theme_color = f"#{theme_color}"
 
-    # 自動抓出新聞清單欄位（相容 items / news / articles 等命名）
+    tw_now = datetime.now(timezone(timedelta(hours=8)))
+    date_str = tw_now.strftime("%Y/%m/%d")
+
+    body_contents = []
     news_list = getattr(brief, "items", None) or getattr(brief, "news", None) or []
-    for idx, item in enumerate(news_list, 1):
-        title = getattr(item, "title", "")
-        desc = getattr(item, "summary", "") or getattr(item, "content", "")
-        url = getattr(item, "url", "") or getattr(item, "link", "")
-        lines.append(f"{idx}. {title}")
-        if desc:
-            lines.append(f"   {desc}")
-        lines.append("")
 
-    text_message = "\n".join(lines).strip()
-    # LINE 單則純文字上限為 5000 字，保險起見做個截斷
-    if len(text_message) > 4900:
-        text_message = text_message[:4900] + "\n...(內容過長已截斷)"
+    for idx, item in enumerate(news_list, 1):
+        title = getattr(item, "title", "") or "無標題"
+        desc = getattr(item, "summary", "") or getattr(item, "content", "")
+        takeaway = getattr(item, "takeaway", "")
+        url = (getattr(item, "url", "") or getattr(item, "link", "")).strip()
+
+        item_box = {
+            "type": "box",
+            "layout": "vertical",
+            "spacing": "xs",
+            "contents": [
+                {
+                    "type": "text",
+                    "text": f"{idx}. {title}",
+                    "weight": "bold",
+                    "size": "sm",
+                    "color": "#111111",
+                    "wrap": True,
+                }
+            ],
+        }
+
+        if desc:
+            item_box["contents"].append(
+                {
+                    "type": "text",
+                    "text": desc,
+                    "size": "xs",
+                    "color": "#555555",
+                    "wrap": True,
+                }
+            )
+
+        # 加上「關注焦點」淺灰底色區塊
+        if takeaway:
+            item_box["contents"].append(
+                {
+                    "type": "box",
+                    "layout": "vertical",
+                    "backgroundColor": "#f1f5f9",
+                    "cornerRadius": "md",
+                    "paddingAll": "sm",
+                    "margin": "xs",
+                    "contents": [
+                        {
+                            "type": "text",
+                            "text": f"💡 關注焦點：{takeaway}",
+                            "size": "xs",
+                            "color": "#334155",
+                            "weight": "bold",
+                            "wrap": True,
+                        }
+                    ],
+                }
+            )
+
+        if url.startswith("http") and len(url) <= 1000:
+            item_box["contents"].append(
+                {
+                    "type": "text",
+                    "text": "🔗 閱讀原文",
+                    "size": "xs",
+                    "color": "#1a73e8",
+                    "margin": "xs",
+                    "action": {
+                        "type": "uri",
+                        "label": "閱讀原文",
+                        "uri": url,
+                    },
+                }
+            )
+
+        body_contents.append(item_box)
+        if idx < len(news_list):
+            body_contents.append({"type": "separator", "margin": "md"})
+
+    if not body_contents:
+        body_contents.append({"type": "text", "text": "今日無新情報", "size": "sm"})
+
+    flex_bubble = {
+        "type": "bubble",
+        "size": "giga",
+        "header": {
+            "type": "box",
+            "layout": "vertical",
+            "backgroundColor": theme_color,
+            "contents": [
+                {
+                    "type": "text",
+                    "text": f"📌 {topic_name}",
+                    "weight": "bold",
+                    "size": "md",
+                    "color": "#ffffff",
+                    "wrap": True,
+                },
+                {
+                    "type": "text",
+                    "text": date_str,
+                    "size": "xs",
+                    "color": "#e2e8f0",
+                    "margin": "xs",
+                },
+            ],
+        },
+        "body": {
+            "type": "box",
+            "layout": "vertical",
+            "spacing": "md",
+            "contents": body_contents,
+        },
+    }
 
     headers = {
         "Content-Type": "application/json",
@@ -143,7 +245,13 @@ def send_to_line(topic_name: str, brief: DailyBrief):
     }
     payload = {
         "to": user_id,
-        "messages": [{"type": "text", "text": text_message}],
+        "messages": [
+            {
+                "type": "flex",
+                "altText": f"【{topic_name}】{date_str} 晨報已送達",
+                "contents": flex_bubble,
+            }
+        ],
     }
 
     resp = requests.post(
@@ -153,7 +261,7 @@ def send_to_line(topic_name: str, brief: DailyBrief):
         timeout=15,
     )
     if resp.status_code == 200:
-        print(f"✅ 已成功推播「{topic_name}」至 LINE！")
+        print(f"✅ 已成功推播「{topic_name}」卡片至 LINE！")
     else:
         print(f"❌ LINE 推播失敗 ({resp.status_code}): {resp.text}")
 def send_to_discord(webhook_url: str, topic_name: str, color: int, footer: str, brief: DailyBrief):
@@ -164,7 +272,7 @@ def send_to_discord(webhook_url: str, topic_name: str, color: int, footer: str, 
     for idx, item in enumerate(brief.items, start=1):
         safe_url = item.url.strip() if item.url and len(item.url.strip()) <= 900 else ""
         link_line = f"\n[閱讀原文]({safe_url})" if safe_url.startswith("http") else ""
-        value = f"{item.summary}\n**關注焦點：** {item.takeaway}{link_line}"
+        value = f"{item.summary}\n> 💡 **關注焦點：** {item.takeaway}{link_line}"
         fields.append({
             "name": f"{idx}. {item.title[:240]}",
             "value": value[:1000],
@@ -215,7 +323,7 @@ def main():
         color_int = int(topic["color"].lstrip("#"), 16)
         brief = generate_brief(client, topic["name"], topic["system_instruction"], raw_news, link_map)
         send_to_discord(webhook_url, topic["name"], color_int, topic["footer"], brief)
-        send_to_line(topic["name"], brief)
+        send_to_line(topic["name"], brief, topic["color"])
 
 
 if __name__ == "__main__":
