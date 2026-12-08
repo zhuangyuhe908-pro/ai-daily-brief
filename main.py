@@ -16,9 +16,7 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 
 FALLBACK_MODELS = [
     "gemini-3.8-flash",
-    "gemini-3.7-flash",
     "gemini-3.6-flash",
-    "gemini-4-neon",
     "gemini-4-hydrogen",
 ]
 
@@ -64,16 +62,19 @@ def fetch_news(feed_urls: list[str], limit_per_feed: int = 8) -> tuple[str, dict
     seen_titles = set()
     idx = 1
     for url in feed_urls:
-        feed = feedparser.parse(url)
-        for entry in feed.entries[:limit_per_feed]:
-            title = getattr(entry, "title", "").strip()
-            link = getattr(entry, "link", "").strip()
-            if title and title not in seen_titles:
-                seen_titles.add(title)
-                news_id = f"N{idx}"
-                link_map[news_id] = link
-                articles.append(f"[{news_id}] 標題：{title}")
-                idx += 1
+        try:
+            feed = feedparser.parse(url)
+            for entry in feed.entries[:limit_per_feed]:
+                title = getattr(entry, "title", "").strip()
+                link = getattr(entry, "link", "").strip()
+                if title and title not in seen_titles:
+                    seen_titles.add(title)
+                    news_id = f"N{idx}"
+                    link_map[news_id] = link
+                    articles.append(f"[{news_id}] 標題：{title}")
+                    idx += 1
+        except Exception as e:
+            print(f"[警告] 讀取 RSS 失敗 ({url})：{e}")
     return "\n".join(articles), link_map
 
 
@@ -105,10 +106,9 @@ def generate_brief(
                 item.url = link_map.get(item.news_id, "")
             return brief
         except Exception as e:
-            print(f"  -> {model_name} 暫時無法使用，切換下一個...")
             last_error = e
+            print(f"  -> {model_name} 暫時無法使用（{e}），切換下一個...")
     raise last_error
-
 def send_to_line(topic_name: str, brief: DailyBrief, color: str = "#1e293b"):
     token = os.getenv("LINE_CHANNEL_ACCESS_TOKEN")
     user_id = os.getenv("LINE_USER_ID")
@@ -309,6 +309,10 @@ def main():
 
     config = load_config()
     client = genai.Client(api_key=GEMINI_API_KEY)
+    client = genai.Client(
+        api_key=GEMINI_API_KEY,
+        http_options=types.HttpOptions(timeout=60_000),
+    )
 
     # 記錄台灣時間，準備把 5 份晨報存進字典
     tw_time = datetime.now(timezone(timedelta(hours=8))).strftime("%Y/%m/%d %H:%M")
@@ -354,8 +358,12 @@ def main():
         else:
             print(f"[略過 Discord] {topic['name']} 未設定 Webhook，僅存檔給 LINE 點選。")
 
-        # 3. 關閉 LINE 主動推播（改由圖文選單點選觸發，不洗版也不扣額度）
+        # 3. 如果要早上 7 點主動推播到 LINE，把下面這行的 # 拿掉
         # send_to_line(topic["name"], brief, topic["color"])
+
+        # 每個主題跑完停 15 秒，避開免費版每分鐘 5 次 (RPM) 限制
+        print("⏳ 休息 15 秒再處理下一個主題...")
+        time.sleep(15)
 
     # 全部跑完後，存成 latest_briefs.json
     with open("latest_briefs.json", "w", encoding="utf-8") as f:
