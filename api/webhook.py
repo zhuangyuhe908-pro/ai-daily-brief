@@ -13,12 +13,44 @@ CHANNEL_SECRET = os.environ.get("LINE_CHANNEL_SECRET", "").strip()
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BRIEFS_PATH = os.path.join(BASE_DIR, "latest_briefs.json")
 
+# 關鍵字別名對照（讓使用者直接打字也能觸發）
+KEYWORD_ALIASES = {
+    "台股": "台股焦點",
+    "大盤": "台股焦點",
+    "美股": "美股動向",
+    "趨勢": "股市趨勢",
+    "股市": "股市趨勢",
+    "ai": "AI 趨勢",
+    "AI": "AI 趨勢",
+    "科技": "科技巨頭",
+    "巨頭": "科技巨頭",
+}
+
 
 def load_briefs():
     if os.path.exists(BRIEFS_PATH):
         with open(BRIEFS_PATH, "r", encoding="utf-8") as f:
             return json.load(f)
     return {}
+
+
+def build_quick_reply(briefs, current_key=None):
+    """建立底部快捷切換按鈕"""
+    items = []
+    for key in briefs.keys():
+        if key == current_key:
+            continue
+        items.append({
+            "type": "action",
+            "action": {
+                "type": "message",
+                "label": key[:20],
+                "text": key,
+            },
+        })
+    if not items:
+        return None
+    return {"items": items[:13]}
 
 
 def reply_line(reply_token, messages):
@@ -33,12 +65,16 @@ def reply_line(reply_token, messages):
         return res.read()
 
 
-def build_flex_message(topic_data):
+def build_flex_message(topic_data, quick_reply=None):
     name = topic_data.get("name", "AI 晨報")
     updated_at = topic_data.get("updated_at", "")
+    theme_color = (topic_data.get("color") or "#1A233A").strip()
+    if not theme_color.startswith("#"):
+        theme_color = f"#{theme_color}"
+
     brief = topic_data.get("brief", {})
 
-    # 彈性讀取新聞清單（相容不同欄位命名）
+    # 彈性讀取新聞清單
     items = (
         brief.get("items")
         or brief.get("news")
@@ -48,13 +84,15 @@ def build_flex_message(topic_data):
     )
 
     body_contents = []
-    if brief.get("overview") or brief.get("summary"):
+    headline = brief.get("headline") or brief.get("overview") or brief.get("summary")
+    if headline:
         body_contents.append({
             "type": "text",
-            "text": str(brief.get("overview") or brief.get("summary")),
+            "text": f"📣 {headline}",
             "wrap": True,
             "size": "sm",
-            "color": "#333333",
+            "weight": "bold",
+            "color": "#1E293B",
             "margin": "sm",
         })
 
@@ -63,7 +101,13 @@ def build_flex_message(topic_data):
             continue
         title = item.get("title") or item.get("headline") or f"重點 {idx}"
         summary = item.get("summary") or item.get("content") or ""
-        focus = item.get("focus") or item.get("impact") or item.get("insight") or ""
+        focus = (
+            item.get("takeaway")
+            or item.get("focus")
+            or item.get("impact")
+            or item.get("insight")
+            or ""
+        )
         url = item.get("url") or item.get("link") or ""
 
         if body_contents:
@@ -89,12 +133,22 @@ def build_flex_message(topic_data):
             })
         if focus:
             body_contents.append({
-                "type": "text",
-                "text": f"💡 關注焦點：{focus}",
-                "size": "xs",
-                "wrap": True,
+                "type": "box",
+                "layout": "vertical",
+                "backgroundColor": "#F1F5F9",
+                "cornerRadius": "md",
+                "paddingAll": "sm",
                 "margin": "xs",
-                "color": "#1E56A0",
+                "contents": [
+                    {
+                        "type": "text",
+                        "text": f"💡 關注焦點：{focus}",
+                        "size": "xs",
+                        "wrap": True,
+                        "weight": "bold",
+                        "color": "#1E56A0",
+                    }
+                ],
             })
         if url and str(url).startswith("http"):
             body_contents.append({
@@ -120,10 +174,10 @@ def build_flex_message(topic_data):
         "header": {
             "type": "box",
             "layout": "vertical",
-            "backgroundColor": "#1A233A",
+            "backgroundColor": theme_color,
             "contents": [
                 {"type": "text", "text": name, "weight": "bold", "size": "lg", "color": "#FFFFFF"},
-                {"type": "text", "text": f"更新時間：{updated_at}", "size": "xxs", "color": "#CCCCCC", "margin": "xs"},
+                {"type": "text", "text": f"更新時間：{updated_at}", "size": "xxs", "color": "#E2E8F0", "margin": "xs"},
             ],
         },
         "body": {
@@ -133,11 +187,27 @@ def build_flex_message(topic_data):
         },
     }
 
-    return {
+    msg = {
         "type": "flex",
         "altText": f"{name}（{updated_at}）",
         "contents": bubble,
     }
+    if quick_reply:
+        msg["quickReply"] = quick_reply
+    return msg
+
+
+def resolve_topic_key(text, briefs):
+    """精準比對 + 別名對應 + 模糊包含"""
+    if text in briefs:
+        return text
+    mapped = KEYWORD_ALIASES.get(text) or KEYWORD_ALIASES.get(text.lower())
+    if mapped and mapped in briefs:
+        return mapped
+    for key in briefs.keys():
+        if text in key or key in text:
+            return key
+    return None
 
 
 class handler(BaseHTTPRequestHandler):
@@ -176,21 +246,34 @@ class handler(BaseHTTPRequestHandler):
 
                 reply_token = event.get("replyToken")
                 text = msg.get("text", "").strip()
+                quick_reply = build_quick_reply(briefs)
 
                 if text == "使用說明":
                     help_text = (
                         "📌 AI 晨報助手使用說明\n\n"
-                        "點擊下方六格選單，即可即時查看最新整理的重點晨報：\n"
+                        "點擊下方六格選單或快捷按鈕，即可即時查看最新晨報：\n"
                         "• 台股焦點 / 美股動向 / 股市趨勢\n"
                         "• AI 趨勢 / 科技巨頭\n\n"
-                        "資料每日自動更新，隨時點選都能秒回！"
+                        "也可以直接輸入「台股」、「美股」、「AI」快速查詢！"
                     )
-                    reply_line(reply_token, [{"type": "text", "text": help_text}])
-                elif text in briefs:
-                    flex_msg = build_flex_message(briefs[text])
-                    reply_line(reply_token, [flex_msg])
+                    reply_msg = {"type": "text", "text": help_text}
+                    if quick_reply:
+                        reply_msg["quickReply"] = quick_reply
+                    reply_line(reply_token, [reply_msg])
                 else:
-                    reply_line(reply_token, [{"type": "text", "text": "請點擊下方選單按鈕選擇你想看的晨報主題 👇"}])
+                    matched_key = resolve_topic_key(text, briefs)
+                    if matched_key:
+                        qr = build_quick_reply(briefs, current_key=matched_key)
+                        flex_msg = build_flex_message(briefs[matched_key], quick_reply=qr)
+                        reply_line(reply_token, [flex_msg])
+                    else:
+                        fallback_msg = {
+                            "type": "text",
+                            "text": "請點擊下方選單或快捷按鈕，選擇你想看的晨報主題 👇",
+                        }
+                        if quick_reply:
+                            fallback_msg["quickReply"] = quick_reply
+                        reply_line(reply_token, [fallback_msg])
 
         except Exception as e:
             print(f"Webhook Error: {e}")
