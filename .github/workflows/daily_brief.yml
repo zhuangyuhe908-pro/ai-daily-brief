@@ -2,10 +2,13 @@ name: Daily AI & Stock Brief
 
 on:
   schedule:
-    # UTC 23:00 = 台灣時間 (UTC+8) 隔天早上 07:00
+    # UTC 23:07 = 台灣時間 (UTC+8) 隔天早上 07:07
     # 想改 08:00 就填 "0 0 * * *"；想改 06:30 就填 "30 22 * * *"
     - cron: "7 23 * * *"
   workflow_dispatch: # 允許你在 GitHub 網頁手動按按鈕立刻測試
+
+permissions:
+  contents: write
 
 jobs:
   run-brief:
@@ -32,3 +35,10 @@ jobs:
           LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
           LINE_USER_ID: ${{ secrets.LINE_USER_ID }}
         run: python main.py
+
+      - name: Commit and push updated briefs
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add latest_briefs.json
+          git diff --staged --quiet || (git commit -m "chore: 自動更新每日晨報" && git push)

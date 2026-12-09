@@ -360,7 +360,6 @@ def main():
 
         # 3. 如果要早上 7 點主動推播到 LINE，把下面這行的 # 拿掉
         # send_to_line(topic["name"], brief, topic["color"])
-
         # 每個主題跑完停 15 秒，避開免費版每分鐘 5 次 (RPM) 限制
         print("⏳ 休息 15 秒再處理下一個主題...")
         time.sleep(15)
