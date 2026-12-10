@@ -95,5 +95,5 @@ ai-daily-brief/
 ## 📬 合作與客製開發聯繫
 
 如果您有 **LINE 官方帳號互動客製、Python 自動化爬蟲排程、AI 資料摘要整合** 需求，歡迎聯繫討論：
-- **Email**：`（填入你的聯絡信箱）`
-- **Demo 體驗 LINE ID**：`（填入你的官方帳號 ID，例如 @xxxxxx）`
+- **Email**：`zhuangyuhe908@gmail.com`
+- **Demo 體驗 LINE ID**：`273hvyed`
