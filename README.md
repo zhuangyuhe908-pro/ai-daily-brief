@@ -43,6 +43,8 @@ flowchart LR
     end
 
     A4 -->|Git Push 自動觸發部署| B2
+```
+
 ---
 
 ## 📱 實際操作畫面展示
@@ -51,7 +53,7 @@ flowchart LR
 
 | 五大主題左右滑動總覽 | 全市場即時個股搜尋 | Google 試算表免寫程式後台 |
 | :---: | :---: | :---: |
-| <img width="240" alt="今日總覽輪播" src="[https://github.com/user-attachments/assets/ade9b543-eb89-43b6-9863-e0a36a19c127](https://github.com/user-attachments/assets/ade9b543-eb89-43b6-9863-e0a36a19c127)" /> | <img width="240" alt="全市場即時個股搜尋" src="[https://github.com/user-attachments/assets/d3ec30c2-eb49-4321-ad39-ef4bc4c6e9cd](https://github.com/user-attachments/assets/d3ec30c2-eb49-4321-ad39-ef4bc4c6e9cd)" /> | <img width="240" alt="Google 試算表免寫程式後台" src="[https://github.com/user-attachments/assets/27cffc3d-8959-4cf0-a545-8ceec3b591bb](https://github.com/user-attachments/assets/27cffc3d-8959-4cf0-a545-8ceec3b591bb)" /> |
+| ![今日總覽輪播](https://github.com/user-attachments/assets/ade9b543-eb89-43b6-9863-e0a36a19c127) | ![全市場即時個股搜尋](https://github.com/user-attachments/assets/d3ec30c2-eb49-4321-ad39-ef4bc4c6e9cd) | ![Google 試算表免寫程式後台](https://github.com/user-attachments/assets/27cffc3d-8959-4cf0-a545-8ceec3b591bb) |
 
 ---
 
@@ -76,3 +78,22 @@ ai-daily-brief/
 ├── main.py                # 核心排程引擎（抓新聞、AI 摘要、原子寫檔、失敗告警）
 ├── latest_briefs.json     # 資料中繼站（背景產出、前端即查）
 └── requirements.txt       # Python 套件依賴清單
+```
+
+---
+
+## 💼 可客製化延伸之商業場景
+
+此套架構已模組化，僅需替換資料來源與卡片模板，即可快速客製為不同行業使用：
+
+1. **實體店家 / 診所 / 品牌（零月租互動導覽）**：客戶直接在 Google 試算表維護價目表、服務項目、營業時間與預約按鈕，省下每月數千元的套裝系統月費。
+2. **付費社群 / KOL（專屬每日情報機器人）**：串接特定產業新聞或研究清單，每日自動整理重點並同步支援 LINE 與 Discord 群組。
+3. **企業內部團隊（競品與標案自動監控）**：定時追蹤政府採購公告、法規更新或競品新聞，每日上班前自動產出重點摘要。
+
+---
+
+## 📬 合作與客製開發聯繫
+
+如果您有 **LINE 官方帳號互動客製、Python 自動化爬蟲排程、AI 資料摘要整合** 需求，歡迎聯繫討論：
+- **Email**：`（填入你的聯絡信箱）`
+- **Demo 體驗 LINE ID**：`（填入你的官方帳號 ID，例如 @xxxxxx）`
