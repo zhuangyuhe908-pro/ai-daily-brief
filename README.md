@@ -42,6 +42,4 @@ flowchart LR
         B3 -->|4. 全市場即查| B7[Google News RSS 0.5 秒秒回]
     end
 
-    A4 -->|Git Push 自動觸發部署| B2<img width="237" height="512" alt="鴻海 截圖" src="https://github.com/user-attachments/assets/a36c5675-747a-4cbc-ae53-0b87c441bc77" />
-<img width="237" height="512" alt="價目表 截圖" src="https://github.com/user-attachments/assets/0c34ce17-cafd-49ad-bf03-d526544db5e7" />
-<img width="252" height="512" alt="今日總攬 截圖" src="https://github.com/user-attachments/assets/5d4b529f-7486-46c2-8d58-950e35a9aa06" />
+    A4 -->|Git Push 自動觸發部署| B2
