@@ -4,6 +4,10 @@ import hmac
 import hashlib
 import base64
 import urllib.request
+import urllib.parse
+import xml.etree.ElementTree as ET
+from datetime import timezone, timedelta
+from email.utils import parsedate_to_datetime
 from http.server import BaseHTTPRequestHandler
 
 CHANNEL_ACCESS_TOKEN = os.environ.get("LINE_CHANNEL_ACCESS_TOKEN", "").strip()
@@ -13,7 +17,7 @@ CHANNEL_SECRET = os.environ.get("LINE_CHANNEL_SECRET", "").strip()
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BRIEFS_PATH = os.path.join(BASE_DIR, "latest_briefs.json")
 
-# 關鍵字別名對照（讓使用者直接打簡稱也能觸發）
+# 關鍵字別名對照（直接打簡稱也能觸發對應主題）
 KEYWORD_ALIASES = {
     "台股": "台股焦點",
     "大盤": "台股焦點",
@@ -26,7 +30,8 @@ KEYWORD_ALIASES = {
     "巨頭": "科技巨頭",
 }
 
-OVERVIEW_KEYWORDS = {"今日總覽", "總覽", "全部", "懶人包", "晨報總覽"}
+# 總覽觸發詞（含同音錯字容錯）
+OVERVIEW_KEYWORDS = {"今日總覽", "總覽", "全部", "懶人包", "晨報總覽", "今日縱覽", "縱覽"}
 
 
 def load_briefs():
@@ -42,7 +47,7 @@ def normalize_color(raw_color, default="#1A233A"):
 
 
 def build_quick_reply(briefs, current_key=None, include_overview=True):
-    """建立底部快捷切換按鈕"""
+    """建立底部快捷切換按鈕（LINE 限制單顆 label 最多 20 字、最多 13 顆）"""
     items = []
     if include_overview and current_key != "OVERVIEW":
         items.append({
@@ -300,7 +305,7 @@ def build_overview_carousel(briefs, quick_reply=None):
 
 
 def search_news_in_briefs(query, briefs, quick_reply=None):
-    """從今日所有晨報中搜尋符合關鍵字的新聞"""
+    """優先從今日晨報 JSON 搜尋相關新聞（附 AI 關注焦點）"""
     q_lower = query.lower()
     matched_items = []
 
@@ -388,7 +393,7 @@ def search_news_in_briefs(query, briefs, quick_reply=None):
 
     msg = {
         "type": "flex",
-        "altText": f"🔍 關鍵字搜尋：{query}（共 {len(matched_items)} 則）",
+        "altText": f"🔍 晨報精選搜尋：{query}（共 {len(matched_items)} 則）",
         "contents": {
             "type": "bubble",
             "size": "mega",
@@ -397,8 +402,8 @@ def search_news_in_briefs(query, briefs, quick_reply=None):
                 "layout": "vertical",
                 "backgroundColor": "#0F172A",
                 "contents": [
-                    {"type": "text", "text": f"🔍 搜尋：{query}", "weight": "bold", "size": "lg", "color": "#FFFFFF"},
-                    {"type": "text", "text": f"今日晨報共找到 {len(matched_items)} 則相關新聞", "size": "xxs", "color": "#CBD5E1", "margin": "xs"},
+                    {"type": "text", "text": f"🔍 晨報搜尋：{query}", "weight": "bold", "size": "lg", "color": "#FFFFFF"},
+                    {"type": "text", "text": f"今日精選晨報共收錄 {len(matched_items)} 則相關報導", "size": "xxs", "color": "#CBD5E1", "margin": "xs"},
                 ],
             },
             "body": {
@@ -411,6 +416,121 @@ def search_news_in_briefs(query, briefs, quick_reply=None):
     if quick_reply:
         msg["quickReply"] = quick_reply
     return msg
+
+
+def search_google_news_rss(query, quick_reply=None):
+    """即時向 Google News RSS 搜尋全市場個股與關鍵字新聞（限時 5 秒確保穩定）"""
+    search_term = f"{query} 股票" if query.isdigit() else query
+    encoded = urllib.parse.quote(search_term)
+    rss_url = f"https://news.google.com/rss/search?q={encoded}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"
+
+    try:
+        req = urllib.request.Request(
+            rss_url,
+            headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"},
+        )
+        with urllib.request.urlopen(req, timeout=5) as res:
+            xml_data = res.read()
+
+        root = ET.fromstring(xml_data)
+        rss_items = root.findall(".//item")[:5]
+        if not rss_items:
+            return None
+
+        tw_tz = timezone(timedelta(hours=8))
+        body_contents = []
+
+        for idx, item_el in enumerate(rss_items, start=1):
+            title_raw = (item_el.findtext("title") or "").strip()
+            link = (item_el.findtext("link") or "").strip()
+            pub_raw = (item_el.findtext("pubDate") or "").strip()
+            source_el = item_el.find("source")
+            source_name = (source_el.text or "").strip() if source_el is not None else ""
+
+            if not title_raw:
+                continue
+
+            # 拆解「標題 - 媒體來源」避免媒體名稱重複顯示
+            if source_name and title_raw.endswith(f" - {source_name}"):
+                title = title_raw[: -(len(source_name) + 3)].strip()
+            elif not source_name and " - " in title_raw:
+                title, source_name = title_raw.rsplit(" - ", 1)
+            else:
+                title = title_raw
+
+            pub_str = ""
+            if pub_raw:
+                try:
+                    dt = parsedate_to_datetime(pub_raw).astimezone(tw_tz)
+                    pub_str = dt.strftime("%m/%d %H:%M")
+                except Exception:
+                    pub_str = ""
+
+            meta_parts = [p for p in (source_name, pub_str) if p]
+            meta_text = " · ".join(meta_parts) if meta_parts else "Google News 即時"
+
+            if body_contents:
+                body_contents.append({"type": "separator", "margin": "md"})
+
+            body_contents.append({
+                "type": "text",
+                "text": meta_text,
+                "size": "xxs",
+                "weight": "bold",
+                "color": "#0F766E",
+                "margin": "md" if idx > 1 else "none",
+            })
+            body_contents.append({
+                "type": "text",
+                "text": f"{idx}. {title}",
+                "weight": "bold",
+                "size": "sm",
+                "wrap": True,
+                "margin": "xs",
+                "color": "#111111",
+            })
+            if link.startswith("http"):
+                body_contents.append({
+                    "type": "text",
+                    "text": "🔗 閱讀原文",
+                    "size": "xs",
+                    "color": "#0066CC",
+                    "margin": "xs",
+                    "action": {"type": "uri", "label": "閱讀原文", "uri": link},
+                })
+
+        if not body_contents:
+            return None
+
+        msg = {
+            "type": "flex",
+            "altText": f"🌐 即時新聞搜尋：{query}",
+            "contents": {
+                "type": "bubble",
+                "size": "mega",
+                "header": {
+                    "type": "box",
+                    "layout": "vertical",
+                    "backgroundColor": "#0F766E",
+                    "contents": [
+                        {"type": "text", "text": f"🌐 即時新聞：{query}", "weight": "bold", "size": "lg", "color": "#FFFFFF"},
+                        {"type": "text", "text": "來源：Google News 最新報導（前 5 則）", "size": "xxs", "color": "#CCFBF1", "margin": "xs"},
+                    ],
+                },
+                "body": {
+                    "type": "box",
+                    "layout": "vertical",
+                    "contents": body_contents,
+                },
+            },
+        }
+        if quick_reply:
+            msg["quickReply"] = quick_reply
+        return msg
+
+    except Exception as e:
+        print(f"Google News RSS Error: {e}")
+        return None
 
 
 def resolve_topic_key(text, briefs):
@@ -471,8 +591,8 @@ class handler(BaseHTTPRequestHandler):
                         "• 今日總覽（左右滑動一次看五大主題）\n"
                         "• 台股焦點 / 美股動向 / 股市趨勢\n"
                         "• AI 趨勢 / 科技巨頭\n\n"
-                        "2️⃣ 直接輸入關鍵字搜新聞：\n"
-                        "例如輸入「台積電」、「輝達」、「Fed」，會自動幫你從今日晨報撈出相關新聞！"
+                        "2️⃣ 輸入任意個股或關鍵字即時搜尋：\n"
+                        "例如輸入「仁寶」、「鴻海」、「2330」、「輝達」，會優先比對今日晨報，找不到則自動抓取 Google News 最新報導！"
                     )
                     reply_msg = {"type": "text", "text": help_text}
                     if quick_reply:
@@ -491,13 +611,17 @@ class handler(BaseHTTPRequestHandler):
                         flex_msg = build_flex_message(briefs[matched_key], quick_reply=qr)
                         reply_line(reply_token, [flex_msg])
                     else:
+                        # 先找今日 AI 晨報精選，找不到再即時抓 Google News RSS
                         search_msg = search_news_in_briefs(text, briefs, quick_reply=quick_reply)
+                        if not search_msg:
+                            search_msg = search_google_news_rss(text, quick_reply=quick_reply)
+
                         if search_msg:
                             reply_line(reply_token, [search_msg])
                         else:
                             fallback_msg = {
                                 "type": "text",
-                                "text": f"今日晨報找不到「{text}」的相關新聞，試試輸入其他關鍵字（如：台積電、輝達），或點擊下方主題按鈕 👇",
+                                "text": f"目前查無「{text}」的相關新聞，請換個關鍵字試試，或點擊下方主題按鈕 👇",
                             }
                             if quick_reply:
                                 fallback_msg["quickReply"] = quick_reply
