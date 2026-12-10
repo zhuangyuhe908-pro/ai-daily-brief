@@ -1,4 +1,6 @@
 import os
+import csv
+import io
 import json
 import hmac
 import hashlib
@@ -12,6 +14,7 @@ from http.server import BaseHTTPRequestHandler
 
 CHANNEL_ACCESS_TOKEN = os.environ.get("LINE_CHANNEL_ACCESS_TOKEN", "").strip()
 CHANNEL_SECRET = os.environ.get("LINE_CHANNEL_SECRET", "").strip()
+GOOGLE_SHEET_CSV_URL = os.environ.get("GOOGLE_SHEET_CSV_URL", "").strip()
 
 # 指向專案根目錄的 latest_briefs.json
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -42,8 +45,14 @@ def load_briefs():
 
 
 def normalize_color(raw_color, default="#1A233A"):
-    color = (raw_color or default).strip()
-    return color if color.startswith("#") else f"#{color}"
+    color = (raw_color or "").strip()
+    if not color:
+        return default
+    if not color.startswith("#"):
+        color = f"#{color}"
+    if len(color) == 7 and all(c in "0123456789abcdefABCDEF" for c in color[1:]):
+        return color
+    return default
 
 
 def build_quick_reply(briefs, current_key=None, include_overview=True):
@@ -304,6 +313,174 @@ def build_overview_carousel(briefs, quick_reply=None):
     return msg
 
 
+def _build_sheet_bubble(row_data, bubble_size="mega"):
+    """將單列 Google 試算表資料組裝成商務 Flex 卡片"""
+    keyword = row_data["keyword"]
+    title = row_data["title"] or keyword
+    subtitle = row_data["subtitle"]
+    desc = row_data["desc"]
+    btn_text = row_data["btn_text"] or "查看詳情"
+    btn_url = row_data["btn_url"]
+    theme_color = normalize_color(row_data["color"], default="#0F766E")
+
+    body_contents = []
+    if subtitle:
+        body_contents.append({
+            "type": "box",
+            "layout": "vertical",
+            "backgroundColor": "#F1F5F9",
+            "cornerRadius": "md",
+            "paddingAll": "sm",
+            "contents": [
+                {
+                    "type": "text",
+                    "text": subtitle,
+                    "weight": "bold",
+                    "size": "sm",
+                    "color": theme_color,
+                    "wrap": True,
+                }
+            ],
+        })
+
+    if desc:
+        body_contents.append({
+            "type": "text",
+            "text": desc,
+            "size": "sm",
+            "color": "#334155",
+            "wrap": True,
+            "margin": "md" if subtitle else "none",
+        })
+
+    if not body_contents:
+        body_contents.append({
+            "type": "text",
+            "text": title,
+            "size": "sm",
+            "color": "#334155",
+            "wrap": True,
+        })
+
+    bubble = {
+        "type": "bubble",
+        "size": bubble_size,
+        "header": {
+            "type": "box",
+            "layout": "vertical",
+            "backgroundColor": theme_color,
+            "contents": [
+                {
+                    "type": "text",
+                    "text": f"📌 {keyword}",
+                    "size": "xxs",
+                    "color": "#E2E8F0",
+                },
+                {
+                    "type": "text",
+                    "text": title,
+                    "weight": "bold",
+                    "size": "lg" if bubble_size == "mega" else "md",
+                    "color": "#FFFFFF",
+                    "wrap": True,
+                    "margin": "xs",
+                },
+            ],
+        },
+        "body": {
+            "type": "box",
+            "layout": "vertical",
+            "contents": body_contents,
+        },
+    }
+
+    if btn_url.startswith(("http://", "https://")) and len(btn_url) <= 1000:
+        bubble["footer"] = {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [
+                {
+                    "type": "button",
+                    "style": "primary",
+                    "color": theme_color,
+                    "height": "sm",
+                    "action": {
+                        "type": "uri",
+                        "label": btn_text[:20],
+                        "uri": btn_url,
+                    },
+                }
+            ],
+        }
+
+    return bubble
+
+
+def search_google_sheet(query, quick_reply=None):
+    """即時讀取客戶 Google 試算表 CSV，命中關鍵字即組裝商務 Flex 卡片"""
+    if not GOOGLE_SHEET_CSV_URL:
+        return None
+
+    try:
+        req = urllib.request.Request(
+            GOOGLE_SHEET_CSV_URL,
+            headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"},
+        )
+        with urllib.request.urlopen(req, timeout=4) as res:
+            csv_text = res.read().decode("utf-8-sig", errors="replace")
+
+        reader = csv.DictReader(io.StringIO(csv_text))
+        q_clean = query.strip().lower()
+        matched_rows = []
+
+        for raw_row in reader:
+            row = {(k or "").strip(): (v or "").strip() for k, v in raw_row.items()}
+            kw_field = row.get("關鍵字", "")
+            if not kw_field:
+                continue
+
+            # 支援同一格用逗號或斜線填寫多組同義關鍵字（例如：價目表,價格,費用）
+            aliases = [
+                k.strip().lower()
+                for k in kw_field.replace("，", ",").replace("/", ",").split(",")
+                if k.strip()
+            ]
+            if q_clean in aliases:
+                matched_rows.append({
+                    "keyword": kw_field.replace("，", ",").replace("/", ",").split(",")[0].strip(),
+                    "title": row.get("標題", ""),
+                    "subtitle": row.get("副標題", ""),
+                    "desc": row.get("內容說明", ""),
+                    "btn_text": row.get("按鈕文字", ""),
+                    "btn_url": row.get("連結網址", ""),
+                    "color": row.get("卡片色碼", ""),
+                })
+
+        if not matched_rows:
+            return None
+
+        if len(matched_rows) == 1:
+            contents = _build_sheet_bubble(matched_rows[0], bubble_size="mega")
+            alt_text = f"{matched_rows[0]['keyword']}：{matched_rows[0]['title']}"
+        else:
+            bubbles = [_build_sheet_bubble(r, bubble_size="kilo") for r in matched_rows[:10]]
+            contents = {"type": "carousel", "contents": bubbles}
+            alt_text = f"{matched_rows[0]['keyword']}（共 {len(bubbles)} 項方案）"
+
+        msg = {
+            "type": "flex",
+            "altText": alt_text[:400],
+            "contents": contents,
+        }
+        if quick_reply:
+            msg["quickReply"] = quick_reply
+        return msg
+
+    except Exception as e:
+        print(f"Google Sheet CSV Error: {e}")
+        return None
+
+
 def search_news_in_briefs(query, briefs, quick_reply=None):
     """優先從今日晨報 JSON 搜尋相關新聞（附 AI 關注焦點）"""
     q_lower = query.lower()
@@ -450,7 +627,6 @@ def search_google_news_rss(query, quick_reply=None):
             if not title_raw:
                 continue
 
-            # 拆解「標題 - 媒體來源」避免媒體名稱重複顯示
             if source_name and title_raw.endswith(f" - {source_name}"):
                 title = title_raw[: -(len(source_name) + 3)].strip()
             elif not source_name and " - " in title_raw:
@@ -611,17 +787,19 @@ class handler(BaseHTTPRequestHandler):
                         flex_msg = build_flex_message(briefs[matched_key], quick_reply=qr)
                         reply_line(reply_token, [flex_msg])
                     else:
-                        # 先找今日 AI 晨報精選，找不到再即時抓 Google News RSS
-                        search_msg = search_news_in_briefs(text, briefs, quick_reply=quick_reply)
-                        if not search_msg:
-                            search_msg = search_google_news_rss(text, quick_reply=quick_reply)
+                        # 優先比對 Google 試算表後台，再比對今日晨報，最後抓 Google News RSS
+                        reply_card = search_google_sheet(text, quick_reply=quick_reply)
+                        if not reply_card:
+                            reply_card = search_news_in_briefs(text, briefs, quick_reply=quick_reply)
+                        if not reply_card:
+                            reply_card = search_google_news_rss(text, quick_reply=quick_reply)
 
-                        if search_msg:
-                            reply_line(reply_token, [search_msg])
+                        if reply_card:
+                            reply_line(reply_token, [reply_card])
                         else:
                             fallback_msg = {
                                 "type": "text",
-                                "text": f"目前查無「{text}」的相關新聞，請換個關鍵字試試，或點擊下方主題按鈕 👇",
+                                "text": f"目前查無「{text}」的相關資訊，請換個關鍵字試試，或點擊下方主題按鈕 👇",
                             }
                             if quick_reply:
                                 fallback_msg["quickReply"] = quick_reply
