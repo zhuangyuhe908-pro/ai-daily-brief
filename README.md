@@ -43,3 +43,36 @@ flowchart LR
     end
 
     A4 -->|Git Push 自動觸發部署| B2
+---
+
+## 📱 實際操作畫面展示
+
+> 💡 **體驗方式**：加入 Demo 官方帳號好友後，即可直接點擊底部選單或輸入關鍵字（如 `今日總覽`、`台股`、`鴻海`、`0050`、`價目表`）實測回覆速度與互動卡片。
+
+| 五大主題左右滑動總覽 | 全市場即時個股搜尋 | Google 試算表免寫程式後台 |
+| :---: | :---: | :---: |
+| <img width="240" alt="今日總覽輪播" src="[https://github.com/user-attachments/assets/ade9b543-eb89-43b6-9863-e0a36a19c127](https://github.com/user-attachments/assets/ade9b543-eb89-43b6-9863-e0a36a19c127)" /> | <img width="240" alt="全市場即時個股搜尋" src="[https://github.com/user-attachments/assets/d3ec30c2-eb49-4321-ad39-ef4bc4c6e9cd](https://github.com/user-attachments/assets/d3ec30c2-eb49-4321-ad39-ef4bc4c6e9cd)" /> | <img width="240" alt="Google 試算表免寫程式後台" src="[https://github.com/user-attachments/assets/27cffc3d-8959-4cf0-a545-8ceec3b591bb](https://github.com/user-attachments/assets/27cffc3d-8959-4cf0-a545-8ceec3b591bb)" /> |
+
+---
+
+## 🛠 核心技術與穩定性設計
+
+- **Pydantic 結構化 AI 輸出**：強制規範模型回傳固定欄位（`headline`、`title`、`summary`、`takeaway`），杜絕格式跑版造成系統崩潰。
+- **Fail Fast ＋ Sticky Model 備援機制**：遇到 API `429 / 503 / 504` 高負載錯誤時立即切換備援模型不原地空等；任一模型成功回應後自動升為第一順位，大幅縮短批次處理時間。
+- **RSS 逾時防護與原子寫入（Atomic Write）**：改由 `requests` 設定 15 秒超時與重試抓取 RSS；更新資料時先寫入 `.tmp` 暫存檔再以 `os.replace()` 替換，防止中途異常損毀 JSON。
+- **四層查詢降級與安全驗證**：Webhook 端執行 `HMAC-SHA256` 簽章驗證，並依「主題比對 → Google 試算表 CSV 後台 → 精選 JSON 搜尋 → Google News RSS 備援」分流，確保 100% 在 Vercel 10 秒執行限制內穩定回應。
+
+---
+
+## 📂 專案結構
+
+```text
+ai-daily-brief/
+├── .github/workflows/
+│   └── daily_brief.yml    # GitHub Actions 每日自動排程與同步腳本
+├── api/
+│   └── webhook.py         # Vercel Serverless LINE Webhook（試算表後台＋四層查詢＋Flex 組裝）
+├── config.json            # 主題名稱、品牌配色（Hex）、RSS 來源與系統提示詞設定
+├── main.py                # 核心排程引擎（抓新聞、AI 摘要、原子寫檔、失敗告警）
+├── latest_briefs.json     # 資料中繼站（背景產出、前端即查）
+└── requirements.txt       # Python 套件依賴清單
