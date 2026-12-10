@@ -1,5 +1,6 @@
 import json
 import os
+import sys
 import time
 from datetime import datetime, timezone, timedelta
 
@@ -13,12 +14,18 @@ from pydantic import BaseModel, Field
 load_dotenv()
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
+ALERT_DISCORD_WEBHOOK = os.getenv("ALERT_DISCORD_WEBHOOK", "").strip()
 
+# 將回應最穩定的模型放第一順位，大幅縮短雲端排程耗時
 FALLBACK_MODELS = [
+    "gemini-4-hydrogen",
     "gemini-3.8-flash",
     "gemini-3.6-flash",
-    "gemini-4-hydrogen",
 ]
+
+REQUEST_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+}
 
 
 def load_config(path: str = "config.json") -> dict:
@@ -26,7 +33,16 @@ def load_config(path: str = "config.json") -> dict:
         return json.load(f)
 
 
-def generate_with_retry(client, model, contents, config=None, max_retries=3, delay=20):
+def save_json_atomically(filepath: str, data: dict) -> None:
+    """原子寫入：先寫入暫存檔再替換正式檔，防止中途異常把 JSON 寫壞"""
+    tmp_path = f"{filepath}.tmp"
+    with open(tmp_path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+    os.replace(tmp_path, filepath)
+
+
+def generate_with_retry(client, model, contents, config=None, max_retries=2, delay=20):
+    """針對 429 頻率限制、5xx 伺服器忙碌與網路逾時做重試；其他錯誤立即交給下一個備援模型"""
     for attempt in range(1, max_retries + 1):
         try:
             return client.models.generate_content(
@@ -34,10 +50,21 @@ def generate_with_retry(client, model, contents, config=None, max_retries=3, del
                 contents=contents,
                 config=config,
             )
-        except errors.ServerError as e:
-            print(f"第 {attempt} 次呼叫失敗（伺服器忙碌）：{e}")
-            if attempt < max_retries:
-                print(f"等待 {delay} 秒後重試...")
+        except errors.APIError as e:
+            status_code = getattr(e, "code", None)
+            is_retryable = status_code in (429, 500, 502, 503, 504) or isinstance(e, errors.ServerError)
+            print(f"  [第 {attempt} 次失敗] {model} API 錯誤（狀態碼 {status_code}）：{e}")
+            if is_retryable and attempt < max_retries:
+                print(f"  ⏳ 等待 {delay} 秒後重試...")
+                time.sleep(delay)
+            else:
+                raise
+        except Exception as e:
+            err_msg = str(e).lower()
+            is_timeout = "timeout" in err_msg or "timed out" in err_msg or "connection" in err_msg
+            print(f"  [第 {attempt} 次失敗] {model} 連線異常：{e}")
+            if is_timeout and attempt < max_retries:
+                print(f"  ⏳ 等待 {delay} 秒後重試...")
                 time.sleep(delay)
             else:
                 raise
@@ -56,25 +83,44 @@ class DailyBrief(BaseModel):
     items: list[NewsItem] = Field(description="精選重點新聞清單（3到5則）")
 
 
-def fetch_news(feed_urls: list[str], limit_per_feed: int = 8) -> tuple[str, dict[str, str]]:
+def fetch_news(
+    feed_urls: list[str],
+    limit_per_feed: int = 8,
+    timeout: int = 15,
+    retries: int = 2,
+) -> tuple[str, dict[str, str]]:
+    """使用 requests 設定 15 秒逾時與重試抓取 RSS，避免單一網站卡死整支程式"""
     articles = []
     link_map: dict[str, str] = {}
     seen_titles = set()
     idx = 1
+
     for url in feed_urls:
-        try:
-            feed = feedparser.parse(url)
-            for entry in feed.entries[:limit_per_feed]:
-                title = getattr(entry, "title", "").strip()
-                link = getattr(entry, "link", "").strip()
-                if title and title not in seen_titles:
-                    seen_titles.add(title)
-                    news_id = f"N{idx}"
-                    link_map[news_id] = link
-                    articles.append(f"[{news_id}] 標題：{title}")
-                    idx += 1
-        except Exception as e:
-            print(f"[警告] 讀取 RSS 失敗 ({url})：{e}")
+        feed = None
+        for attempt in range(1, retries + 1):
+            try:
+                resp = requests.get(url, headers=REQUEST_HEADERS, timeout=timeout)
+                resp.raise_for_status()
+                feed = feedparser.parse(resp.content)
+                break
+            except Exception as e:
+                print(f"  [警告] 讀取 RSS 第 {attempt} 次失敗 ({url})：{e}")
+                if attempt < retries:
+                    time.sleep(3)
+
+        if not feed or not getattr(feed, "entries", None):
+            continue
+
+        for entry in feed.entries[:limit_per_feed]:
+            title = getattr(entry, "title", "").strip()
+            link = getattr(entry, "link", "").strip()
+            if title and title not in seen_titles:
+                seen_titles.add(title)
+                news_id = f"N{idx}"
+                link_map[news_id] = link
+                articles.append(f"[{news_id}] 標題：{title}")
+                idx += 1
+
     return "\n".join(articles), link_map
 
 
@@ -85,7 +131,11 @@ def generate_brief(
     raw_news: str,
     link_map: dict[str, str],
 ) -> DailyBrief:
-    prompt = f"以下是今日蒐集到的「{topic_name}」相關新聞清單，請從中挑選 3 到 5 則最重要、不重複的消息並整理成結構化晨報，務必填入正確的 news_id：\n\n{raw_news}"
+    prompt = (
+        f"以下是今日蒐集到的「{topic_name}」相關新聞清單，"
+        f"請從中挑選 3 到 5 則最重要、不重複的消息並整理成結構化晨報，"
+        f"務必填入正確的 news_id：\n\n{raw_news}"
+    )
     last_error = None
     for model_name in FALLBACK_MODELS:
         try:
@@ -102,13 +152,18 @@ def generate_brief(
                 ),
             )
             brief = DailyBrief.model_validate_json(response.text)
+            if not brief.items:
+                raise ValueError("AI 回傳的新聞清單為空")
             for item in brief.items:
                 item.url = link_map.get(item.news_id, "")
+            print(f"  ✅ {model_name} 生成成功（共 {len(brief.items)} 則）")
             return brief
         except Exception as e:
             last_error = e
-            print(f"  -> {model_name} 暫時無法使用（{e}），切換下一個...")
+            print(f"  -> {model_name} 暫時無法使用，切換下一個備援模型...")
     raise last_error
+
+
 def send_to_line(topic_name: str, brief: DailyBrief, color: str = "#1e293b"):
     token = os.getenv("LINE_CHANNEL_ACCESS_TOKEN")
     user_id = os.getenv("LINE_USER_ID")
@@ -116,7 +171,6 @@ def send_to_line(topic_name: str, brief: DailyBrief, color: str = "#1e293b"):
         print(f"⚠️ 未設定 LINE 金鑰，跳過 LINE 推播（{topic_name}）")
         return
 
-    # 確保主題色是標準 #RRGGBB 格式
     theme_color = color.strip() if color else "#1e293b"
     if not theme_color.startswith("#"):
         theme_color = f"#{theme_color}"
@@ -160,7 +214,6 @@ def send_to_line(topic_name: str, brief: DailyBrief, color: str = "#1e293b"):
                 }
             )
 
-        # 加上「關注焦點」淺灰底色區塊
         if takeaway:
             item_box["contents"].append(
                 {
@@ -254,16 +307,21 @@ def send_to_line(topic_name: str, brief: DailyBrief, color: str = "#1e293b"):
         ],
     }
 
-    resp = requests.post(
-        "https://api.line.me/v2/bot/message/push",
-        headers=headers,
-        json=payload,
-        timeout=15,
-    )
-    if resp.status_code == 200:
-        print(f"✅ 已成功推播「{topic_name}」卡片至 LINE！")
-    else:
-        print(f"❌ LINE 推播失敗 ({resp.status_code}): {resp.text}")
+    try:
+        resp = requests.post(
+            "https://api.line.me/v2/bot/message/push",
+            headers=headers,
+            json=payload,
+            timeout=15,
+        )
+        if resp.status_code == 200:
+            print(f"✅ 已成功推播「{topic_name}」卡片至 LINE！")
+        else:
+            print(f"❌ LINE 推播失敗 ({resp.status_code}): {resp.text}")
+    except Exception as e:
+        print(f"❌ LINE 推播發生連線錯誤：{e}")
+
+
 def send_to_discord(webhook_url: str, topic_name: str, color: int, footer: str, brief: DailyBrief):
     tw_now = datetime.now(timezone(timedelta(hours=8)))
     date_str = tw_now.strftime("%Y/%m/%d")
@@ -293,81 +351,141 @@ def send_to_discord(webhook_url: str, topic_name: str, color: int, footer: str, 
         ],
     }
 
-    res = requests.post(webhook_url, json=payload, timeout=15)
-    if res.status_code in (200, 204):
-        print(f"[成功] 已推播「{topic_name}」至 Discord！")
-    else:
-        print(f"[失敗] 推播「{topic_name}」錯誤（狀態碼 {res.status_code}）：{res.text}")
+    try:
+        res = requests.post(webhook_url, json=payload, timeout=15)
+        if res.status_code in (200, 204):
+            print(f"[成功] 已推播「{topic_name}」至 Discord！")
+        else:
+            print(f"[失敗] 推播「{topic_name}」錯誤（狀態碼 {res.status_code}）：{res.text}")
+    except Exception as e:
+        print(f"[失敗] Discord 推播連線異常（不影響 JSON 存檔）：{e}")
+
+
+def send_failure_alert(failed_topics: list[str], tw_time: str) -> None:
+    """若有主題更新失敗，且已設定 ALERT_DISCORD_WEBHOOK，則主動發送告警通知"""
+    if not ALERT_DISCORD_WEBHOOK or not failed_topics:
+        return
+
+    payload = {
+        "username": "AI 晨報監控告警",
+        "embeds": [
+            {
+                "title": "⚠️ AI 晨報排程部分/全部失敗",
+                "description": (
+                    f"執行時間：{tw_time}\n"
+                    f"以下主題本次更新失敗（已自動保留前次舊資料）：\n"
+                    + "\n".join(f"• {name}" for name in failed_topics)
+                ),
+                "color": 0xDC2626,
+            }
+        ],
+    }
+    try:
+        requests.post(ALERT_DISCORD_WEBHOOK, json=payload, timeout=10)
+        print("🚨 已發送失敗告警通知至 Discord。")
+    except Exception as e:
+        print(f"[警告] 告警通知發送失敗：{e}")
 
 
 def main():
-    from datetime import datetime, timezone, timedelta
-
     if not GEMINI_API_KEY:
-        print("[錯誤] 讀不到 GEMINI_API_KEY，請檢查 .env 格式並記得按 Ctrl+S 存檔。")
-        return
+        print("[錯誤] 讀不到 GEMINI_API_KEY，請檢查 .env 或 GitHub Secrets 設定。")
+        sys.exit(1)
 
     config = load_config()
-    client = genai.Client(api_key=GEMINI_API_KEY)
     client = genai.Client(
         api_key=GEMINI_API_KEY,
         http_options=types.HttpOptions(timeout=60_000),
     )
 
-    # 記錄台灣時間，準備把 5 份晨報存進字典
     tw_time = datetime.now(timezone(timedelta(hours=8))).strftime("%Y/%m/%d %H:%M")
-    # 先讀取舊資料，避免某主題塞車被跳過時，把原本的資料洗掉
-    if os.path.exists("latest_briefs.json"):
-        with open("latest_briefs.json", "r", encoding="utf-8") as f:
-            try:
-                saved_briefs = json.load(f)
-            except json.JSONDecodeError:
-                saved_briefs = {}
-    else:
-        saved_briefs = {}
 
-    for topic in config["topics"]:
-        print(f"\n正在處理：{topic['name']}...")
+    # 讀取現有資料，若部分主題異常則自動保留前次內容，避免資料被洗白
+    saved_briefs = {}
+    if os.path.exists("latest_briefs.json"):
+        try:
+            with open("latest_briefs.json", "r", encoding="utf-8") as f:
+                saved_briefs = json.load(f)
+        except (json.JSONDecodeError, OSError) as e:
+            print(f"[警告] 舊的 latest_briefs.json 格式異常，將重新建立：{e}")
+            saved_briefs = {}
+
+    topics = config.get("topics", [])
+    success_topics: list[str] = []
+    failed_topics: list[str] = []
+
+    for idx, topic in enumerate(topics, start=1):
+        topic_name = topic["name"]
+        print(f"\n[{idx}/{len(topics)}] 正在處理：{topic_name}...")
 
         raw_news, link_map = fetch_news(topic["feeds"])
         if not raw_news:
-            print(f"[警告] {topic['name']} 沒有抓到新聞。")
+            print(f"[跳過] {topic_name} 沒有抓到任何新聞，保留前次資料。")
+            failed_topics.append(f"{topic_name}（RSS 無資料）")
             continue
 
         color_int = int(topic["color"].lstrip("#"), 16)
         try:
-            brief = generate_brief(client, topic["name"], topic["system_instruction"], raw_news, link_map)
+            brief = generate_brief(
+                client,
+                topic_name,
+                topic["system_instruction"],
+                raw_news,
+                link_map,
+            )
         except Exception as e:
-            print(f"[跳過] {topic['name']} 生成失敗（伺服器忙碌）：{e}")
+            print(f"[跳過] {topic_name} 所有模型皆失敗（保留前次資料）：{e}")
+            failed_topics.append(f"{topic_name}（AI 生成失敗）")
             continue
 
-        # 1. 存入資料庫字典（以關鍵字當作索引，之後 LINE 按鈕點選就能秒回）
-        keyword = topic.get("keyword", topic["name"])
+        # 1. 更新資料庫字典（僅於有效產出時覆蓋）
+        keyword = topic.get("keyword", topic_name)
         saved_briefs[keyword] = {
-            "name": topic["name"],
+            "name": topic_name,
             "color": topic["color"],
             "updated_at": tw_time,
-            "brief": brief.model_dump() if hasattr(brief, "model_dump") else brief
+            "brief": brief.model_dump() if hasattr(brief, "model_dump") else brief,
         }
+        success_topics.append(topic_name)
 
-        # 2. 有設定 Discord Webhook 才推播（留空就只存檔，不洗版）
+        # 2. 有設定 Discord Webhook 才推播
         webhook_env = topic.get("webhook_env", "").strip()
         webhook_url = os.getenv(webhook_env, "").strip() if webhook_env else ""
         if webhook_url:
-            send_to_discord(webhook_url, topic["name"], color_int, topic["footer"], brief)
+            send_to_discord(webhook_url, topic_name, color_int, topic["footer"], brief)
         else:
-            print(f"[略過 Discord] {topic['name']} 未設定 Webhook，僅存檔給 LINE 點選。")
+            print(f"[略過 Discord] {topic_name} 未設定 Webhook，僅存檔給 LINE 點選。")
 
-        # 3. 如果要早上 7 點主動推播到 LINE，把下面這行的 # 拿掉
-        # send_to_line(topic["name"], brief, topic["color"])
-        # 每個主題跑完停 15 秒，避開免費版每分鐘 5 次 (RPM) 限制
-        print("⏳ 休息 15 秒再處理下一個主題...")
-        time.sleep(15)
+        # 3. 維持全手動零推播模式（不消耗 LINE 免費推播額度）
+        # send_to_line(topic_name, brief, topic["color"])
 
-    # 全部跑完後，存成 latest_briefs.json
-    with open("latest_briefs.json", "w", encoding="utf-8") as f:
-        json.dump(saved_briefs, f, ensure_ascii=False, indent=2)
-    print(f"\n✅ 已成功將 {len(saved_briefs)} 份晨報存入 latest_briefs.json！")
+        # 最後一個主題跑完不需多等 15 秒
+        if idx < len(topics):
+            print("⏳ 冷卻 15 秒，避開免費版 RPM 頻率限制...")
+            time.sleep(15)
+
+    # 只有在至少有資料可寫時，以原子寫入更新 JSON
+    if saved_briefs:
+        save_json_atomically("latest_briefs.json", saved_briefs)
+        print(f"\n✅ 已安全寫入 latest_briefs.json（共 {len(saved_briefs)} 份主題）")
+
+    # 印出本次執行總結
+    print("=" * 45)
+    print(f"📊 執行總結（{tw_time}）")
+    print(f"  成功：{len(success_topics)} 個主題")
+    print(f"  失敗：{len(failed_topics)} 個主題")
+    if failed_topics:
+        print(f"  失敗清單：{', '.join(failed_topics)}")
+    print("=" * 45)
+
+    if failed_topics:
+        send_failure_alert(failed_topics, tw_time)
+
+    # 若全部主題皆失敗，回傳非零狀態碼讓 GitHub Actions 標紅並自動寄信通知
+    if topics and len(success_topics) == 0:
+        print("❌ 本次全部主題皆更新失敗，觸發排程錯誤警報。")
+        sys.exit(1)
+
 
 if __name__ == "__main__":
     main()
