@@ -2,30 +2,30 @@
   "台股焦點": {
     "name": "台股盤前盤後",
     "color": "#D32F2F",
-    "updated_at": "2026/12/10 08:09",
+    "updated_at": "2026/12/10 23:38",
     "brief": {
-      "headline": "台股震盪加劇，權值除息與FOMC前夕聚焦營收創高股",
+      "headline": "台股反彈震盪靜待FOMC決議 關注台積電除息與營收亮眼股",
       "items": [
         {
-          "news_id": "N3",
-          "title": "台積電除息影響指數 台達電營收創同期高",
-          "summary": "台積電除息估將蒸發大盤逾55點；台達電公告11月營收達719.59億元，改寫歷年同期新高，展現穩健基本面支撐力道。",
-          "takeaway": "關注權值股除息填息動能，以及營收創高權值股的股價防禦力。",
+          "news_id": "N4",
+          "title": "台積電除息影響指數 台達電11月營收創同期高",
+          "summary": "台積電除息開盤預計蒸發大盤逾55點；權值股台達電公布11月營收達719.59億元，創下歷年同期新高。",
+          "takeaway": "關注權值股除息影響及台達電等績優電子股買盤。",
           "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE56VjRxWldfMVNRbkFaYzJCMTRmSzRGZmthYi1jbXp3LU5hUVpKTDFleUhyOUZNT2p5MHJ5T1VVSTFWVnhSTWgwbWsxNDh5VGs?oc=5"
         },
         {
-          "news_id": "N1",
-          "title": "費半拖累大盤震盪逾644點 聚焦營收強勢股",
-          "summary": "受輝達財報遲交衝擊費半，台股盤中劇烈震盪逾644點；市場屏息靜待FOMC利率決議，資金轉向盟立、健鼎等營收創新高個股。",
-          "takeaway": "國際變數干擾引發高檔震盪，資金聚焦於具備營收動能的業績黑馬。",
-          "url": "https://news.google.com/rss/articles/CBMisgVBVV95cUxQMHBjY0s4emN6bnlqdHF3bVlCU1J5S0VNbDkwTFZ5YWYwSGdtSlhYWkpsd2o3ZVBvTXdzczNNZDFJamhyQkt1NElpVlAyTjVGRVRIR2cxSi12Y2tZbjExeHV3TUQ3RDk5bHRwdmRoRVhrQ2UxUG5aUHQyMGJkNmdwVkVGU08zVEFKVlFQNlRfSlVwd3ZYcmp1c3JPNXUyVkxzMktkcjJ2UHJaeFNpNkIzVWlwdjlRbmhTTVBkbmh5VFBxdlBQYmtUNHcwQV9CZjRfM09iZXBkWXZNQ3VUekY0VTFKV0I1MmEzOGxYcUoxZk1XcVByQ0taY2dZalRRMGtJcm90T1RnM0JMQm00b3A2TzJrM2FLbGlGVmFWNkVjdnN1eXN1eC1DQnZKT1VzcWZHbXg4N3JrWmxCQXBCVmxMLXg4cjh0T2JEUTdERkQ4V3N1T0N4Z2NxQmtQUE51em15eWRfNXlyY2NGVUdYNWdicWpZMzgyWXRDbW5KT1pfb3NWZkxvdjBoSG9ndXVRME1HbnVNQzRjcGJ4STdIcDBWMEdoclNKWGo1UlNKTUw0NG04dm1kQUhldWJyd2d4WXZYNXVzQk1NNTBrSEhXNEJNWjJXZGxEX0FuMFJHV0RWc3J0em5LV1lqTk5yQkM3NHdVaFd0R1VUVEpTMzVPMEFmS2FueEVvX2hRbmQ2SU5BZTZjM0lYbmd2MnVoZGl2V0k5b3g2TXY1bmdMaGstQmZwNGppcURjMjFSNExXd2plRXBPZ2Mtei1CMUl1MHdDSFoyd2UzTHdtdTBTWDZNT0o1VDlBWVdXQWIweG9vTnVnSHlxRG1XVk1Kb1Z2elRtT3dBOEFXTGlWaUtoeDRTVHkwSmNJcFBaOXN3ZGt5NEprRHR2QWlPZmNpdG5SWUtPWnVFQ1E?oc=5"
+          "news_id": "N5",
+          "title": "台股收漲246點 機器人概念股4檔強勢亮燈漲停",
+          "summary": "台股盤後加權指數收漲246點，盤中題材股發酵，機器人概念股強勢崛起，共有4檔個股亮燈漲停。",
+          "takeaway": "短線留意機器人概念股等題材族群的資金延續性。",
+          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPQmVfQmxOdHdZY0FRclNISm1IZ1pJR1lyUF9sN1FZLWVfU2pCaUI3VG1NZVF5TlE1QUlrdTk5TVVJVld3bWZqTEh2eHhVaS05UnlsMG9Da05GVmdPc1psbTJKTlg0OVM3M09DTmJDZ0NScWQ5X2xSSnNHUE9OVW9lcVI2aFNSd19kS1E?oc=5"
         },
         {
-          "news_id": "N7",
-          "title": "健鼎強攻漲停 加權指數呈現量縮震盪",
-          "summary": "健鼎受惠基本面強勁逆勢亮燈漲停，帶動相關題材族群走強，但整體大盤觀望氣氛濃厚，加權指數呈現量縮震盪整理格局。",
-          "takeaway": "指數缺乏量能下難有齊漲行情，盤面選股以單兵突破的題材股為核心。",
-          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNNmdWS1h6VlZFc1pleGhudlpVY2RwQV9lUHhnazQ2RU92WUlocHZkVGpNT2JHZEJSYnpkU2VMZ29iQjZ1dHZGbTZkcDBmbjZrZ3hJS0hDZEw4U2l1Z3pKVFQ2dmxjOTNLeTNUSFpUOWN1cHl4aTlfeGptLTVrcEtkdWZwemRHVzQtTHc?oc=5"
+          "news_id": "N1",
+          "title": "輝達與FOMC效應引發大盤震盪 鎖定營收創高股",
+          "summary": "輝達財報效應拖累費半，台股劇烈震盪逾644點。市場靜待FOMC決議，資金聚焦盟立、健鼎與松瑞藥等營收創高股。",
+          "takeaway": "關鍵利空消化後，資金傾向防守並回歸營收表現優異股。",
+          "url": "https://news.google.com/rss/articles/CBMisgVBVV95cUxPbzhzTnNBM0FEdy1SSjN6OXJIUE5lV0g5TjF6bnV0dG1taEhIWWctSW5yWGNpWi1pQVd0dE1OVkYyU2E5dmpoQURMN3dobzRwYXFoQ3JvNzBORFZVMUU3TUVkWjJqM1VZX2lnLURNQ2hhVUNZemloVmJVeEtIeUQ4cXpQa0VXT1BUOUVMcVpxend2ZmR2a0NWMVlNSDJ0X0JTWk1jZFlVRXNTWjRLei1lQ3Nfa043MDBoT3ljQ1hNSzI1ZlNtbTIyOHJNUWt5My1Xel9aVkJFOVV1ZnhZLWR6Ri1iYnlIYU1MR3RwNEczYW5fMjMyRm9QYUQ0SVg5d3c5NFZlUmxYeXZWNGtxQkRhUjJQbkJTQUNPTzhjeTgwb2wtb3JaM0V1YTlKU0lxWmJmN3E5RXROdG9aNjNFS0NnMVFMemZPODFVRGg3VVpjVEEyaF90bVFFV004Y2VOdFNsU1U4bTRPTGVQamNOU0o1QUIxcWhaMDNTT0NlYnJULVpuUHdIRGI4a1daTUQ3WWV3YTM2c09lZHRfUmNOUm5Pd0lqakxEQ3k3QllMb3ZyMnhEZVRZUUczelEwNC1ocF9mUFR2dC1YYkVUYk9tQ1VUUnZMUEFhc2NOdDVBdlhCR3A2T28xbjlubm5mTmNlR011d1FEUE51emRyNFFQSGVrbnE1V0xmZFFoMVVkVE9NVHJLU3Y0UGNoNzJYaW9GajlYOFZJaVNWYVlBbEFzWjJlZGl4SXhrVTFzUThjeHZ0blJvZi1yZU41dmk2aVdYSV9pUDhOU2duRUQtQVI0Tmw5YXRmQ1BlUlJtNVlvc2VVRVhqbjJyUVk0Tno0ekx3TzlBeTU5WjlDX3hDalF2LXBRMUpwU0stWFFoSm5TcjZQUW1jQVdhQXNTOE92Z0tIRU40YWc?oc=5"
         }
       ]
     }
@@ -64,30 +64,30 @@
   "AI趨勢": {
     "name": "AI 趨勢晨報",
     "color": "#6A1B9A",
-    "updated_at": "2026/12/10 08:09",
+    "updated_at": "2026/12/10 23:38",
     "brief": {
-      "headline": "AI代理加速落實企業生態，客製晶片與雲端自主運力雙線爆發",
+      "headline": "AI應用爆發稱霸行動市場，運算能耗與企業代理安全成焦點",
       "items": [
         {
-          "news_id": "N2",
-          "title": "博通財測看優，客製化AI晶片需求大爆發",
-          "summary": "博通最新財測優於預期，顯示OpenAI、Google與Anthropic等巨頭皆加速搶攻客製化AI晶片，帶動晶片產業鏈成長。",
-          "takeaway": "科技巨頭自研ASIC趨勢明確，供應鏈將面臨客製化晶片重新洗牌的契機。",
-          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1neVN5blJEb2g0NmhUbFRiSkU5QTY1OXh0bEdYSnUyWXE2RGpCTUtKTHNlMFJuRnRlNEtoSEtiNHRIWWtwR3BXeXJwWDJ2ZXVWQXdFc1lqMlNBVVdvWldZbkZ3?oc=5"
+          "news_id": "N8",
+          "title": "ChatGPT與Gemini包辦iPhone下載榜前二",
+          "summary": "ChatGPT連續兩年榮登全美iPhone免費下載榜首，Google Gemini亦狂升8名奪得亞軍，顯示生成式AI熱度已超越傳統社群軟體。",
+          "takeaway": "AI軟體強勢佔領終端裝置，行動端流量紅利正加速向生成式AI工具傾斜。",
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBhOGhJWVNpUU1SOWJLa3ExcVo0UWtxakd0Nm9vRXlBVFpyMmRFYXdUWWNwV1NGTzB4amNKZEJrNl9aLWJaNmt5WVFKSDE5UFk?oc=5"
+        },
+        {
+          "news_id": "N3",
+          "title": "OpenAI揭露AI推論耗電量數據",
+          "summary": "OpenAI首次揭露數據，顯示用戶每進行一次ChatGPT推論請求，平均耗電量足以讓一般電視運作超過2分鐘，引發對算力能源負擔的關注。",
+          "takeaway": "隨著AI推論請求量暴增，綠色算力與晶片能效將成為未來技術競爭核心。",
+          "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5NaFl6ZmpKN1pNcUtGLU8tTHVzdk51TTk0SXF1anRtaXpncjF4Nzl1VGJGdjVtOHN3TFF6UlZqMW80NEFBNUlKVFBQTjRTdw?oc=5"
         },
         {
           "news_id": "N7",
-          "title": "Google企業版Gemini Agent全球開放登場",
-          "summary": "Google宣佈企業版Gemini agent全球開放，深度整合至Gmail與Workspace，讓代理化身為隨身AI同事。",
-          "takeaway": "AI Agent邁入辦公軟體的全面實踐期，企業自動化效率將大幅提升。",
-          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQWUYtVDZzMDBvNFFHTjFFeTNBMFNaR3M2SVVVd0pJVVAxRVBEOWVXNnUwNXN6ZFlTc05rYmZNV0s1NktLSlNUVkhETmlLRW5nd01RaEpaOW5uVFZyMUcyeU91TlNBOXRLN1ZPX3Z6QkVQN21kaDRXdTlrU3VURlhwYUIxUQ?oc=5"
-        },
-        {
-          "news_id": "N1",
-          "title": "OpenAI為ChatGPT Dot打造專屬信箱",
-          "summary": "OpenAI賦予ChatGPT Dot專屬信箱功能，使AI工作代理能在雲端不間斷獨立運作與執行各類任務。",
-          "takeaway": "AI Agent具備獨立通訊能力，象徵雲端自動化自主工作流程的重要突破。",
-          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE4yTnBvZ2Z5czRlMXFoVWhwellPUFJFNzluanlHZjZzSkU5R0xHU2FOTl9zYVEwTTRNWGZOLUNGdlI2ZXY5b3B5UjE1Y0N4b012RmNGRThLYnZQam1Ha3YzZjhNSk5Xdw?oc=5"
+          "title": "Google Gemini代理進駐Workspace",
+          "summary": "Google為Workspace導入Gemini AI代理，賦予專屬信箱與身份，並預設零存取權限，落實AI同事權限化管理。",
+          "takeaway": "AI代理走向企業實務，權限控管與資訊安全成為部署AI同工的關鍵第一步。",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9HaWtDN1htQlVsZW1uOVU4QXB6VThFcnpjMDJwMTladnR3b0NSbnRjWmtVS3lkVFdObENQNG9CMGU0cG9FSXVLUFJLS0pCR3M1SmlVLUNUVzQzWXpkN0dvZGY3MzNSSURwV2FSS3RIS1dmYlhDWmJVVWhzWXI0Zjg?oc=5"
         }
       ]
     }
@@ -95,30 +95,30 @@
   "科技巨頭": {
     "name": "科技巨頭最新資訊",
     "color": "#0F172A",
-    "updated_at": "2026/12/10 08:09",
+    "updated_at": "2026/12/10 23:38",
     "brief": {
-      "headline": "輝達壓線補交延遲財報並示警風險，台積電長期價值再獲外媒點名肯定",
+      "headline": "科技巨頭推AI代理商用，蘋果攜手台積電搶攻2奈米",
       "items": [
         {
-          "news_id": "N1",
-          "title": "黃仁勳年薪砍至1美元展現承擔決心",
-          "summary": "輝達壓線繳交季報，執行長黃仁勳基本年薪大砍至1美元，且相關獎金與股權獎勵將停發至2028年，以因應近期財報延遲帶來的公司治理責任。",
-          "takeaway": "高管自願降薪展現負責態度，有助於在內控爭議中穩定市場與投資人信心。",
-          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9sc1VEMFNtTUJpeWpGZ3NMS1ZFUGZ2OTRXQWpqZkZfWFNCRXRDdFhkc3FnZm0xcTlOYlptMlJ1bVhfZHV5Z3BOaU1obllOZGZT?oc=5"
+          "news_id": "N3",
+          "title": "Google推出Gemini Agent子代理人minis",
+          "summary": "Google宣布推出Gemini Agent子代理人minis，進一步擴大開放企業端客戶使用，加速生成式AI技術於企業自動化流程與應用情境落地。",
+          "takeaway": "顯示科技巨頭正全力將AI代理人技術轉化為可商業化的企業級產品服務。",
+          "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBnQkxHN1l0R0NpMDA2SlJ6dU11Sm1EUlhxZk16YW5ES3A2Y2x3Z2dFeTh5SUZFYUZVUzMwakRJLWZESjc4SHBSdkNXYlFMdw?oc=5"
         },
         {
-          "news_id": "N2",
-          "title": "輝達示警在台管制晶片交付面臨重罰",
-          "summary": "輝達補交第三季財報並示警，在臺灣交付的受管制產品可能面臨美國監管機構重大罰款，凸顯美中科技戰升溫下晶片出口合規風險升高。",
-          "takeaway": "美對中出口管制持續收緊，科技供應鏈面臨更嚴格的合規審查與潛在法律風險。",
-          "url": "https://news.google.com/rss/articles/CBMilANBVV95cUxNNWVBRVd5ODdZR0RUbUNraVhHWFdWSXRMQVd0UjBCMUxweEdnSjlLbHROdEs2NUt6LVBtY0VIanhBV2Q5dGVJekprYURhU1NnODFXYVBVUXlJWW9RWmQyWnkzT1NrMGhKeEx2T1ExUFlRUThhM29RZDluQVFSX05RRDdwV2dOLWlBRHFVV0JybEJyQVhXQ2JhSl9IaEJMd09Lcjd0dlcteEVvMjhsaWM5ZThaRlp2V3ptQVkweTZMbmROZDRxYzNiT2xVZ3pzNkRjZkVodzhsaDYzQjNJV0t1U19KQm9ndXZ0SXRiSE5VNEV4MFA1U2dJN2ZjcmxSRGNIaDU1UTFzbGFhdFZvYWxLWDI2R1lZbjBXQzU4SzlEU3JGZXdWU01aSXpVNmFpR21jSUFIZ0NBczNsNlRtLVhSalYyZXZ1LUxfVmIzY0VoMzJ2a3k5VWVsQ3ViMFRYT19iM2xMNjV3eTZEOHFYUGx1RmdxOXFQNjJpY050ZEU4ekZpU3RaV3BYd2VGYW9ucF83eTBEMg?oc=5"
+          "news_id": "N7",
+          "title": "蘋果旗艦新機開價1199美元 首搭台積2奈米",
+          "summary": "蘋果預計推出的旗艦新機開價1,199美元，將首次搭載台積電2奈米先進製程晶片，展現次世代晶片效能與極致定價策略。",
+          "takeaway": "凸顯台積電先進製程霸主地位，高階手機效能升級引發市場高度關注。",
+          "url": "https://news.google.com/rss/articles/CBMimgJBVV95cUxQelRqQlZDX1VSQWdiZ0N4LWV0bEIxcG5lSmpzQm1qTkdvNTVXblkzYVBraGJMbHh4ZGl0QnNXZVNVWi1RTTdLNXRSQUJ5dXlOZ29Ga0I1UU1vaS1DeDJkNUgtTHJvbFBHNDhma0JLck9xOERURXhhc0hPamx1bEZ6aVlXNDJ0cUQ3UkhrRGxGd01nVE1XdGFKSGVXUEczMnBsX0F1MXVWWHJaZGZBelhwVGlia0ZGaU5FWWsxQWI1YlZqaVQwZ1I1Ymx2U0FNX3BDVjVVLW1pQ3U0UWVCN3lfNlRBMkk2cV94LUktQjdhOFZJakQ1STZzU2RYdDZqNFFaM1VtVWktVS1FeFFoMVpoazR2aVUyTDFMM2c?oc=5"
         },
         {
-          "news_id": "N5",
-          "title": "台積電長期競爭力獲外媒點名看好",
-          "summary": "外媒最新分析看好台積電等三檔具備長期優勢的指標股，強調先進製程技術護城河穩固，建議投資人著眼未來十年的長線複利回報。",
-          "takeaway": "先進製程獨占鰲頭，確立台積電在AI長期硬體基礎架構上的關鍵壟斷地位。",
-          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9XUGctam9WVklWU3pENDkycGtKNVZ5Si1TSUU4b3BmMEpTY085V21GZWc2UGxzUVVYY0JYYVhwTEh1MEFoUTZ5UUVLR25lNUo1RThSU2kyUlFCbzFxRlNN0gFkQVVfeXFMUHF3Zk9OT2J4YUNic2lzODJhWkVDNi1qa05RWVZKVU02ekdtc2RET2FCY1pDbElGUWhNdkV4S0tEcGdDRTBOUTZWclk0V09VYVRrNXAwbVBacGlHSW1vdmF0TGZkNQ?oc=5"
+          "news_id": "N8",
+          "title": "台積電11月營收5619億 累計突破5兆元",
+          "summary": "台積電公布11月營收5,619億元創單月歷史次高，前11月累計營收突破5兆元大關，強勁動能來自先進製程與高運算需求。",
+          "takeaway": "驗證AI與高效能運算晶片需求持續強勁，奠定晶圓代工龍頭成長動能。",
+          "url": "https://news.google.com/rss/articles/CBMixwNBVV95cUxQLXU1cjg3TkZLTjdvSEJGQXF2SUFDaHptMmM4eldOWHNWYW1RQ1Bzem9BM3A0RTU4SmluYWF4azEtdTE4Zm5qaW5iWW44RExZRmotbWVUd2xlUEVEcXU4OEN5X0dyQU1FNEptdEQ3dEp3RnF2NTI1UElWSDdpRVpEazk0alk5bjNrd1gzMmRYRC02bkpLVEhLUWd2eG1kMHhlQ1I5eEg3OFNEUHRZWUJHdU5BQWZjSEtDMUxHUUhwdnc1YzVwWkZjV3hkcnE1ckZpdDk1OXAwUmtGNnlqbFQ3OFlZUkFKU1AzbDdUR0lhMUtHcnJFcXg1bXdfWFBFU2dqa2paYkVKemJRQmIzcDh2aUtiTjl4OFBGLTJKeFp0Q01ldmx2MlRCNmV4OE44SGdzVmdwU0JFNjVEb0Z6c0RIYTFSWkdhSkJEaHN1OVQ0T1QxWUEwdThHelZlYW91WUxIazFPdUVyb2FHS05xRFBhT21qakxiZUtwQzhiNlF0Z0dEdzN2aVhlUHh3YUdwZUU3M3cwT29ZRGJRRjEzZEs0X0c2RlNGbGNScXdSa3ZYei1GVjZES1hNZ282TlY3b2JNSDVOZ3VsTQ?oc=5"
         }
       ]
     }
