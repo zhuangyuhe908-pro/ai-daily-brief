@@ -41,33 +41,6 @@ def save_json_atomically(filepath: str, data: dict) -> None:
     os.replace(tmp_path, filepath)
 
 
-def generate_with_retry(client, model, contents, config=None, max_retries=2, delay=20):
-    """針對 429 頻率限制、5xx 伺服器忙碌與網路逾時做重試；其他錯誤立即交給下一個備援模型"""
-    for attempt in range(1, max_retries + 1):
-        try:
-            return client.models.generate_content(
-                model=model,
-                contents=contents,
-                config=config,
-            )
-        except errors.APIError as e:
-            status_code = getattr(e, "code", None)
-            is_retryable = status_code in (429, 500, 502, 503, 504) or isinstance(e, errors.ServerError)
-            print(f"  [第 {attempt} 次失敗] {model} API 錯誤（狀態碼 {status_code}）：{e}")
-            if is_retryable and attempt < max_retries:
-                print(f"  ⏳ 等待 {delay} 秒後重試...")
-                time.sleep(delay)
-            else:
-                raise
-        except Exception as e:
-            err_msg = str(e).lower()
-            is_timeout = "timeout" in err_msg or "timed out" in err_msg or "connection" in err_msg
-            print(f"  [第 {attempt} 次失敗] {model} 連線異常：{e}")
-            if is_timeout and attempt < max_retries:
-                print(f"  ⏳ 等待 {delay} 秒後重試...")
-                time.sleep(delay)
-            else:
-                raise
 
 
 class NewsItem(BaseModel):
@@ -130,37 +103,55 @@ def generate_brief(
     system_instruction: str,
     raw_news: str,
     link_map: dict[str, str],
+    max_rounds: int = 2,
+    round_delay: int = 15,
 ) -> DailyBrief:
+    """快速切換備援＋動態置頂：遇到塞車立即換模型，成功後自動升為第一順位"""
     prompt = (
         f"以下是今日蒐集到的「{topic_name}」相關新聞清單，"
         f"請從中挑選 3 到 5 則最重要、不重複的消息並整理成結構化晨報，"
         f"務必填入正確的 news_id：\n\n{raw_news}"
     )
+    config = types.GenerateContentConfig(
+        system_instruction=system_instruction,
+        response_mime_type="application/json",
+        response_schema=DailyBrief,
+        temperature=0.3,
+    )
     last_error = None
-    for model_name in FALLBACK_MODELS:
-        try:
-            print(f"  -> 嘗試呼叫 {model_name}...")
-            response = generate_with_retry(
-                client=client,
-                model=model_name,
-                contents=prompt,
-                config=types.GenerateContentConfig(
-                    system_instruction=system_instruction,
-                    response_mime_type="application/json",
-                    response_schema=DailyBrief,
-                    temperature=0.3,
-                ),
-            )
-            brief = DailyBrief.model_validate_json(response.text)
-            if not brief.items:
-                raise ValueError("AI 回傳的新聞清單為空")
-            for item in brief.items:
-                item.url = link_map.get(item.news_id, "")
-            print(f"  ✅ {model_name} 生成成功（共 {len(brief.items)} 則）")
-            return brief
-        except Exception as e:
-            last_error = e
-            print(f"  -> {model_name} 暫時無法使用，切換下一個備援模型...")
+
+    for round_num in range(1, max_rounds + 1):
+        for model_name in list(FALLBACK_MODELS):
+            try:
+                print(f"  -> [第 {round_num} 輪] 嘗試呼叫 {model_name}...")
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                    config=config,
+                )
+                brief = DailyBrief.model_validate_json(response.text)
+                if not brief.items:
+                    raise ValueError("AI 回傳的新聞清單為空")
+                for item in brief.items:
+                    item.url = link_map.get(item.news_id, "")
+
+                # 動態置頂：把剛剛成功的模型移到第一順位，下個主題直接優先呼叫它
+                if FALLBACK_MODELS[0] != model_name:
+                    FALLBACK_MODELS.remove(model_name)
+                    FALLBACK_MODELS.insert(0, model_name)
+                    print(f"  ⚡ 已將 {model_name} 升為第一順位")
+
+                print(f"  ✅ {model_name} 生成成功（共 {len(brief.items)} 則）")
+                return brief
+            except Exception as e:
+                last_error = e
+                status_code = getattr(e, "code", None)
+                print(f"  [失敗] {model_name}（狀態碼 {status_code}），立即切換下一個備援模型...")
+
+        if round_num < max_rounds:
+            print(f"  ⏳ 本輪所有模型皆忙碌，冷卻 {round_delay} 秒後進入第 {round_num + 1} 輪重試...")
+            time.sleep(round_delay)
+
     raise last_error
 
 
