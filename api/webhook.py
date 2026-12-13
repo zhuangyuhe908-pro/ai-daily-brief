@@ -1,3 +1,4 @@
+from api.sheet_flex import build_flex_carousel_by_category
 import os
 import csv
 import io
@@ -755,6 +756,8 @@ def build_business_quick_reply():
             },
         ]
     }
+
+
 def build_demo_pricelist_carousel(quick_reply=None):
     bubbles = [
         {
@@ -1264,8 +1267,9 @@ class handler(BaseHTTPRequestHandler):
             briefs = load_briefs()
 
             for event in events:
+                reply_token = event.get("replyToken")
+
                 if event.get("type") == "follow":
-                    
                     welcome_msg = {
                         "type": "text",
                         "text": (
@@ -1306,11 +1310,22 @@ class handler(BaseHTTPRequestHandler):
                 if msg.get("type") != "text":
                     continue
 
-                reply_token = event.get("replyToken")
                 text = msg.get("text", "").strip()
                 quick_reply = build_quick_reply(briefs)
                 biz_quick_reply = build_business_quick_reply()
 
+                # 1. 優先讀取 8 欄 Google 試算表後台（設定 GOOGLE_SHEET_CSV_URL 且命中 A 欄「分類」時自動生成輪播卡片）
+                if GOOGLE_SHEET_CSV_URL:
+                    try:
+                        sheet_flex_msg = build_flex_carousel_by_category(text)
+                        if sheet_flex_msg:
+                            sheet_flex_msg["quickReply"] = biz_quick_reply
+                            reply_line(reply_token, [sheet_flex_msg])
+                            continue
+                    except Exception as e:
+                        print(f"Sheet Flex Error: {e}")
+
+                # 2. 商業接案 Demo 內建指令與方案卡片
                 if text in ["價目表", "店家價目表", "價目表Demo", "營業時間"]:
                     reply_line(reply_token, [build_demo_pricelist_carousel(quick_reply=biz_quick_reply)])
                 elif text in ["接案", "報價", "建置方案", "建置方案與報價", "方案與報價"]:
@@ -1362,7 +1377,7 @@ class handler(BaseHTTPRequestHandler):
                         flex_msg = build_flex_message(briefs[matched_key], quick_reply=biz_quick_reply)
                         reply_line(reply_token, [flex_msg])
                     else:
-                        # 優先比對 Google 試算表後台，再比對今日晨報，最後抓 Google News RSS
+                        # 優先比對舊版 Google 試算表結構，再比對今日晨報，最後抓 Google News RSS
                         reply_card = search_google_sheet(text, quick_reply=biz_quick_reply)
                         if not reply_card:
                             reply_card = search_news_in_briefs(text, briefs, quick_reply=biz_quick_reply)
