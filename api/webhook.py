@@ -15,6 +15,7 @@ from http.server import BaseHTTPRequestHandler
 CHANNEL_ACCESS_TOKEN = os.environ.get("LINE_CHANNEL_ACCESS_TOKEN", "").strip()
 CHANNEL_SECRET = os.environ.get("LINE_CHANNEL_SECRET", "").strip()
 GOOGLE_SHEET_CSV_URL = os.environ.get("GOOGLE_SHEET_CSV_URL", "").strip()
+CONTACT_URL = os.environ.get("CONTACT_URL", "https://line.me/ti/p/6-Gf9TN8pz").strip()
 
 # 指向專案根目錄的 latest_briefs.json
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -1153,21 +1154,21 @@ def build_consult_flex(quick_reply=None, plan=None):
             "title": "📋 店家導覽基礎版諮詢",
             "header_bg": "#1E293B",
             "summary": "包含：六宮格圖文選單＋3 張互動價目輪播卡＋Google 試算表免寫程式後台（約 3～5 個工作天交付）。",
-            "cta": "💬 請直接回到 Facebook 私訊告訴我「想做基礎版」以及您的「店名／服務項目」，我將為您免費規劃！",
+            "cta": "💬 點擊下方綠色按鈕直接私訊我「想做基礎版」與您的「店名／服務項目」，立即為您免費規劃！",
         },
         "ai": {
             "badge": "AI PRO PLAN｜NT$ 12,000 起",
             "title": "🤖 AI 智慧進階版諮詢",
             "header_bg": "#7C2D12",
             "summary": "包含：基礎版全部功能＋Gemini AI 每日定時情報摘要＋全網關鍵字 0.5 秒即時檢索（約 5～7 個工作天交付）。",
-            "cta": "💬 請直接回到 Facebook 私訊告訴我「想做 AI 進階版」以及您的「產業與追蹤主題」，我將為您規劃架構！",
+            "cta": "💬 點擊下方綠色按鈕直接私訊我「想做 AI 進階版」與您的「產業與追蹤主題」，為您規劃專屬架構！",
         },
         "custom": {
             "badge": "CUSTOM SOLUTION｜客製專案",
             "title": "⚙️ 自動預約與客製功能評估",
             "header_bg": "#334155",
             "summary": "支援：LINE 內一鍵預約自動寫入 Google 試算表、客製選單視覺設計、LINE 官方帳號申請代辦。",
-            "cta": "💬 請直接回到 Facebook 私訊告訴我您的「產業類型」與「想自動化的流程」，為您提供完整報價單！",
+            "cta": "💬 點擊下方綠色按鈕直接私訊我您的「產業類型」與「想自動化的流程」，為您提供完整報價單！",
         },
     }
     cfg = plan_configs.get(plan, {
@@ -1175,7 +1176,7 @@ def build_consult_flex(quick_reply=None, plan=None):
         "title": "📩 免費架構評估與合作流程",
         "header_bg": "#0F172A",
         "summary": "提供一次性買斷建置（NT$ 6,800 起），交付後永久免伺服器月租費，帳號與資料 100% 歸業主所有。",
-        "cta": "💬 請直接回到 Facebook 私訊或留言告訴我您的「產業類型」與「想實現的功能」，我將為您免費規劃！",
+        "cta": "💬 點擊下方綠色按鈕直接私訊我您的「產業類型」與「想實現的功能」，我將為您免費規劃！",
     })
 
     bubble = {
@@ -1206,6 +1207,25 @@ def build_consult_flex(quick_reply=None, plan=None):
             ],
         },
     }
+
+    if CONTACT_URL.startswith(("http://", "https://")):
+        bubble["footer"] = {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [
+                {
+                    "type": "button",
+                    "style": "primary",
+                    "color": "#15803D",
+                    "action": {
+                        "type": "uri",
+                        "label": "💬 一鍵私訊專人免費評估",
+                        "uri": CONTACT_URL,
+                    },
+                }
+            ],
+        }
+
     msg = {
         "type": "flex",
         "altText": cfg["title"],
