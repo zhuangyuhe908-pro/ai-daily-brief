@@ -1334,22 +1334,20 @@ class handler(BaseHTTPRequestHandler):
                     }
                     reply_line(reply_token, [reply_msg])
                 elif text in OVERVIEW_KEYWORDS:
-                    qr = build_quick_reply(briefs, current_key="OVERVIEW")
-                    carousel_msg = build_overview_carousel(briefs, quick_reply=qr)
+                    carousel_msg = build_overview_carousel(briefs, quick_reply=biz_quick_reply)
                     reply_line(reply_token, [carousel_msg])
                 else:
                     matched_key = resolve_topic_key(text, briefs)
                     if matched_key:
-                        qr = build_quick_reply(briefs, current_key=matched_key)
-                        flex_msg = build_flex_message(briefs[matched_key], quick_reply=qr)
+                        flex_msg = build_flex_message(briefs[matched_key], quick_reply=biz_quick_reply)
                         reply_line(reply_token, [flex_msg])
                     else:
                         # 優先比對 Google 試算表後台，再比對今日晨報，最後抓 Google News RSS
-                        reply_card = search_google_sheet(text, quick_reply=quick_reply)
+                        reply_card = search_google_sheet(text, quick_reply=biz_quick_reply)
                         if not reply_card:
-                            reply_card = search_news_in_briefs(text, briefs, quick_reply=quick_reply)
+                            reply_card = search_news_in_briefs(text, briefs, quick_reply=biz_quick_reply)
                         if not reply_card:
-                            reply_card = search_google_news_rss(text, quick_reply=quick_reply)
+                            reply_card = search_google_news_rss(text, quick_reply=biz_quick_reply)
 
                         if reply_card:
                             reply_line(reply_token, [reply_card])
