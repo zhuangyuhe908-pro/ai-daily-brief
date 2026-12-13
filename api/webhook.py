@@ -912,7 +912,7 @@ def build_pricing_carousel(quick_reply=None):
                         "type": "button",
                         "style": "primary",
                         "color": "#0F172A",
-                        "action": {"type": "message", "label": "諮詢基礎版方案", "text": "免費架構諮詢"},
+                        "action": {"type": "message", "label": "諮詢基礎版方案", "text": "諮詢基礎版方案"},
                     }
                 ],
             },
@@ -951,7 +951,7 @@ def build_pricing_carousel(quick_reply=None):
                         "type": "button",
                         "style": "primary",
                         "color": "#D97706",
-                        "action": {"type": "message", "label": "諮詢 AI 進階版", "text": "免費架構諮詢"},
+                        "action": {"type": "message", "label": "諮詢 AI 進階版", "text": "諮詢 AI 進階版"},
                     }
                 ],
             },
@@ -989,7 +989,7 @@ def build_pricing_carousel(quick_reply=None):
                         "type": "button",
                         "style": "primary",
                         "color": "#0F172A",
-                        "action": {"type": "message", "label": "預約免費需求評估", "text": "免費架構諮詢"},
+                        "action": {"type": "message", "label": "預約免費需求評估", "text": "預約免費需求評估"},
                     }
                 ],
             },
@@ -1088,7 +1088,7 @@ def build_sheets_demo_flex(quick_reply=None):
             "layout": "vertical",
             "spacing": "sm",
             "contents": [
-                {"type": "text", "text": "交付後您完全不需要懂任何程式碼：", "weight": "bold", "size": "sm", "color": "#0F172A"},
+                {"type": "text", "text": "交付後您完全不需要懂任何程式碼：", "weight": "bold", "size": "sm", "color": "#0F172A", "wrap": True},
                 {"type": "text", "text": "1️⃣ 打開專屬 Google 試算表修改價格、公休日或優惠文案。", "size": "sm", "color": "#334155", "wrap": True},
                 {"type": "text", "text": "2️⃣ 系統即時讀取最新表格資料，客人下一秒查詢立刻顯示新版卡片。", "size": "sm", "color": "#334155", "wrap": True},
                 {"type": "text", "text": "3️⃣ 支援多人共同編輯權限，店內小編也能輕鬆維護。", "size": "sm", "color": "#334155", "wrap": True},
@@ -1117,17 +1117,48 @@ def build_sheets_demo_flex(quick_reply=None):
     return msg
 
 
-def build_consult_flex(quick_reply=None):
+def build_consult_flex(quick_reply=None, plan=None):
+    plan_configs = {
+        "basic": {
+            "badge": "BASIC PLAN｜NT$ 6,800 起",
+            "title": "📋 店家導覽基礎版諮詢",
+            "header_bg": "#1E293B",
+            "summary": "包含：六宮格圖文選單＋3 張互動價目輪播卡＋Google 試算表免寫程式後台（約 3～5 個工作天交付）。",
+            "cta": "💬 請直接回到 Facebook 私訊告訴我「想做基礎版」以及您的「店名／服務項目」，我將為您免費規劃！",
+        },
+        "ai": {
+            "badge": "AI PRO PLAN｜NT$ 12,000 起",
+            "title": "🤖 AI 智慧進階版諮詢",
+            "header_bg": "#7C2D12",
+            "summary": "包含：基礎版全部功能＋Gemini AI 每日定時情報摘要＋全網關鍵字 0.5 秒即時檢索（約 5～7 個工作天交付）。",
+            "cta": "💬 請直接回到 Facebook 私訊告訴我「想做 AI 進階版」以及您的「產業與追蹤主題」，我將為您規劃架構！",
+        },
+        "custom": {
+            "badge": "CUSTOM SOLUTION｜客製專案",
+            "title": "⚙️ 自動預約與客製功能評估",
+            "header_bg": "#334155",
+            "summary": "支援：LINE 內一鍵預約自動寫入 Google 試算表、客製選單視覺設計、LINE 官方帳號申請代辦。",
+            "cta": "💬 請直接回到 Facebook 私訊告訴我您的「產業類型」與「想自動化的流程」，為您提供完整報價單！",
+        },
+    }
+    cfg = plan_configs.get(plan, {
+        "badge": "PROJECT ONBOARDING",
+        "title": "📩 免費架構評估與合作流程",
+        "header_bg": "#0F172A",
+        "summary": "提供一次性買斷建置（NT$ 6,800 起），交付後永久免伺服器月租費，帳號與資料 100% 歸業主所有。",
+        "cta": "💬 請直接回到 Facebook 私訊或留言告訴我您的「產業類型」與「想實現的功能」，我將為您免費規劃！",
+    })
+
     bubble = {
         "type": "bubble",
         "header": {
             "type": "box",
             "layout": "vertical",
-            "backgroundColor": "#0F172A",
+            "backgroundColor": cfg["header_bg"],
             "paddingAll": "16px",
             "contents": [
-                {"type": "text", "text": "PROJECT ONBOARDING", "color": "#F59E0B", "size": "xs", "weight": "bold"},
-                {"type": "text", "text": "📩 免費架構評估與合作流程", "color": "#FFFFFF", "size": "lg", "weight": "bold", "margin": "xs"},
+                {"type": "text", "text": cfg["badge"], "color": "#F59E0B", "size": "xs", "weight": "bold"},
+                {"type": "text", "text": cfg["title"], "color": "#FFFFFF", "size": "lg", "weight": "bold", "margin": "xs", "wrap": True},
             ],
         },
         "body": {
@@ -1135,18 +1166,20 @@ def build_consult_flex(quick_reply=None):
             "layout": "vertical",
             "spacing": "sm",
             "contents": [
-                {"type": "text", "text": "Step 1｜免費需求溝通與報價確認", "weight": "bold", "size": "sm", "color": "#0F172A"},
-                {"type": "text", "text": "Step 2｜支付 50% 訂金啟動開發排程", "size": "sm", "color": "#334155"},
-                {"type": "text", "text": "Step 3｜串接 Google 試算表與測試驗收", "size": "sm", "color": "#334155"},
-                {"type": "text", "text": "Step 4｜支付 50% 尾款並移交完整帳號權限", "size": "sm", "color": "#334155"},
+                {"type": "text", "text": cfg["summary"], "size": "xs", "color": "#1E293B", "weight": "bold", "wrap": True},
+                {"type": "separator", "margin": "sm"},
+                {"type": "text", "text": "Step 1｜免費需求溝通與報價確認", "weight": "bold", "size": "sm", "color": "#0F172A", "wrap": True},
+                {"type": "text", "text": "Step 2｜支付 50% 訂金啟動開發排程", "size": "sm", "color": "#334155", "wrap": True},
+                {"type": "text", "text": "Step 3｜串接 Google 試算表與測試驗收", "size": "sm", "color": "#334155", "wrap": True},
+                {"type": "text", "text": "Step 4｜支付 50% 尾款並移交完整帳號權限", "size": "sm", "color": "#334155", "wrap": True},
                 {"type": "separator", "margin": "md"},
-                {"type": "text", "text": "💬 請直接回到 Facebook 私訊或留言告訴我您的「產業類型」與「想實現的功能」，我將為您免費規劃！", "size": "xs", "color": "#B45309", "weight": "bold", "wrap": True, "margin": "md"},
+                {"type": "text", "text": cfg["cta"], "size": "xs", "color": "#B45309", "weight": "bold", "wrap": True, "margin": "md"},
             ],
         },
     }
     msg = {
         "type": "flex",
-        "altText": "📩 免費架構諮詢與接案合作流程",
+        "altText": cfg["title"],
         "contents": bubble,
     }
     if quick_reply:
@@ -1236,7 +1269,14 @@ class handler(BaseHTTPRequestHandler):
                     reply_line(reply_token, [build_cost_comparison_flex(quick_reply=quick_reply)])
                 elif text in ["試算表後台", "試算表後台實測", "Google試算表", "試算表"]:
                     reply_line(reply_token, [build_sheets_demo_flex(quick_reply=quick_reply)])
+                elif text == "諮詢基礎版方案":
+                    reply_line(reply_token, [build_consult_flex(quick_reply=quick_reply, plan="basic")])
+                elif text == "諮詢 AI 進階版":
+                    reply_line(reply_token, [build_consult_flex(quick_reply=quick_reply, plan="ai")])
+                elif text == "預約免費需求評估":
+                    reply_line(reply_token, [build_consult_flex(quick_reply=quick_reply, plan="custom")])
                 elif text in ["免費諮詢", "免費架構諮詢", "我要諮詢", "預約諮詢"]:
+                    reply_line(reply_token, [build_consult_flex(quick_reply=quick_reply)])
                     reply_line(reply_token, [build_consult_flex(quick_reply=quick_reply)])
                 elif text == "AI 關鍵字秒查":
                     guide_msg = {
