@@ -439,7 +439,6 @@ def search_google_sheet(query, quick_reply=None):
             if not kw_field:
                 continue
 
-            # 支援同一格用逗號或斜線填寫多組同義關鍵字（例如：價目表,價格,費用）
             aliases = [
                 k.strip().lower()
                 for k in kw_field.replace("，", ",").replace("/", ",").split(",")
@@ -722,6 +721,439 @@ def resolve_topic_key(text, briefs):
     return None
 
 
+# ==========================================
+# 商業接案展示專用 Flex 卡片模組
+# ==========================================
+
+def build_demo_pricelist_carousel(quick_reply=None):
+    bubbles = [
+        {
+            "type": "bubble",
+            "header": {
+                "type": "box",
+                "layout": "vertical",
+                "backgroundColor": "#1E293B",
+                "paddingAll": "16px",
+                "contents": [
+                    {"type": "text", "text": "DEMO 示範工作室", "color": "#F59E0B", "size": "xs", "weight": "bold"},
+                    {"type": "text", "text": "✨ 2026 熱門服務價目表", "color": "#FFFFFF", "size": "lg", "weight": "bold", "margin": "xs"},
+                ],
+            },
+            "body": {
+                "type": "box",
+                "layout": "vertical",
+                "spacing": "md",
+                "contents": [
+                    {
+                        "type": "box",
+                        "layout": "horizontal",
+                        "contents": [
+                            {"type": "text", "text": "基礎深層護理", "size": "sm", "color": "#334155", "flex": 3},
+                            {"type": "text", "text": "NT$ 1,200", "size": "sm", "weight": "bold", "color": "#0F172A", "align": "end", "flex": 2},
+                        ],
+                    },
+                    {
+                        "type": "box",
+                        "layout": "horizontal",
+                        "contents": [
+                            {"type": "text", "text": "客製化造型設計", "size": "sm", "color": "#334155", "flex": 3},
+                            {"type": "text", "text": "NT$ 1,680", "size": "sm", "weight": "bold", "color": "#0F172A", "align": "end", "flex": 2},
+                        ],
+                    },
+                    {
+                        "type": "box",
+                        "layout": "horizontal",
+                        "contents": [
+                            {"type": "text", "text": "全方位頂級保養", "size": "sm", "color": "#334155", "flex": 3},
+                            {"type": "text", "text": "NT$ 2,400", "size": "sm", "weight": "bold", "color": "#0F172A", "align": "end", "flex": 2},
+                        ],
+                    },
+                    {"type": "separator", "margin": "md"},
+                    {
+                        "type": "text",
+                        "text": "💡 開發者提示：以上項目與價格皆串接 Google 試算表，老闆改表格即同步更新！",
+                        "size": "xs",
+                        "color": "#64748B",
+                        "wrap": True,
+                        "margin": "md",
+                    },
+                ],
+            },
+            "footer": {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [
+                    {
+                        "type": "button",
+                        "style": "primary",
+                        "color": "#0F172A",
+                        "action": {"type": "message", "label": "👉 體驗建置報價方案", "text": "建置方案與報價"},
+                    }
+                ],
+            },
+        },
+        {
+            "type": "bubble",
+            "header": {
+                "type": "box",
+                "layout": "vertical",
+                "backgroundColor": "#7C2D12",
+                "paddingAll": "16px",
+                "contents": [
+                    {"type": "text", "text": "LIMITED OFFER", "color": "#FDBA74", "size": "xs", "weight": "bold"},
+                    {"type": "text", "text": "🔥 新客首次體驗 85 折", "color": "#FFFFFF", "size": "lg", "weight": "bold", "margin": "xs"},
+                ],
+            },
+            "body": {
+                "type": "box",
+                "layout": "vertical",
+                "spacing": "md",
+                "contents": [
+                    {"type": "text", "text": "【雙效經典體驗套組】", "weight": "bold", "size": "md", "color": "#0F172A"},
+                    {"type": "text", "text": "包含完整諮詢評估＋深層基礎護理＋居家保養建議，原價 NT$ 2,000，新客限定優惠價 NT$ 1,700。", "size": "sm", "color": "#475569", "wrap": True},
+                    {"type": "separator", "margin": "md"},
+                    {"type": "text", "text": "📌 檔期活動可隨時在試算表切換上下架，不用重寫程式。", "size": "xs", "color": "#64748B", "wrap": True, "margin": "md"},
+                ],
+            },
+            "footer": {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [
+                    {
+                        "type": "button",
+                        "style": "primary",
+                        "color": "#B45309",
+                        "action": {"type": "message", "label": "📊 看試算表後台原理", "text": "試算表後台實測"},
+                    }
+                ],
+            },
+        },
+        {
+            "type": "bubble",
+            "header": {
+                "type": "box",
+                "layout": "vertical",
+                "backgroundColor": "#0F172A",
+                "paddingAll": "16px",
+                "contents": [
+                    {"type": "text", "text": "STORE INFO", "color": "#F59E0B", "size": "xs", "weight": "bold"},
+                    {"type": "text", "text": "📍 門市營業與預約資訊", "color": "#FFFFFF", "size": "lg", "weight": "bold", "margin": "xs"},
+                ],
+            },
+            "body": {
+                "type": "box",
+                "layout": "vertical",
+                "spacing": "sm",
+                "contents": [
+                    {"type": "text", "text": "營業時間：週二至週日 11:00 - 20:30", "size": "sm", "color": "#334155", "wrap": True},
+                    {"type": "text", "text": "公休日：每週一固定公休", "size": "sm", "color": "#334155", "wrap": True},
+                    {"type": "text", "text": "預約方式：採全預約制（支援一鍵自動登記）", "size": "sm", "color": "#334155", "wrap": True},
+                    {"type": "separator", "margin": "md"},
+                    {"type": "text", "text": "✨ 客戶點擊查詢全程走 Reply API，完全不扣每月 200 則免費群發額度。", "size": "xs", "color": "#64748B", "wrap": True, "margin": "md"},
+                ],
+            },
+            "footer": {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [
+                    {
+                        "type": "button",
+                        "style": "primary",
+                        "color": "#15803D",
+                        "action": {"type": "message", "label": "📩 我也想做一套", "text": "免費架構諮詢"},
+                    }
+                ],
+            },
+        },
+    ]
+    msg = {
+        "type": "flex",
+        "altText": "📋 示範店家價目表（可左右滑動查看 3 張互動卡片）",
+        "contents": {"type": "carousel", "contents": bubbles},
+    }
+    if quick_reply:
+        msg["quickReply"] = quick_reply
+    return msg
+
+
+def build_pricing_carousel(quick_reply=None):
+    bubbles = [
+        {
+            "type": "bubble",
+            "header": {
+                "type": "box",
+                "layout": "vertical",
+                "backgroundColor": "#1E293B",
+                "paddingAll": "16px",
+                "contents": [
+                    {"type": "text", "text": "方案一｜店家導覽基礎版", "color": "#94A3B8", "size": "xs", "weight": "bold"},
+                    {"type": "text", "text": "NT$ 6,800 起", "color": "#FFFFFF", "size": "xl", "weight": "bold", "margin": "xs"},
+                    {"type": "text", "text": "一次性建置買斷・永久免伺服器月租", "color": "#F59E0B", "size": "xs", "margin": "xs"},
+                ],
+            },
+            "body": {
+                "type": "box",
+                "layout": "vertical",
+                "spacing": "sm",
+                "contents": [
+                    {"type": "text", "text": "適合：美業工作室、診所、餐飲門市", "size": "xs", "weight": "bold", "color": "#0F172A"},
+                    {"type": "separator", "margin": "sm"},
+                    {"type": "text", "text": "✓ 專屬六宮格圖文選單配置", "size": "sm", "color": "#334155", "wrap": True},
+                    {"type": "text", "text": "✓ 3 張互動價目表／服務輪播卡", "size": "sm", "color": "#334155", "wrap": True},
+                    {"type": "text", "text": "✓ Google 試算表免寫程式後台", "size": "sm", "color": "#334155", "wrap": True},
+                    {"type": "text", "text": "✓ Reply API 零推播額度耗損", "size": "sm", "color": "#334155", "wrap": True},
+                ],
+            },
+            "footer": {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [
+                    {
+                        "type": "button",
+                        "style": "primary",
+                        "color": "#0F172A",
+                        "action": {"type": "message", "label": "諮詢基礎版方案", "text": "免費架構諮詢"},
+                    }
+                ],
+            },
+        },
+        {
+            "type": "bubble",
+            "header": {
+                "type": "box",
+                "layout": "vertical",
+                "backgroundColor": "#0F172A",
+                "paddingAll": "16px",
+                "contents": [
+                    {"type": "text", "text": "⭐ 最多老闆選擇｜AI 智慧進階版", "color": "#F59E0B", "size": "xs", "weight": "bold"},
+                    {"type": "text", "text": "NT$ 12,000 起", "color": "#FFFFFF", "size": "xl", "weight": "bold", "margin": "xs"},
+                    {"type": "text", "text": "含每日 AI 排程＋全網 0.5 秒關鍵字檢索", "color": "#38BDF8", "size": "xs", "margin": "xs"},
+                ],
+            },
+            "body": {
+                "type": "box",
+                "layout": "vertical",
+                "spacing": "sm",
+                "contents": [
+                    {"type": "text", "text": "適合：電商賣家、課程社群、企業團隊", "size": "xs", "weight": "bold", "color": "#0F172A"},
+                    {"type": "separator", "margin": "sm"},
+                    {"type": "text", "text": "✓ 包含【店家導覽基礎版】全部功能", "size": "sm", "color": "#334155", "wrap": True},
+                    {"type": "text", "text": "✓ Gemini AI 每日定時抓取與重點摘要", "size": "sm", "color": "#334155", "wrap": True},
+                    {"type": "text", "text": "✓ 任意關鍵字 0.5 秒即時搜尋引擎", "size": "sm", "color": "#334155", "wrap": True},
+                    {"type": "text", "text": "✓ 雙管線自動容錯架構（高穩定度）", "size": "sm", "color": "#334155", "wrap": True},
+                ],
+            },
+            "footer": {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [
+                    {
+                        "type": "button",
+                        "style": "primary",
+                        "color": "#D97706",
+                        "action": {"type": "message", "label": "諮詢 AI 進階版", "text": "免費架構諮詢"},
+                    }
+                ],
+            },
+        },
+        {
+            "type": "bubble",
+            "header": {
+                "type": "box",
+                "layout": "vertical",
+                "backgroundColor": "#334155",
+                "paddingAll": "16px",
+                "contents": [
+                    {"type": "text", "text": "方案三｜客製擴充與自動預約", "color": "#E2E8F0", "size": "xs", "weight": "bold"},
+                    {"type": "text", "text": "依需求專案報價", "color": "#FFFFFF", "size": "xl", "weight": "bold", "margin": "xs"},
+                    {"type": "text", "text": "彈性模組加購・開工前確認完整規格", "color": "#F59E0B", "size": "xs", "margin": "xs"},
+                ],
+            },
+            "body": {
+                "type": "box",
+                "layout": "vertical",
+                "spacing": "sm",
+                "contents": [
+                    {"type": "text", "text": "可選配加購項目：", "size": "xs", "weight": "bold", "color": "#0F172A"},
+                    {"type": "separator", "margin": "sm"},
+                    {"type": "text", "text": "• LINE 內一鍵預約自動寫入 Google 試算表", "size": "sm", "color": "#334155", "wrap": True},
+                    {"type": "text", "text": "• 客製化圖文選單視覺排版設計", "size": "sm", "color": "#334155", "wrap": True},
+                    {"type": "text", "text": "• LINE 官方帳號申請與後台代辦設定", "size": "sm", "color": "#334155", "wrap": True},
+                ],
+            },
+            "footer": {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [
+                    {
+                        "type": "button",
+                        "style": "primary",
+                        "color": "#0F172A",
+                        "action": {"type": "message", "label": "預約免費需求評估", "text": "免費架構諮詢"},
+                    }
+                ],
+            },
+        },
+    ]
+    msg = {
+        "type": "flex",
+        "altText": "💼 建置方案與報價（一次性買斷・無伺服器月租費）",
+        "contents": {"type": "carousel", "contents": bubbles},
+    }
+    if quick_reply:
+        msg["quickReply"] = quick_reply
+    return msg
+
+
+def build_cost_comparison_flex(quick_reply=None):
+    bubble = {
+        "type": "bubble",
+        "header": {
+            "type": "box",
+            "layout": "vertical",
+            "backgroundColor": "#0F172A",
+            "paddingAll": "16px",
+            "contents": [
+                {"type": "text", "text": "3 年長期營運成本試算", "color": "#F59E0B", "size": "xs", "weight": "bold"},
+                {"type": "text", "text": "💰 套裝月租 vs. 零月租買斷", "color": "#FFFFFF", "size": "lg", "weight": "bold", "margin": "xs"},
+            ],
+        },
+        "body": {
+            "type": "box",
+            "layout": "vertical",
+            "spacing": "md",
+            "contents": [
+                {
+                    "type": "box",
+                    "layout": "vertical",
+                    "backgroundColor": "#FEF2F2",
+                    "cornerRadius": "8px",
+                    "paddingAll": "12px",
+                    "contents": [
+                        {"type": "text", "text": "❌ 市面套裝行銷系統（月租制）", "weight": "bold", "size": "sm", "color": "#991B1B"},
+                        {"type": "text", "text": "每月固定 NT$ 1,500 ～ 3,000 元\n3 年累計支出：NT$ 54,000 ～ 108,000 元\n（停繳月租系統即停擺）", "size": "xs", "color": "#7F1D1D", "wrap": True, "margin": "xs"},
+                    ],
+                },
+                {
+                    "type": "box",
+                    "layout": "vertical",
+                    "backgroundColor": "#F0FDF4",
+                    "cornerRadius": "8px",
+                    "paddingAll": "12px",
+                    "contents": [
+                        {"type": "text", "text": "✅ Serverless 客製建置（一次買斷）", "weight": "bold", "size": "sm", "color": "#166534"},
+                        {"type": "text", "text": "建置費 NT$ 6,800 起，伺服器月租 NT$ 0\n3 年累計支出：僅一次性建置費\n（程式與帳號 100% 歸業主所有）", "size": "xs", "color": "#14532D", "wrap": True, "margin": "xs"},
+                    ],
+                },
+            ],
+        },
+        "footer": {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [
+                {
+                    "type": "button",
+                    "style": "primary",
+                    "color": "#0F172A",
+                    "action": {"type": "message", "label": "查看完整建置方案", "text": "建置方案與報價"},
+                }
+            ],
+        },
+    }
+    msg = {
+        "type": "flex",
+        "altText": "💰 省錢效益對比：市面套裝月租 vs. 零月租買斷制",
+        "contents": bubble,
+    }
+    if quick_reply:
+        msg["quickReply"] = quick_reply
+    return msg
+
+
+def build_sheets_demo_flex(quick_reply=None):
+    bubble = {
+        "type": "bubble",
+        "header": {
+            "type": "box",
+            "layout": "vertical",
+            "backgroundColor": "#1E293B",
+            "paddingAll": "16px",
+            "contents": [
+                {"type": "text", "text": "NO-CODE CMS BACKEND", "color": "#F59E0B", "size": "xs", "weight": "bold"},
+                {"type": "text", "text": "📊 像改 Excel 一樣管理機器人", "color": "#FFFFFF", "size": "lg", "weight": "bold", "margin": "xs"},
+            ],
+        },
+        "body": {
+            "type": "box",
+            "layout": "vertical",
+            "spacing": "sm",
+            "contents": [
+                {"type": "text", "text": "交付後您完全不需要懂任何程式碼：", "weight": "bold", "size": "sm", "color": "#0F172A"},
+                {"type": "text", "text": "1️⃣ 打開專屬 Google 試算表修改價格、公休日或優惠文案。", "size": "sm", "color": "#334155", "wrap": True},
+                {"type": "text", "text": "2️⃣ 系統即時讀取最新表格資料，客人下一秒查詢立刻顯示新版卡片。", "size": "sm", "color": "#334155", "wrap": True},
+                {"type": "text", "text": "3️⃣ 支援多人共同編輯權限，店內小編也能輕鬆維護。", "size": "sm", "color": "#334155", "wrap": True},
+            ],
+        },
+        "footer": {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [
+                {
+                    "type": "button",
+                    "style": "primary",
+                    "color": "#0F172A",
+                    "action": {"type": "message", "label": "📋 立即看實際呈現卡片", "text": "店家價目表"},
+                }
+            ],
+        },
+    }
+    msg = {
+        "type": "flex",
+        "altText": "📊 Google 試算表免寫程式後台說明",
+        "contents": bubble,
+    }
+    if quick_reply:
+        msg["quickReply"] = quick_reply
+    return msg
+
+
+def build_consult_flex(quick_reply=None):
+    bubble = {
+        "type": "bubble",
+        "header": {
+            "type": "box",
+            "layout": "vertical",
+            "backgroundColor": "#0F172A",
+            "paddingAll": "16px",
+            "contents": [
+                {"type": "text", "text": "PROJECT ONBOARDING", "color": "#F59E0B", "size": "xs", "weight": "bold"},
+                {"type": "text", "text": "📩 免費架構評估與合作流程", "color": "#FFFFFF", "size": "lg", "weight": "bold", "margin": "xs"},
+            ],
+        },
+        "body": {
+            "type": "box",
+            "layout": "vertical",
+            "spacing": "sm",
+            "contents": [
+                {"type": "text", "text": "Step 1｜免費需求溝通與報價確認", "weight": "bold", "size": "sm", "color": "#0F172A"},
+                {"type": "text", "text": "Step 2｜支付 50% 訂金啟動開發排程", "size": "sm", "color": "#334155"},
+                {"type": "text", "text": "Step 3｜串接 Google 試算表與測試驗收", "size": "sm", "color": "#334155"},
+                {"type": "text", "text": "Step 4｜支付 50% 尾款並移交完整帳號權限", "size": "sm", "color": "#334155"},
+                {"type": "separator", "margin": "md"},
+                {"type": "text", "text": "💬 請直接回到 Facebook 私訊或留言告訴我您的「產業類型」與「想實現的功能」，我將為您免費規劃！", "size": "xs", "color": "#B45309", "weight": "bold", "wrap": True, "margin": "md"},
+            ],
+        },
+    }
+    msg = {
+        "type": "flex",
+        "altText": "📩 免費架構諮詢與接案合作流程",
+        "contents": bubble,
+    }
+    if quick_reply:
+        msg["quickReply"] = quick_reply
+    return msg
+
+
 class handler(BaseHTTPRequestHandler):
     def do_GET(self):
         self.send_response(200)
@@ -750,6 +1182,42 @@ class handler(BaseHTTPRequestHandler):
             briefs = load_briefs()
 
             for event in events:
+                if event.get("type") == "follow":
+                    reply_token = event.get("replyToken")
+                    welcome_msg = {
+                        "type": "text",
+                        "text": (
+                            "歡迎體驗「零伺服器月租費」LINE 官方帳號 Demo 系統！👋\n\n"
+                            "您可以直接點擊下方六宮格選單或快捷按鈕實測：\n\n"
+                            "📋 店家價目表：體驗 Google 試算表即時連動卡片\n"
+                            "💼 建置方案與報價：查看買斷制方案（NT$ 6,800 起）\n"
+                            "💰 省錢效益對比：試算 3 年省下的套裝月租費\n"
+                            "🤖 AI 關鍵字秒查：直接輸入任何詞彙（如「美業趨勢」或「台積電」），體驗 0.5 秒全網即時檢索！"
+                        ),
+                        "quickReply": {
+                            "items": [
+                                {
+                                    "type": "action",
+                                    "action": {"type": "message", "label": "📋 店家價目表", "text": "店家價目表"},
+                                },
+                                {
+                                    "type": "action",
+                                    "action": {"type": "message", "label": "💼 建置方案與報價", "text": "建置方案與報價"},
+                                },
+                                {
+                                    "type": "action",
+                                    "action": {"type": "message", "label": "💰 省錢效益對比", "text": "省錢效益對比"},
+                                },
+                                {
+                                    "type": "action",
+                                    "action": {"type": "message", "label": "📰 AI 每日晨報", "text": "今日總覽"},
+                                },
+                            ]
+                        },
+                    }
+                    reply_line(reply_token, [welcome_msg])
+                    continue
+
                 if event.get("type") != "message":
                     continue
                 msg = event.get("message", {})
@@ -760,26 +1228,45 @@ class handler(BaseHTTPRequestHandler):
                 text = msg.get("text", "").strip()
                 quick_reply = build_quick_reply(briefs)
 
-                if text == "使用說明":
+                if text in ["價目表", "店家價目表", "價目表Demo", "營業時間"]:
+                    reply_line(reply_token, [build_demo_pricelist_carousel(quick_reply=quick_reply)])
+                elif text in ["接案", "報價", "建置方案", "建置方案與報價", "方案與報價"]:
+                    reply_line(reply_token, [build_pricing_carousel(quick_reply=quick_reply)])
+                elif text in ["省錢對比", "省錢效益對比", "費用對比", "月租對比"]:
+                    reply_line(reply_token, [build_cost_comparison_flex(quick_reply=quick_reply)])
+                elif text in ["試算表後台", "試算表後台實測", "Google試算表", "試算表"]:
+                    reply_line(reply_token, [build_sheets_demo_flex(quick_reply=quick_reply)])
+                elif text in ["免費諮詢", "免費架構諮詢", "我要諮詢", "預約諮詢"]:
+                    reply_line(reply_token, [build_consult_flex(quick_reply=quick_reply)])
+                elif text == "AI 關鍵字秒查":
+                    guide_msg = {
+                        "type": "text",
+                        "text": (
+                            "🤖 全網關鍵字 0.5 秒即時檢索已啟動！\n\n"
+                            "請直接在下方輸入框輸入「任意關鍵字」，系統會自動比對資料庫與全網最新新聞並回傳摘要卡片：\n"
+                            "• 產業詞彙範例：美業趨勢、餐飲開店、AI 工具\n"
+                            "• 企業動態範例：台積電、鴻海、輝達\n\n"
+                            "（或點選下方快捷按鈕查看今日 AI 晨報總覽）"
+                        ),
+                    }
+                    if quick_reply:
+                        guide_msg["quickReply"] = quick_reply
+                    reply_line(reply_token, [guide_msg])
+                elif text == "使用說明":
                     help_text = (
-                        "📌 AI 晨報助手使用說明\n\n"
-                        "1️⃣ 點擊選單或快捷按鈕查看主題：\n"
-                        "• 今日總覽（左右滑動一次看五大主題）\n"
-                        "• 台股焦點 / 美股動向 / 股市趨勢\n"
-                        "• AI 趨勢 / 科技巨頭\n\n"
-                        "2️⃣ 輸入任意個股或關鍵字即時搜尋：\n"
-                        "例如輸入「仁寶」、「鴻海」、「2330」、「輝達」，會優先比對今日晨報，找不到則自動抓取 Google News 最新報導！"
+                        "📖 Demo 系統功能導覽\n\n"
+                        "1️⃣ 點擊下方六宮格選單，可直接查看「店家價目表」、「建置方案與報價」與「省錢效益對比」。\n"
+                        "2️⃣ 輸入「今日總覽」可查看每日 AI 自動彙整的 5 大焦點輪播。\n"
+                        "3️⃣ 輸入任意關鍵字（如「美業趨勢」、「鴻海」），系統將在 0.5 秒內即時搜尋並生成摘要卡片。"
                     )
                     reply_msg = {"type": "text", "text": help_text}
                     if quick_reply:
                         reply_msg["quickReply"] = quick_reply
                     reply_line(reply_token, [reply_msg])
-
                 elif text in OVERVIEW_KEYWORDS:
                     qr = build_quick_reply(briefs, current_key="OVERVIEW")
                     carousel_msg = build_overview_carousel(briefs, quick_reply=qr)
                     reply_line(reply_token, [carousel_msg])
-
                 else:
                     matched_key = resolve_topic_key(text, briefs)
                     if matched_key:
@@ -799,7 +1286,7 @@ class handler(BaseHTTPRequestHandler):
                         else:
                             fallback_msg = {
                                 "type": "text",
-                                "text": f"目前查無「{text}」的相關資訊，請換個關鍵字試試，或點擊下方主題按鈕 👇",
+                                "text": f"目前查無「{text}」的相關資訊，請換個關鍵字試試，或點擊下方六宮格選單查看價目表與報價方案 👇",
                             }
                             if quick_reply:
                                 fallback_msg["quickReply"] = quick_reply
