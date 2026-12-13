@@ -724,7 +724,36 @@ def resolve_topic_key(text, briefs):
 # ==========================================
 # 商業接案展示專用 Flex 卡片模組
 # ==========================================
-
+def build_business_quick_reply():
+    """商業展示專用的底部快捷切換按鈕（避免出現股市主題）"""
+    return {
+        "items": [
+            {
+                "type": "action",
+                "action": {"type": "message", "label": "📋 店家價目表", "text": "店家價目表"},
+            },
+            {
+                "type": "action",
+                "action": {"type": "message", "label": "💼 建置方案與報價", "text": "建置方案與報價"},
+            },
+            {
+                "type": "action",
+                "action": {"type": "message", "label": "📊 試算表後台實測", "text": "試算表後台實測"},
+            },
+            {
+                "type": "action",
+                "action": {"type": "message", "label": "💰 省錢效益對比", "text": "省錢效益對比"},
+            },
+            {
+                "type": "action",
+                "action": {"type": "message", "label": "📩 免費架構諮詢", "text": "免費架構諮詢"},
+            },
+            {
+                "type": "action",
+                "action": {"type": "message", "label": "📰 AI 晨報範例", "text": "今日總覽"},
+            },
+        ]
+    }
 def build_demo_pricelist_carousel(quick_reply=None):
     bubbles = [
         {
@@ -1216,7 +1245,7 @@ class handler(BaseHTTPRequestHandler):
 
             for event in events:
                 if event.get("type") == "follow":
-                    reply_token = event.get("replyToken")
+                    
                     welcome_msg = {
                         "type": "text",
                         "text": (
@@ -1260,24 +1289,24 @@ class handler(BaseHTTPRequestHandler):
                 reply_token = event.get("replyToken")
                 text = msg.get("text", "").strip()
                 quick_reply = build_quick_reply(briefs)
+                biz_quick_reply = build_business_quick_reply()
 
                 if text in ["價目表", "店家價目表", "價目表Demo", "營業時間"]:
-                    reply_line(reply_token, [build_demo_pricelist_carousel(quick_reply=quick_reply)])
+                    reply_line(reply_token, [build_demo_pricelist_carousel(quick_reply=biz_quick_reply)])
                 elif text in ["接案", "報價", "建置方案", "建置方案與報價", "方案與報價"]:
-                    reply_line(reply_token, [build_pricing_carousel(quick_reply=quick_reply)])
+                    reply_line(reply_token, [build_pricing_carousel(quick_reply=biz_quick_reply)])
                 elif text in ["省錢對比", "省錢效益對比", "費用對比", "月租對比"]:
-                    reply_line(reply_token, [build_cost_comparison_flex(quick_reply=quick_reply)])
+                    reply_line(reply_token, [build_cost_comparison_flex(quick_reply=biz_quick_reply)])
                 elif text in ["試算表後台", "試算表後台實測", "Google試算表", "試算表"]:
-                    reply_line(reply_token, [build_sheets_demo_flex(quick_reply=quick_reply)])
+                    reply_line(reply_token, [build_sheets_demo_flex(quick_reply=biz_quick_reply)])
                 elif text == "諮詢基礎版方案":
-                    reply_line(reply_token, [build_consult_flex(quick_reply=quick_reply, plan="basic")])
+                    reply_line(reply_token, [build_consult_flex(quick_reply=biz_quick_reply, plan="basic")])
                 elif text == "諮詢 AI 進階版":
-                    reply_line(reply_token, [build_consult_flex(quick_reply=quick_reply, plan="ai")])
+                    reply_line(reply_token, [build_consult_flex(quick_reply=biz_quick_reply, plan="ai")])
                 elif text == "預約免費需求評估":
-                    reply_line(reply_token, [build_consult_flex(quick_reply=quick_reply, plan="custom")])
+                    reply_line(reply_token, [build_consult_flex(quick_reply=biz_quick_reply, plan="custom")])
                 elif text in ["免費諮詢", "免費架構諮詢", "我要諮詢", "預約諮詢"]:
-                    reply_line(reply_token, [build_consult_flex(quick_reply=quick_reply)])
-                    reply_line(reply_token, [build_consult_flex(quick_reply=quick_reply)])
+                    reply_line(reply_token, [build_consult_flex(quick_reply=biz_quick_reply)])
                 elif text == "AI 關鍵字秒查":
                     guide_msg = {
                         "type": "text",
@@ -1288,9 +1317,8 @@ class handler(BaseHTTPRequestHandler):
                             "• 企業動態範例：台積電、鴻海、輝達\n\n"
                             "（或點選下方快捷按鈕查看今日 AI 晨報總覽）"
                         ),
+                        "quickReply": biz_quick_reply,
                     }
-                    if quick_reply:
-                        guide_msg["quickReply"] = quick_reply
                     reply_line(reply_token, [guide_msg])
                 elif text == "使用說明":
                     help_text = (
@@ -1299,9 +1327,11 @@ class handler(BaseHTTPRequestHandler):
                         "2️⃣ 輸入「今日總覽」可查看每日 AI 自動彙整的 5 大焦點輪播。\n"
                         "3️⃣ 輸入任意關鍵字（如「美業趨勢」、「鴻海」），系統將在 0.5 秒內即時搜尋並生成摘要卡片。"
                     )
-                    reply_msg = {"type": "text", "text": help_text}
-                    if quick_reply:
-                        reply_msg["quickReply"] = quick_reply
+                    reply_msg = {
+                        "type": "text",
+                        "text": help_text,
+                        "quickReply": biz_quick_reply,
+                    }
                     reply_line(reply_token, [reply_msg])
                 elif text in OVERVIEW_KEYWORDS:
                     qr = build_quick_reply(briefs, current_key="OVERVIEW")
@@ -1327,9 +1357,8 @@ class handler(BaseHTTPRequestHandler):
                             fallback_msg = {
                                 "type": "text",
                                 "text": f"目前查無「{text}」的相關資訊，請換個關鍵字試試，或點擊下方六宮格選單查看價目表與報價方案 👇",
+                                "quickReply": biz_quick_reply,
                             }
-                            if quick_reply:
-                                fallback_msg["quickReply"] = quick_reply
                             reply_line(reply_token, [fallback_msg])
 
         except Exception as e:
