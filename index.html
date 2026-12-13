@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 商業自動化｜零月租 LINE 官方帳號系統建置</title>
+  <style>
+    :root {
+      --navy-dark: #0F172A;
+      --navy-card: #1E293B;
+      --gold: #F59E0B;
+      --gold-light: #FDE68A;
+      --slate-bg: #F8FAFC;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --line-green: #06C755;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background-color: var(--slate-bg);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+    /* Hero 區塊 */
+    header {
+      background: linear-gradient(145deg, var(--navy-dark) 0%, var(--navy-card) 100%);
+      color: #FFFFFF;
+      padding: 64px 20px 72px;
+      text-align: center;
+      border-bottom: 3px solid var(--gold);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--gold);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 20px;
+    }
+    header h1 {
+      font-size: clamp(28px, 5vw, 44px);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 18px;
+    }
+    header h1 span { color: var(--gold); }
+    header p {
+      max-width: 660px;
+      margin: 0 auto 32px;
+      color: #CBD5E1;
+      font-size: 16px;
+    }
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); opacity: 0.95; }
+    .btn-line { background-color: var(--line-green); color: #FFFFFF; }
+    .btn-gold { background-color: var(--gold); color: var(--navy-dark); }
+
+    section { padding: 64px 0; }
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .section-title small {
+      color: #B45309;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .section-title h2 {
+      font-size: clamp(24px, 4vw, 32px);
+      color: var(--navy-dark);
+    }
+
+    /* 3 大痛點解決卡片 */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      border: 1px solid #E2E8F0;
+    }
+    .card-icon {
+      font-size: 28px;
+      margin-bottom: 14px;
+      display: inline-block;
+    }
+    .card h3 { font-size: 19px; margin-bottom: 10px; color: var(--navy-dark); }
+    .card p { font-size: 15px; color: var(--text-muted); }
+
+    /* 成本對比區塊 */
+    .compare-box {
+      background: #FFFFFF;
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.07);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .compare-bad {
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .compare-bad h3 { color: #991B1B; margin-bottom: 12px; }
+    .compare-good {
+      background: #F0FDF4;
+      border: 2px solid #86EFAC;
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .compare-good h3 { color: #166534; margin-bottom: 12px; }
+    .compare-list { list-style: none; font-size: 15px; }
+    .compare-list li { margin-bottom: 8px; }
+
+    /* 報價方案卡片 */
+    .price-card {
+      background: #FFFFFF;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+      border: 1px solid #E2E8F0;
+      display: flex;
+      flex-direction: column;
+    }
+    .price-card.featured {
+      border: 2px solid var(--gold);
+      transform: translateY(-4px);
+    }
+    .price-header {
+      background: var(--navy-card);
+      color: #FFFFFF;
+      padding: 24px;
+    }
+    .price-card.featured .price-header { background: var(--navy-dark); }
+    .price-tag { color: var(--gold); font-size: 12px; font-weight: 700; }
+    .price-amount { font-size: 30px; font-weight: 800; margin: 6px 0; }
+    .price-sub { font-size: 13px; color: #CBD5E1; }
+    .price-body {
+      padding: 24px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .price-body ul { list-style: none; margin-bottom: 24px; }
+    .price-body li {
+      padding: 8px 0;
+      border-bottom: 1px solid #F1F5F9;
+      font-size: 14px;
+      color: #334155;
+    }
+    .price-btn {
+      display: block;
+      text-align: center;
+      padding: 12px;
+      border-radius: 8px;
+      background: var(--navy-dark);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .price-card.featured .price-btn { background: var(--gold); color: var(--navy-dark); }
+
+    /* 底部 Demo 行動呼籲 */
+    .demo-banner {
+      background: var(--navy-dark);
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 44px 28px;
+      text-align: center;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .demo-id {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--gold-light);
+      font-family: monospace;
+      font-size: 20px;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 8px;
+      margin: 14px 0 24px;
+    }
+    footer {
+      text-align: center;
+      padding: 32px 20px;
+      color: #64748B;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="badge">SERVERLESS LINE AUTOMATION｜一次買斷・零伺服器月租</div>
+      <h1>把您的 LINE 官方帳號<br />升級成 <span>24 小時自動成交助手</span></h1>
+      <p>不用每月繳交 NT$ 1,500～3,000 元套裝軟體月租費。客製化六宮格選單、互動價目輪播卡與 Google 試算表免寫程式後台，帳號與資料 100% 歸業主所有。</p>
+      <div class="cta-group">
+        <a href="https://line.me/R/ti/p/@273hvyed" target="_blank" class="btn btn-line">💬 立即打開 LINE 實測 Demo（@273hvyed）</a>
+        <a href="#pricing" class="btn btn-gold">查看建置方案與報價</a>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="container">
+      <div class="section-title">
+        <small>CORE ADVANTAGES</small>
+        <h2>為什麼越來越多店家選擇買斷制客製系統？</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="card-icon">💰</span>
+          <h3>告別無限期系統月租費</h3>
+          <p>採用雲端 Serverless 架構部署，只需支付一次性建置費，一般中小企業日常流量下伺服器月租為 NT$ 0，不再被軟體商綁約抽成。</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">📊</span>
+          <h3>改 Google 試算表即同步更新</h3>
+          <p>交付後完全不用懂程式碼。老闆或店員只要打開熟悉的 Google 試算表修改價格、公休日或活動文案，客人下一秒查詢立刻顯示最新卡片。</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">⚡</span>
+          <h3>不耗損 LINE 免費推播額度</h3>
+          <p>顧客點擊六宮格選單查詢價目表、門市資訊或輸入關鍵字搜尋，全程走即時回覆通道（Reply API），完整保留每月 200 則免費群發額度。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: #F1F5F9;">
+    <div class="container">
+      <div class="section-title">
+        <small>COST COMPARISON</small>
+        <h2>3 年長期營運成本真實對比</h2>
+      </div>
+      <div class="compare-box">
+        <div class="compare-bad">
+          <h3>❌ 市面套裝 LINE 行銷工具（月租制）</h3>
+          <ul class="compare-list">
+            <li>• 每月固定支出：NT$ 1,500 ～ 3,000 元</li>
+            <li>• 3 年累計成本：<strong>NT$ 54,000 ～ 108,000 元</strong></li>
+            <li>• 一旦停止續約，所有選單與自動回覆立刻停擺</li>
+          </ul>
+        </div>
+        <div class="compare-good">
+          <h3>✅ Serverless 客製建置（一次買斷制）</h3>
+          <ul class="compare-list">
+            <li>• 一次性建置費：NT$ 6,800 起（伺服器月租 NT$ 0）</li>
+            <li>• 3 年累計成本：<strong>僅一次性建置費</strong></li>
+            <li>• 程式碼、試算表與官方帳號 100% 歸業主永久持有</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="container">
+      <div class="section-title">
+        <small>PLANS & PRICING</small>
+        <h2>透明建置方案・開工前確認完整規格</h2>
+      </div>
+      <div class="grid-3">
+        <div class="price-card">
+          <div class="price-header">
+            <div class="price-tag">方案一｜店家導覽基礎版</div>
+            <div class="price-amount">NT$ 6,800 起</div>
+            <div class="price-sub">適合：美業工作室、診所、餐飲門市</div>
+          </div>
+          <div class="price-body">
+            <ul>
+              <li>✓ 專屬六宮格圖文選單配置</li>
+              <li>✓ 3 張互動價目表／服務輪播卡</li>
+              <li>✓ Google 試算表免寫程式後台</li>
+              <li>✓ Reply API 零推播額度耗損</li>
+              <li>✓ 約 3～5 個工作天完成部署交付</li>
+            </ul>
+            <a href="https://line.me/R/ti/p/@273hvyed" target="_blank" class="price-btn">在 Demo 機器人體驗與諮詢</a>
+          </div>
+        </div>
+
+        <div class="price-card featured">
+          <div class="price-header">
+            <div class="price-tag">⭐ 最多老闆選擇｜AI 智慧進階版</div>
+            <div class="price-amount">NT$ 12,000 起</div>
+            <div class="price-sub">適合：電商賣家、課程社群、顧問團隊</div>
+          </div>
+          <div class="price-body">
+            <ul>
+              <li>✓ 包含【店家導覽基礎版】全部功能</li>
+              <li>✓ Gemini AI 每日定時抓取與重點摘要</li>
+              <li>✓ 任意關鍵字 0.5 秒即時檢索引擎</li>
+              <li>✓ 雙管線自動容錯架構（高穩定度）</li>
+              <li>✓ 約 5～7 個工作天完成部署交付</li>
+            </ul>
+            <a href="https://line.me/R/ti/p/@273hvyed" target="_blank" class="price-btn">立即實測 AI 關鍵字秒查</a>
+          </div>
+        </div>
+
+        <div class="price-card">
+          <div class="price-header">
+            <div class="price-tag">方案三｜客製擴充模組</div>
+            <div class="price-amount">依需求報價</div>
+            <div class="price-sub">彈性選配加購・支援客製化工作流</div>
+          </div>
+          <div class="price-body">
+            <ul>
+              <li>• LINE 內一鍵預約自動寫入 Google 試算表</li>
+              <li>• 客製化六宮格圖文選單視覺排版設計</li>
+              <li>• LINE 官方帳號申請與後台代辦設定</li>
+              <li>• 專屬 FAQ 知識庫 AI 自動問答串接</li>
+            </ul>
+            <a href="https://line.me/R/ti/p/@273hvyed" target="_blank" class="price-btn">預約免費需求評估</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="demo-banner">
+        <h2>親自滑滑看，比聽介紹更準確</h2>
+        <p style="color: #CBD5E1; margin-top: 8px;">加入官方 Demo 帳號，直接點擊六宮格選單體驗價目表、試算表原理與 0.5 秒關鍵字搜尋</p>
+        <div class="demo-id">LINE ID：@273hvyed</div>
+        <div>
+          <a href="https://line.me/R/ti/p/@273hvyed" target="_blank" class="btn btn-line">👉 立即加入 @273hvyed 實機體驗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 AI 商業自動化｜零月租 LINE 官方帳號系統建置</p>
+    </div>
+  </footer>
+
+</body>
+</html>
