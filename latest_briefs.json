@@ -2,30 +2,30 @@
   "台股焦點": {
     "name": "台股盤前盤後",
     "color": "#D32F2F",
-    "updated_at": "2026/12/14 08:02",
+    "updated_at": "2026/12/15 08:13",
     "brief": {
-      "headline": "台股重挫破均線，聚焦投信作帳與航運利多",
+      "headline": "台股反彈收復3萬7大關，權值股回神但日K連黑續航待觀察",
       "items": [
         {
-          "news_id": "N1",
-          "title": "台股崩跌兩千點破均線，外資提款逾五百億",
-          "summary": "12月11日台股盤後崩跌兩千點並摜破所有均線，外資提款逾五百億元；營收創高股則鎖定麗臺、騰輝電子-KY與聯亞。",
-          "takeaway": "大盤技術面轉弱且外資調節，資金關注營收創高基本面支撐股。",
-          "url": "https://news.google.com/rss/articles/CBMipwVBVV95cUxNcFNDYU9tWllDd01ER20xc1E2WWEyaldEa3RCcVdaNjE0RUtNZGtGcU54eHJOazFLY3l0cU02MmxnbkFhUld5T1ZZQm14NUZ1V1g3WlhDUnpnbTJPb2VsMk11Nng3bVN0Q0JqTjd5QURkU0hTYk0tODhka3BfMjhZRm9jcGZnNHU1ZXBfRUphUUkwUHlZVDJNajJTQWUwaExWbDlSYmhySk5CRXN2UW9MclQ3X3FqV3NNRjNhV1hJWFFiZC1pblQxcWZISU05b0hkY2o4RmxXbFdRQWQwMU91ZnJUWk5PNmZ0TjN6X1JjcVZMVVdDclR2RmhZdXZadmlIR2RxWVhhc1UyMWttRG5FVHlQTnVPTV80NVROVnF3b0FobTV6b29wOU00YVpWMzhoSGNHb1ZJdUI0dG9lZ1RibEZoczBjZjNpM2pTOFJtWlFVb01WTE1YVGxWblVFWjRIUkNIa002cWFBUFptbWxfQU5CeHF2emtmcFdwRm1nSzFFYzBoMzBXdDNZYmF0eDdNejlvLWhvVUNwZGJzTkxHTWxJa0FzQnE1YWFXOUhueG5mVUVzd3RyOHM2ZHMtdVpLem1IU0NOVGEtU3VoWmY4T3lhMWFyR1JtZy1FTkdDOHhodzR0UEdlVVBRQTIzZ1pUV1ZqYUFLTDhEQXA2ZWI2QkJ3UGN3S3JiM0h5RDVGOWhEX2loRmVlQ3BzSzh4T29TNWJ1Wko2alF0UklfSlRSYzBYMEdOT0pseWVBNWdGRWdPSm9HcGZJdVZLdnpnOGk1MXBqOWdscGxOX0FuckJsalBTajZTODhCdndkRUtMQzlPSXBtajBaT0RmT0ZXYnRKcUM2MDNVU2puLXQxdE56a3N2QXhmcGFFdnJFQTlNMEFiZF9rTmFn?oc=5"
+          "news_id": "N4",
+          "title": "台積電撐盤 台股漲213點收復37028點",
+          "summary": "在半導體龍頭台積電漲近2%的帶動下，台股終場上漲213點，收在37028點，成功守穩3萬7大關，扮演大盤回穩關鍵支柱。",
+          "takeaway": "權值股重啟漲勢穩住多頭信心，後續關注半導體供應鏈能否接續帶量上攻。",
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1IVThCZ2FqeURYUmdOZWpfWDlUZWFsd2hRb0ZTSWtKS0RQakRmZi1NR1dlWjROUFVsVGh5Nk0tWFZqX0FoQk42Z3BoN2hlYWM?oc=5"
         },
         {
-          "news_id": "N2",
-          "title": "SCFI連3漲，陽明看好明年歐美長約價",
-          "summary": "SCFI指數連3漲，陽明看好明年歐美長約價有望優於今年；另11月證交稅收達511億元，達成連16紅。",
-          "takeaway": "貨櫃航運運價與長約展望回溫，證交稅連紅亦反映市場交投動能。",
-          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBwdUJ5aWxkMXdjQmJiaVMxbkRCWkNUZ1VsQjVOWW85UjBVMVgwT19DMUI4V0NyRmZWRk93TXVrNWlkLTFmNVBneEktQ1hHRDA?oc=5"
+          "news_id": "N6",
+          "title": "費半激勵外資回補249億 績優股齊步走強",
+          "summary": "受美股費半大漲逾4%帶動，外資回補台股約249億元。資安、航空及營收創新高個股如智邦、世芯-KY、奇鋐等表現強勁。",
+          "takeaway": "外資買盤回流挹注動能，高營收能見度與AI硬體族群仍是反彈急先鋒。",
+          "url": "https://news.google.com/rss/articles/CBMitgVBVV95cUxOcTRtaTJTVTBwMHM3QTNRSkY3YW9WeGdGSEdXWEstb1BFZVQxWEJWNUFhTWVSNWp5dy1VQkFrc2YwUHlydEMtZ3NLb3pmWnQteWFTNTE2UGNFLVlUXzVPVnBVczhENU5kUUFnOUlpSnptd2J4d3gzcHVXOVd4MUZfVWFFSHdTaVNZakJrd3pCbFY3czlDRGZrMkd1TnpudXd6U1JlcTVVUlBScEsxT0pIWURheW43OUFUemtMVHV0NEVQNzJJUEdRMTlJTGpvd1M0ZDJrbTdJRjJLOUc4alZHbDJjM3FFQWk1MVR6RmZMeWVaUFZJd096MFVlaWpVbEpNNXp3WEVrNk5LOTNVUHZRTndpTGJURFdvMWRycXl1UjFzTjhmaDV6OEczMTl1UXc1WGZhRkg4OEVJbEpDRmZJOXVuNGdPQVU3UWkyY0tXbXh5UHducm5NLXAzOXdXVlVjRDBhbzhQNkdoN0g1b1VaRFlQRFB6WVQweXVfS3JoakpsZGxWT2ZybWdfZC05SmRBYkpmVzE4clVVa0M2d2p2ZlVGN185SEwwdU5HQWFwQ2xqZXRUcGI1Rk9sY1FWR2hGMGVzYURrcE5STk9VbDRobXV3cDlsZ3RRRkJvTEFiNldrWEhtSUpIeUtmd2d3ZUJ4UUd5M0ZYX0c3YVN5U1dYLW55ZHhjaXM1TFhJS09BSW15MGxKdzU4UzhmNzNRQnk0LWMtLWJTb1phR1VBcEU5LWNSU3hHQi1fNEFQUnl3c1RsNzFjclNUVmRCYkNYQ05uVlN1SjNlWFMwSUNaRTNiS2dIMnA2Z0Jmb1ZzUDByZE41Nlg2NWgxQUpxWmRWNlBGV3ZCMmw5Wk1IbHBGZUREdmZWNlNvZ3p0b211SXNJc29XTGIzdDJHNVBieDZZTGtiNjRfQXBB?oc=5"
         },
         {
           "news_id": "N5",
-          "title": "投信忙作帳，買超封測大廠破萬張",
-          "summary": "12月14日盤前聚焦投信作帳行情，14檔營收創高股入列增持名單，其中一家封測大廠更獲買超破萬張。",
-          "takeaway": "關注投信作帳增持的營收創高名單，以及獲大買的封測族群籌碼動向。",
-          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9yZzVRNjAyd1V4bjBqR1pGQUlpQml3SEJLR0stSjZCVzQ3cHFnNURhM0ZULWhXcldQZEhkVjdYUmFUX1hEVXBoN04tMnNmaTlBN0h1OHFtT3FCQ1ZmdGY0?oc=5"
+          "title": "南亞11月營收翻倍創高 股價隨大盤反彈",
+          "summary": "傳產指標南亞隨大盤反彈走強，受惠11月營收年增逾80%改寫歷史新高，基本面亮眼表現引發市場資金高度關注。",
+          "takeaway": "傳產龍頭具備基本面轉機與營收創高題材，可留意低基期補漲機會。",
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNaUhuNEFsdzFNb29aamk3SlhmMDJBR0JTbmdCLXRBZjVqSEMzNzBBY0R3TjA4c2tFdjEyS09nYVdIYlFURXVpa1VpQ29xYnUxNkNQbXpFTlZ2ODJzVTFseGVJa3k3REZmN0U1ZU1Rbjg5TGI0dUxJOWZmOTNibFZ4SUU3bXFxZG16OHZWX05vUVA?oc=5"
         }
       ]
     }
@@ -33,30 +33,30 @@
   "美股動向": {
     "name": "美股盤前盤後",
     "color": "#1976D2",
-    "updated_at": "2026/12/14 08:02",
+    "updated_at": "2026/12/15 08:13",
     "brief": {
-      "headline": "晶片股強彈帶動費半漲逾4%，聚焦FOMC動向與AI風險",
+      "headline": "晶片股重挫拖累美股全線收黑，市場緊盯升息預期與財報",
       "items": [
         {
-          "news_id": "N8",
-          "title": "費半勁揚4.24%領漲晶片股，道瓊收黑",
-          "summary": "美股收盤表現分歧，道瓊指數收黑，晶片股強勢反彈帶動費半指數大漲4.24%，台積電ADR同步上漲2.07%。",
-          "takeaway": "半導體族群止跌回穩，留意資金是否回流大型晶片權值股。",
-          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1RdGtUZEZUTzU0R0ZNVkVNX1R2MzE5cjFKZVMtRWNwQWd2RTUtWGQtbmhoR2tGTy0zdHV6WkF6WlMtcVZnODk2anpYb1FrNnVHZmxfeXBvOU5HTUkyRFNF0gFkQVVfeXFMTlFldzBITnBCQWpJT1NkaUE4TWNfYmJSQkMyVThjOWlmbkhhc1NWR2VlZnhqUlFJd0JvU3BzUXhhNWRTcVpYYVBsemxzdUZfTFRQb1ZZdjMzb1N0VzZyNWZlYTFtdQ?oc=5"
+          "news_id": "N4",
+          "title": "科技與銀行股雙殺 道瓊挫近500點費半跌逾3%",
+          "summary": "道瓊工業指數重摔近500點，費半重挫逾3%，台積電ADR跌超2%。科技股與金融股同步承壓，拖累美股四大指數全面走弱。",
+          "takeaway": "權值科技股與金融類股同步回檔，短線市場避險情緒升溫需留意波動。",
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9UTTk4Tk0wU3ZFVnM1djVkcUpqdTdjRVZGeHQ3bERSNFI3cGcyTzh3U01yWGg2dW91SEhkT1hERjJuSUI1QVJybzdmaw?oc=5"
         },
         {
-          "news_id": "N4",
-          "title": "AI園區融資卡關，費半日前重挫4.69%",
-          "summary": "12月10日美股盤後焦點指出，受AI園區融資進度卡關消息影響，市場賣壓湧現，導致費城半導體指數重挫4.69%。",
-          "takeaway": "持續追蹤AI基礎建設融資進展與半導體族群波動風險。",
-          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFA2d0t2bGdhb2ZCTFozUlFrVkZSdXNQNlB5NHdYREpEQ1lxZ2pwSUVXNldUUW1HeTRDLThOWHR1WTRaRy1ZRDF2ZnZVYkxTeTFNMzdXa2VacHV3M0lxcHBwVVpvRlRwdw?oc=5"
+          "news_id": "N7",
+          "title": "輝達陷涉中調查疑雲領跌 費城半導體急殺逾3%",
+          "summary": "輝達因涉入中國相關調查疑雲引發市場恐慌帶頭下挫，波及整體AI與晶片類股，導致費半指數重挫超過3%，半導體族群全線收黑。",
+          "takeaway": "晶片地緣政治風險與監管不確定性再度浮現，AI硬體供應鏈短期面臨估值修正。",
+          "url": "https://news.google.com/rss/articles/CBMi2AJBVV95cUxPV3lrLTVsSm5lQldaWnRPcmstYTZQNDd0VmtiUWVfRnlJSTM1Zk9MdnlZXzZpYVE1eTVUYm9XY2VHVzl3WDdlS3FQMlRoZGV0NzNpeTlNbDdWWUJFMDljdG5sNU5maVd3NU9KQW5ZdUJ1VnhXTDRLWmMxSVhWWVRZMWhpOENkQk1lc2MxeVZZUXZobVYxTHJ3ZmZOcHFYUnNOT2N3ZUczRVUyRTYxS0NDMWd1UXlMVHJBMkVrbkNMSFlWZXZzcndfUWlfOW40X0dkb0t1NEhUaWRldjhaUDFzVExZMElwTmpVNEozNzgwQ3VqSnBfX2x3TkVYc0FadG9NQnlYTmQxVEM5dGhyUTE4dzlVakt4MVc5S1Vqa3VxMC1SVUxETTlwcmVIWGpFQ3hVejBIVUs4WmRZUGp5aXpxNGtSQ3R1aXFMVXZXTHJRZEpXc250Z0tkSA?oc=5"
         },
         {
           "news_id": "N1",
-          "title": "FOMC升息後市場展望與美股走勢解析",
-          "summary": "美股盤前聚焦聯準會FOMC升息後的後續效應，市場關注利率決策對大盤止跌回穩及整體資金面的影響。",
-          "takeaway": "聯準會利率路徑仍是左右美股短線震盪與估值評價的關鍵。",
-          "url": "https://news.google.com/rss/articles/CBMi4AJBVV95cUxOY2dpYUJscnM4TUJpQy03dnZWcjBjWFdrQlJkOFJrUHNfbG9rcDJEc0M0TXZPTEV5UE9LTnN1bWxCZVBtTGVNS25XZkpScXFja0REVkpVRjAycTlpTVdkUi1NVmpRR2dUMEZsQnpuZHJYbVM0SkRqUFpwX3ZMdWF4NDFlY0NPTFZ6cU9CenlQU3VBY3o2NFY4SGc4eFNDQmd2WVBQU2hpWjE4a0VfTlFNQ29ITDc4cnhJR19OZEhuZXdPQVU1RjRFT2FfMUhhNkZTUTl5QVVtb1ppTmFqLTVvbGpWOXVCQnhWM2x0UnVfVzlQZ2ZpZ1RvZk9hS2gwa2hNWnBrTDM4aGFlNXljNzhrc09reUVLdDdGcFNWZEhsTFpVRkI0WldHdXdob3BDTDA2N19HM2NnYklxaC03dFAwVm14VFRUSVo2UzFGUW0yUUZfWHJ5WkVKaXVJRk1mWjNT?oc=5"
+          "title": "升息預期壓抑盤面 焦點轉向即將公布之美光財報",
+          "summary": "市場受升息預期再起影響情緒轉趨謹慎，本週投資人焦點轉向記憶體大廠美光即將發布的最新財報，以評估半導體需求回溫進度。",
+          "takeaway": "關注記憶體產業景氣復甦動能及聯準會利率態度對科技股評價之影響。",
+          "url": "https://news.google.com/rss/articles/CBMi_gJBVV95cUxNa2JTczB4RjMwRTltTnJ3YWg5SkZmbU80UURmMUliZmpQaW9TUVNQSGZkTzFRT1RtU19GQU5OaXRLZElhVGhHOTJYa0F2REhTR1hkUy1MbVB2VTNnWWp5VzFFaWNMTlJQSjNMX0Y3aVJNTDFhR1VtMXNmNC16cVVlVW9McEY2VGdYbmxQVzFfVFZUN1A4eVNVUzI4dWRYSkVCSFBPRWRHdFFFdkM3cFRjN3ZWR3paN0lZa0ROQXNDVVJkNFBmNkpGWXBOR0pnX3VsTXZfbjdaVmZEcW1UUG5IWmNNdUxTek0zRE9tdjM5U2xsVlBBcFdqa05iM0oxT0V3SlY1NGo2WHJ4bEtjQjliMHY5eVlHVEZIcG9EeVlYaEVhazhMaE4wNk9MMGFyREJrR2JpS3dHN2YyaWFHemI5N1FIUTRDdEg4Yk1tMG5yRHdEUmMtOFdfa2lKdXkwRy13THdPbGhNTlE0LXpEWmxWbkpDd3V0dlNWdkFudGNn?oc=5"
         }
       ]
     }
@@ -64,30 +64,30 @@
   "AI趨勢": {
     "name": "AI 趨勢晨報",
     "color": "#6A1B9A",
-    "updated_at": "2026/12/14 08:02",
+    "updated_at": "2026/12/15 08:13",
     "brief": {
-      "headline": "自主AI與企業代理崛起，算力監管成產業焦點",
+      "headline": "AI代理人落地競逐白熱化，語音控電腦與算力突破成焦點",
       "items": [
         {
           "news_id": "N2",
-          "title": "OpenAI推GPT-6.3搶攻自主AI市場",
-          "summary": "OpenAI發布GPT-6.3 Astra，緊追競爭對手Anthropic，全力搶攻具備自主執行能力的AI市場。",
-          "takeaway": "自主AI成頂尖模型商必爭之地，技術競爭持續升溫。",
-          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1MOUhfdzl0OXVia3pLQkhjS2N6T3hlLUl2d1EzbnQ2MnFxTHZZTDR1blpuQnpHckJtQXFJdi1mNG8xUTlyWE96Zk84ZHVyWHVxTVlmYXZyazJCVExRbE5wX1dadzZURFExR2c?oc=5"
+          "title": "OpenAI發表Skydive語音控電腦代理人",
+          "summary": "OpenAI推出全新技術Skydive，使用者可透過語音直接指揮AI代理人操作電腦執行繁複流程，操作反應速度較以往方案大幅提升達10倍。",
+          "takeaway": "語音互動結合端到端電腦操作代理，將徹底革新PC人機協作效率與使用體驗。",
+          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBraEl2Z0lyTXhDMVpDR05sVEJmVHlUUUxkck9fRFdLREdGMElfS2drSDU2OWdEUS1NNzJZZTRtYi1HYmozcWpnMHg2REFXYnFES29PMDVNOTlyMXo5MTN4d2NuUDJlQ3FpZnc?oc=5"
         },
         {
           "news_id": "N3",
-          "title": "加州擬設AI算力上限，兩大廠各提量尺",
-          "summary": "加州政府擬替AI研發算力設定上限，OpenAI與Anthropic針對此政策各自分別提出對應的衡量指標。",
-          "takeaway": "算力監管走向標準化，將深刻影響大模型研發規模與合規成本。",
-          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBQY092bzhOWC1qY0ZLWVBMV29TRm5WT3FVamJ3VXlqMFFWamk0V3lrb2pqQTY2MW8zVEQzb256a1FIT3NfZkdIcVUtZDZMTGJpZ3d5Q1VIUzhnMGZ4RkdZRllB?oc=5"
+          "title": "Google正式推出Gemini Agent代理人",
+          "summary": "Google於Gemini App整合新一代Gemini agent功能，深度串聯自家生態系協助處理日常瑣事，首波於美、加、澳、韓等市場率先上線。",
+          "takeaway": "科技巨頭加速推進AI代理人商業化落地，生態整合度成為致勝關鍵。",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9ITEQ2YURyQ0o2aGdWV1JpaGRoSzVlT1MwckJCSG1XUGVId3dvZk1nWm8yZUxwX1M5YXNxeXMwOWg2bkZRemxyQTd4MGhJdGRWVFBGdEItaUtvdGdNMjVZTUZIdi1GbXpOYlhDQQ?oc=5"
         },
         {
-          "news_id": "N8",
-          "title": "Google Cloud推Gemini企業代理",
-          "summary": "Google Cloud擴大AI布局，正式向全球企業開放Gemini代理服務，推動企業級AI應用普及。",
-          "takeaway": "AI代理全面進軍企業市場，B2B商業落地進程明顯加速。",
-          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBjYXVSQzZIaWl3VXdDX1IxQU5HTWNZMnM3NjR0RUVCVDlJN2ZSRWZuY1pEYzVjd1IxVDgyTHY0d0tTU1Qwbl9LemFKdlAtYkVfd3hZS2oxS1RYN0pxdzlzZEFhb1c0NVhIb1pIU1JR?oc=5"
+          "news_id": "N6",
+          "title": "AMD發表Radeon AI PRO R9700顯卡",
+          "summary": "AMD推出Radeon AI PRO R9700專業繪圖卡，實測在ComfyUI等熱門生成式AI應用中，工作負載效能最高可提升達84%。",
+          "takeaway": "開源工作流與本機生成式AI算力需求攀升，推動專業工作站硬體升級潮。",
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5IZWstMGJLcm55SnI5NmFFNkVrbVB5MlcwaTNVaW5hbkFQZTJPNjdMSTNrOW9xdG93MDVfRGF0bGhXaXJwcUtNTnpZSQ?oc=5"
         }
       ]
     }
@@ -95,30 +95,30 @@
   "科技巨頭": {
     "name": "科技巨頭最新資訊",
     "color": "#0F172A",
-    "updated_at": "2026/12/14 08:02",
+    "updated_at": "2026/12/15 08:13",
     "brief": {
-      "headline": "輝達陷股價與禁運雙重考驗，台積電推進在台布局",
+      "headline": "科技巨頭迎算力商模變革與雲端穩定考驗",
       "items": [
         {
+          "news_id": "N4",
+          "title": "輝達傳推只租不賣模式，專家看好台廠供應鏈",
+          "summary": "市場傳出輝達可能轉向雲端租賃服務模式引發硬體銷售疑慮，分析指出AI伺服器代工與零組件需求依舊強勁，台系供應鏈在製造技術優勢下仍具不可替代性。",
+          "takeaway": "關注輝達是否跨足雲端營運，以及對伺服器ODM代工廠營收結構的潛在衝擊。",
+          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1uUVFyQS1Bdklma2tQNXl0YlB6Z3lVUUFoSEtxRU1qQ1pfS0pLZEQ1aHlPU1NvdE9ENVkxSDZUMWk1VWpJU1F2S2hOUWptVl9odkHSAVBBVV95cUxOcGtqN1pLazZxS2o0MWUzdk1hNHR4VWpaWjNMUWprYlNHMm80WTdmazNETDBOVzhtM2pnSC00c2U2aEowUXoyWWltWHQ5Z1NoWg?oc=5"
+        },
+        {
           "news_id": "N3",
-          "title": "輝達股價重挫三成，發千萬美元股票留才",
-          "summary": "因應股價重挫三成帶來的薪酬壓力，輝達為防止核心人才遭競爭對手挖角，祭出額外股票留才方案，高層獲千萬美元獎勵。",
-          "takeaway": "AI人才爭奪戰白熱化，輝達透過加碼股權激勵穩固高階管理與研發陣容。",
-          "url": "https://news.google.com/rss/articles/CBMiowNBVV95cUxOSEc3dTRNUE01anNYNmVuMTg2M3FiU0ZGN2Z4SkVKYzFYSzJianU3YjhzTE5OZDJqODFBVWpYWkpkWjc1ZUo3YnVEUWRHQlpUc3Zic0VFWHNZcGJESVBEVWNPYWkxUFNMUmVLblYtTTdVUld2NUd5SzZKbHlSWW9mRTdQU0UtRDR3QlJDNUFWb3lZNGxCNmhyS0lPYTFwUG1tWEZ2UnY3bXFreEo2cmJoNEZ6bW55SHBTWFFwT25JM1NPaW5UbzJPdjFZWVQ4VlEycVVKeVJvSHFpRFV4X3ZWQXdiTnN0YWIyWGR6Q1NZSXg1NlZWQXdtWlBrUjdTX0FrNHRRRC1pWG5iSGRqVkR5bTlSVURiWTctVTd4azdJajF2QW5vVXZZR09Fd3FGSGhfSHhQa0o4T0xvVFItaElGVS1MdTVEMjNFamhYY2dkN18wTGNIU19GOF81LU5VbXpXemxZVS11VEhJZDdmQml2R3JwZW83R21tMDNjOWI2cWFZc0hnRlZJaEtUb0pjM2FQUnc5WGprRm5hWEtIUkJob1hkQQ?oc=5"
+          "title": "微軟Azure儲存故障波及十多項全球雲端服務",
+          "summary": "微軟Azure儲存服務發生重大技術故障，導致全球多區包括Teams、Microsoft 365等多項雲端應用受阻，再度引發企業對超大規模公有雲可靠度的高度關注。",
+          "takeaway": "微軟雲端基礎設施的穩定性考驗其企業客戶合約黏著度與備援架構建置。",
+          "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9jMGh0QUJQNGFpNVYza1JHMWE2RDBZZjY0MGwzYVBqSnpsQm5PV3lyTGJlZEU2UU1MeEZ0bkdraURvck54TU1JbnBoNGdBdw?oc=5"
         },
         {
-          "news_id": "N5",
-          "title": "輝達B300疑遭偽裝流入，6家中企名單曝光",
-          "summary": "輝達禁運晶片流向引發關注，相關報導曝光涉及6家中國企業名單，其中B300晶片疑似遭到偽裝並流入特定管道。",
-          "takeaway": "高階AI晶片出口管制漏洞受矚目，輝達後續合規審查與供應鏈追蹤壓力升溫。",
-          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBqSlZNUnc4cVhZSWF2aEFOS3hndG1aOVhTVkNLMlROVnRJdFE4Q2t2WEVfa1RPMDFaempvZ1pTWmZFSnlQWUVrMjdjd3lQT3hrNEJMakcxNUVxbzNKdEw40gFkQVVfeXFMUGNmTEx5dUVBdjh2cTc4OUJ6NmF5Z0ZmNUpmMmhoTC1EUEw1Z3ktUWw1TkNxSGxmUUI1cGptazF2U05MSEJwZjhRLV8yV2NXNWJQQTVFRmlYd0F0QVpSZ2RjZGhyZQ?oc=5"
-        },
-        {
-          "news_id": "N7",
-          "title": "台積電深化在台布局，政府盤點土地與水電",
-          "summary": "針對台積電在台灣的產能與設廠布局，鄭麗君於專訪中透露，政府已著手盤點相關土地、水資源與電力供應情形。",
-          "takeaway": "先進製程在台擴張高度仰賴基礎設施，水電與土地穩定供給為後續關鍵觀察指標。",
-          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE95YjVFMHgyeGVsNTBKWVRTSkE4WXBlRUlua0o4ZHVqclVFSjdMOWdjRTVPbXBVTW9TS05TMmxPdnZPRzdVNXVCaURUNTB3R0JKY3lJQnF4NTU?oc=5"
+          "news_id": "N6",
+          "title": "川普公開盛讚魏哲家，台積電成地緣戰略核心",
+          "summary": "美國前總統川普在國際場合公開盛讚台積電董事長魏哲家，並將台積電赴美設廠作為自身經貿成果，突顯先進半導體製程在美中科技競合中的關鍵地緣戰略地位。",
+          "takeaway": "需留意美方政權輪替對半導體補貼政策及台積電海外擴產成本的長期影響。",
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1OZWtETy1wdnNpdEYtT3BRSDdhN1VlRUY5M2pXU0llRjdrQkozZlNNWmtDQXk3d3VReUtyVEVpMEVnUkNEYTQxMjlNNA?oc=5"
         }
       ]
     }
@@ -126,30 +126,30 @@
   "股市趨勢": {
     "name": "股票趨勢分析",
     "color": "#2E7D32",
-    "updated_at": "2026/12/14 08:02",
+    "updated_at": "2026/12/15 08:13",
     "brief": {
-      "headline": "台股急跌洗籌碼，關注AI長線價值與非電輪動",
+      "headline": "法人回補助台股反彈，聚焦星際AI衛星商機與散熱龍頭動能",
       "items": [
         {
-          "news_id": "N4",
-          "title": "本益比低於十年均線，2027年AI變現成關鍵",
-          "summary": "法人指出台股急跌清洗籌碼，目前本益比已低於十年均線，並看2027年AI應用變現將成後市多空分水嶺。",
-          "takeaway": "短線籌碼沉澱後，中長線觀察重心轉向AI應用實質變現進度。",
-          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9wRTh1WkVlckloLW9xREhnOFl5MmM0a1psU1g0Z01nV3hRbkFsbU9TNFlfdS1QNE1OU0RidElIX0RpdTJHc2F2RTdldGxXaWs?oc=5"
-        },
-        {
           "news_id": "N3",
-          "title": "台股重挫逾2千點，半導體AI與非電股受矚",
-          "summary": "面對台股狂瀉逾2千點，法人點名半導體與AI仍具長線價值，並指出可留意4類非電子族群的佈局機會。",
-          "takeaway": "大盤修正期間資金尋求防禦與長線價值，關注電子與非電族群輪動。",
-          "url": "https://news.google.com/rss/articles/CBMiywNBVV95cUxQLTBwT2tnQldDaDVUd1RwaHQ5UzJoVjA0cWl4SEpfaTVXc0FCRmdUT3pnTnZ5THBrejhEeExFWkNqY0hEQXlKRUhjY1pkRFRNZVdxOHo4NEZOdERCRm9ha0tVTlYxV3VBTDlVd0JfZlcyd3F6QUhXQmhyZkIxTXVNeGNvR3NBQ0dTNmJCcU1QaHJBNXM1YzZ5VzRqazEtb2xyREs0aWpmMlN0WnVqSzRhT1ZTMHFpNTVENWtwY3pFbjE0ak9FTGlMdk5VdlAwQ1YyVUVoTUhUbmd1UkJYV0FjaDdHcU5xUHpKZzJHM2tZV3JPd1hZY2w2RHJuazNwaVlFeFl4enRKQjMydnBvcGZFUE1HVkZUWVB6S2N4cDRSaG9CR1FTYm5PWUtsR2xjd0FiMWhIYkNoLVhrbkdEZUE0eHgxdWRxaGlvTVpkY2k2Q1dVZmpMWm5RbUZNdVlZLW9PdFRtekZMWDBLaTZkbEMzN0RoM2RvRVJtS0JDTkVPNVRZV2NHcGJXbERQN1VMT3pVY3dpTHZtS3pTdVpRUFJRRVc2SFRSekp3RWRWbXdvZFZlNEZaSHdraHhVVmd3eEs2OGlndjdlN2lkSUU?oc=5"
+          "title": "外資終結連六賣回補249億 台股反彈收復關卡",
+          "summary": "三大法人合計買超219.96億元，其中外資終結連續六個交易日賣超，單日回補249億元，帶動台股大盤強勢反彈收復關鍵關卡。",
+          "takeaway": "外資籌碼轉賣為買，短線有利台股大盤止跌回穩與多頭信心修復。",
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBXUGNzQjI0eG5RdkswTTFlV1BLMkd1RnJNSFc1YWtyUE9pVjRmNm56MnlKYThrRHR0TUp6Y1VESm9ubWU5OEZwekhGaw?oc=5"
         },
         {
-          "news_id": "N5",
-          "title": "三大法人11日調節群創、中信金與南亞",
-          "summary": "根據11日籌碼統計，群創、中信金及南亞名列三大法人賣超股，顯示市場震盪之際法人持續調整持股配置。",
-          "takeaway": "持續追蹤面板、金融及塑化指標股的法人賣壓何時收斂。",
-          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNVFN0YVQ5N1QyNk1VS1RVWl93M1g3d1lzSzlZbmlUenBDRzRxWi1BekhXVE81em9sbUFNYk9VUk9kWExCS3BGZTBBUXpHUXpxUXc0TmJIUEVvLWtsck5ETHJZRDFRYl9MeVVUWXkyV1lRaWpTTUxCbmZ5YTB3dG1kQk1Dc0JFZUx3?oc=5"
+          "news_id": "N4",
+          "title": "星際AI淘金熱來襲 台廠搶攻地面設備與衛星商機",
+          "summary": "全球星際AI與低軌衛星部署加速，帶動太空科技需求激增，台灣供應鏈成功切入衛星發射及地面設備領域，迎來全新中長期成長動能。",
+          "takeaway": "低軌衛星與太空AI應用升溫，台廠地面設備供應鏈受惠明確。",
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPd1hweFJWbDkza1Z3UHdCeHlYN3N4RDdjOWNGbWZjMU9kVU4zVE8tZ21oRkNEYTVodWNLNEQxU1hla1I4amQ5cnpIMDVuNGc4X3IzUVFkLUQwVTB4TlpCQnB1ZzhZYm5JZm4tNTFKMWd3UTNieFJiZnV2NFQ2LUx3U1RDcl9ndVBxUDNiZ3lzbDdkeFA4bWc?oc=5"
+        },
+        {
+          "news_id": "N7",
+          "title": "健策明年營收喊拚翻倍 法人看好強勢反攻",
+          "summary": "散熱大廠健策獲法人喊出高額目標價，看好明年營收具翻倍潛力，帶動千金股強勢反攻，成為AI硬體供應鏈中的焦點。",
+          "takeaway": "AI伺服器散熱需求持續吃緊，高階散熱零組件廠具備長期獲利支撐。",
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBoelhlZFhXWlZPUlJjbm04bFVjYTZKdnZvRUJDZ04xa01LbC15bjV6YnRUVjlSNTdIVGx2WEw5M3V2NkViYW1DNnN6QQ?oc=5"
         }
       ]
     }
