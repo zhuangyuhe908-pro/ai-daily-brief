@@ -98,7 +98,6 @@ def _build_bubble(row: Dict[str, str]) -> Dict:
             "paddingAll": "2px",
             "paddingStart": "6px",
             "paddingEnd": "6px",
-            "width": "wrap",
         })
 
     header_contents.append({
