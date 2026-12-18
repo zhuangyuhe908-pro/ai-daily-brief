@@ -82,22 +82,28 @@ def _build_bubble(row: Dict[str, str]) -> Dict:
     if badge:
         header_contents.append({
             "type": "box",
-            "layout": "baseline",
+            "layout": "horizontal",
             "contents": [
                 {
-                    "type": "text",
-                    "text": f" {badge} ",
-                    "size": "xs",
-                    "weight": "bold",
-                    "color": THEME["badge_text"],
+                    "type": "box",
+                    "layout": "baseline",
                     "flex": 0,
+                    "backgroundColor": THEME["badge_bg"],
+                    "cornerRadius": "sm",
+                    "paddingAll": "2px",
+                    "paddingStart": "8px",
+                    "paddingEnd": "8px",
+                    "contents": [
+                        {
+                            "type": "text",
+                            "text": badge,
+                            "size": "xs",
+                            "weight": "bold",
+                            "color": THEME["badge_text"],
+                        }
+                    ],
                 }
             ],
-            "backgroundColor": THEME["badge_bg"],
-            "cornerRadius": "sm",
-            "paddingAll": "2px",
-            "paddingStart": "6px",
-            "paddingEnd": "6px",
         })
 
     header_contents.append({
