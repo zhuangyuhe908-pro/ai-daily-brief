@@ -86,7 +86,7 @@ def _build_bubble(row: Dict[str, str]) -> Dict:
             "contents": [
                 {
                     "type": "box",
-                    "layout": "baseline",
+                    "layout": "vertical",
                     "flex": 0,
                     "backgroundColor": THEME["badge_bg"],
                     "cornerRadius": "sm",
@@ -100,6 +100,7 @@ def _build_bubble(row: Dict[str, str]) -> Dict:
                             "size": "xs",
                             "weight": "bold",
                             "color": THEME["badge_text"],
+                            "flex": 0,
                         }
                     ],
                 }
