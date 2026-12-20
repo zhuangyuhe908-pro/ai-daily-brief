@@ -64,30 +64,30 @@
   "AI趨勢": {
     "name": "AI 趨勢晨報",
     "color": "#6A1B9A",
-    "updated_at": "2026/12/20 07:30",
+    "updated_at": "2026/12/21 07:43",
     "brief": {
-      "headline": "科技巨頭激戰個人AI代理，全球地緣與商業版圖加速重組",
+      "headline": "AI模型突破數學難題、代理人戰爭升溫，監管新規同步醞釀",
       "items": [
         {
-          "news_id": "N4",
-          "title": "Google升級Gemini代理迎戰競品",
-          "summary": "Google著手重構Gemini個人AI代理功能，正面迎戰Meta Muse與OpenAI Dots，推動智慧助理向具備自主行動力的自主代理邁進。",
-          "takeaway": "個人AI代理成為科技巨頭下階段必爭之地，互動體驗與任務執行力成勝負關鍵。",
+          "news_id": "N1",
+          "title": "OpenAI稱模型破解千禧年數學難題",
+          "summary": "OpenAI宣稱內部模型提出Birch and Swinnerton-Dyer猜想證明，象徵AI高階推理在純數學領域獲重大突破。",
+          "takeaway": "標誌AI推理能力大幅躍升，未來有望全面改寫科學與密碼學研究範式。",
+          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQYy13TGFLd2dTbXFvaTJrU3ljaVJvWE96UVBwY1NKd0M5dS1PWDlCM2FQNUZpYXZwWUdvU1RFbU5zdVROZm9RbkRNZWVKclFfMnc5cXFnVnRyU3FXNVFVaXgtZXkyVUwtVGxub3lNUGt1Vko4R1hRa3VXNWJ0NFJud29sRlc0M3lWb2c?oc=5"
+        },
+        {
+          "news_id": "N7",
+          "title": "Google重構Gemini迎戰個人AI代理",
+          "summary": "Google重新打造Gemini個人AI代理人，正面迎戰Meta Muse與OpenAI Dots，力拚個人化智慧助理主導權。",
+          "takeaway": "科技巨頭競爭重心轉向主動型個人AI代理，生態系整合成關鍵勝負點。",
           "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5SbmJNemJjS0JnWFVLbVN5ZkwwOWRRdFJib1NwdEhnRVRwWGVwZWJUWGRsYnFCVTk1QlcwTTJ4bFdsV2VNVVJMTGZKZzViZw?oc=5"
         },
         {
-          "news_id": "N3",
-          "title": "中國倡議成立世界AI合作組織",
-          "summary": "中國積極推動成立「世界人工智慧合作組織」，被視為AI領域的「一帶一路」，企圖在全球AI治理與產業標準制定上擴大影響力。",
-          "takeaway": "AI地緣政治博弈升溫，技術規範與標準制定正加速走向多極化陣營對立。",
-          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE55MzdlLUZDQ2JYV1d1cFJ1RERrM2NUX0l6aTk5OUV6bEZEbjFwOGRCUjdZZ1dvTjc2N2Zja1NxdFFQX2dSUUZrd2R5d004T0oyMHNTVW9YTXp5bmxWRGFfU01zZ2FHd9IBa0FVX3lxTE5BUHdCaFBaeHFqX2g1ODZZOEg3RVdGelhERmU3NjVSQWlsYzFCN29nSHVjMTlBbm91RFNWVFZKMGlKbFp3amNTQ3FBcHlIR2Nicll2RVQzVFVoXzV1Q3B2bkxKNnNyNVVfdjZR?oc=5"
-        },
-        {
-          "news_id": "N5",
-          "title": "OpenAI揭示B2B企業優勢正持續擴大",
-          "summary": "OpenAI發布B2B Signals報告，指出及早導入AI技術的企業在營運效率與業務創新的複利優勢正快速放大，拉開競爭差距。",
-          "takeaway": "企業AI導入進入收穫期，早期布局者的數位護城河與效能複利正全面顯現。",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE50RVdJU2l0Sjg0RFROQW4wUVFjZUpKUUJoV1hzejJDY1hDeGFQVUJVZnNDWHUzYzVCNEJ6Y1YzYXJud1pTV25iZUpQSU5YSUpJNXA4S1g1dkdhUFY4R2lmaQ?oc=5"
+          "news_id": "N2",
+          "title": "美國民主黨提AI立法路線圖",
+          "summary": "美國民主黨提出AI監管立法路線圖，引發OpenAI與Anthropic等領頭廠商展開遊說，監管風暴即將來襲。",
+          "takeaway": "監管框架逐步明朗，科技巨頭合規成本與政策遊說影響力將深刻左右產業格局。",
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9BbldqSUZkd2NuWVhRdVhfVGI1UG1HeDJmSy0tNUNQLW1obzZzSzAtbkNiWS1Bb2hqREtYdnJNUklzQWJFemM1YzZ1T2RMVlU?oc=5"
         }
       ]
     }
@@ -95,30 +95,30 @@
   "科技巨頭": {
     "name": "科技巨頭最新資訊",
     "color": "#0F172A",
-    "updated_at": "2026/12/20 07:30",
+    "updated_at": "2026/12/21 07:43",
     "brief": {
-      "headline": "輝達加強晶片流向監管，台積電與Google加速AI佈局",
+      "headline": "科技巨頭積極布局先進製程與AI生態，台積電與輝達動向成市場焦點。",
       "items": [
         {
-          "news_id": "N1",
-          "title": "輝達要求AI雲端商審查晶片下游流向",
-          "summary": "輝達傳出將要求AI雲端服務供應商審核終端租用客戶身分，以掌握晶片實際流向與使用狀況，防範合規與轉租轉售風險。",
-          "takeaway": "AI晶片合規與監管壓力上升，雲端算力轉售門檻將顯著提高。",
-          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBvY2JiVlZ0RGRVaVo5aVpWVzQ3ZE9IaVNJZkhhOVV0MUNBQmFJNlhITi03SzFCejU5Z0tuaXYxNzdkNkJubXd6QkZ0YTNjU2ZYUUhV?oc=5"
-        },
-        {
           "news_id": "N3",
-          "title": "台積電純晶圓代工市占衝七成、營收戰3.8兆",
-          "summary": "台積電在純晶圓代工市占率逼近七成，受惠先進製程龐大需求，市場預估其2025年營收有望突破新台幣3.8兆元大關。",
-          "takeaway": "製程領先優勢鞏固高市占率與定價能力，台積電續居AI浪潮核心贏家。",
-          "url": "https://news.google.com/rss/articles/CBMi4gJBVV95cUxPdHNqdGFMRHFUQnlHbk5vSGFELV9xTmx5dWpmdVhoU0ozOHVzWGJibnJmZXMxa2pjbURrYWNOMGNvaWxkdzQ0Mzc1S21ianNJNXliU29VUWtGMGpOWGV5bFZIaDJtYmc1TWprSVgxZDBKSjF4WEFxdVRXR0xBenBUcmc3d3FBMFVZSzhfQnVPbnB0RXZYbmhfYzRudEpWaWJCTTA2al9mOGEyaHhCRVdTbDlYTWJ4MXJmRGttREMyOXZWa1UyU3pySDZHTGQ0c05nVndDZktDcmdkT2Q0TldWRXRaWnZlNi1SVnRZbXRBTDRnb2s0Mm5XMFVWRlh0RlVxUk02WkFWbmhfQ2NuTm0tX3VCU19wamVTVDFOa05NM0R6TmZtemxOUUZMSDJ4bnFpZk45RmNMdURSQVhqOHFEb1ZBcmpJSkhLTDVWcXBTczViX3l3STJfYVNNdEltR1pzSkE?oc=5"
+          "title": "英特爾Nova Lake擴大釋單台積電2奈米",
+          "summary": "英特爾規劃擴大將下世代 Nova Lake 平台的運算模組委外給台積電，預計採用台積電最先進的 2 奈米製程代工，進一步鞏固台積電在頂尖晶圓代工的霸主地位。",
+          "takeaway": "台積電先進製程技術持續領先，強勢吸引競爭對手英特爾的關鍵高階訂單。",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE92SDFWWmVVXzZfWmh2Mm9rVlQyQ0g4d1otaGdURUZzR1NMbHdJNHBtYWItc0pTSklVN2EtZlgwVkplTGh4SV9GZVFkLVBuci1hVllTc21EUmdFQQ?oc=5"
         },
         {
-          "news_id": "N6",
-          "title": "Google翻譯導入Gemini技術升級即時口譯",
-          "summary": "Google宣布翻譯功能整合Gemini模型，用戶無需添購新耳機硬體即可藉由Gemini Live享受精準流暢的雙向即時口譯服務。",
-          "takeaway": "大模型技術快速下放邊緣應用，加速推動生成式AI在日常消費場景普及。",
-          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBNV2JFUUhJci1hMkdPX1JGck9yclhaQWtkaENKT2hEMmMxd3pQdUlaMkQtYmszRTB0SnoyOGFQSTFQVlAxbkV3dW4xcVJJdzBkYWd5TFdXUjJoTmNWaFl5SGluaGI?oc=5"
+          "news_id": "N2",
+          "title": "專家解密輝達資助客戶購買自家晶片策略",
+          "summary": "市場關注輝達透過投資客戶並提供貸款擔保、幫助客戶籌措資金購買自家晶片的循環商業模式，專家解析此舉旨在加速全球 AI 基礎建設並鞏固生態系。",
+          "takeaway": "輝達透過獨特資本策略綁定客戶，短期雖能擴大營收，但需關注生態系信用風險。",
+          "url": "https://news.google.com/rss/articles/CBMiiwNBVV95cUxQNEpONXE5cUNGT3dUX25FeU5qWTBaeGJhVjE0ekxlVzFYN0ZUR28zWDJwYjZfS0Y5TWtmemVEVTZodEFSQzFnMmIwMkdtdjZ6dmM0OTJRR2ktTXl1bllnb2gyX2tjT05zMXBZX0Y0NFR5T3djM2swQkpnQ0xqazBrNkJILXZCVWJfVWk2cWtYT2JwRUo0N1JfWTNIVU9QUWJxcTNoUGpzbjQxcTRodkRRUXB0X1ZBc0JGY25WcjN3X1pSTG1ockphdlQ1X2J5dWJ3R0hVT3d3REJMSV92Nm1BX2lPNi05aElVX19tTmJnQnlUTGxvbGVQVWpETjhXNUdvbGpmZXlGR2lQODhLeWtlTXV5MC1RWm93Q1NuQXJoeWVtblVDTVhBUWJ4bkdPUFhWWkFFcmlaNF84VHBmYjZLVGNUdDhYczJzQ2RPX1lmNjZGZ0VpQTFRbWs2dkptU2JHMlB2aXhCOEphb3FmX3B6REhkVkJvSXFucGhwbmFwcUlSQko0dTdZTWpwVQ?oc=5"
+        },
+        {
+          "news_id": "N8",
+          "title": "輝達力挺黃仁勳不可替代性回應監管質疑",
+          "summary": "輝達就執行長黃仁勳的領導地位與復職安排回應外界與參議員質疑，強調黃仁勳對公司發展具備不可替代的關鍵價值，為維持公司營運與AI戰略的最佳選擇。",
+          "takeaway": "黃仁勳為輝達AI帝國核心，其領導權與政策監管互動將持續影響公司長遠戰略。",
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE05ZHl6Zjc4c3hpNDItY2pBTTRwLWlGUmF2czFDdjByVEotU0hTNU9JYVRRR1V3UDREOERvd0l5bFIwdWF0aDVtemVZTHNuOGM?oc=5"
         }
       ]
     }
@@ -126,30 +126,30 @@
   "股市趨勢": {
     "name": "股票趨勢分析",
     "color": "#2E7D32",
-    "updated_at": "2026/12/20 07:30",
+    "updated_at": "2026/12/21 07:43",
     "brief": {
-      "headline": "市場震盪築底之際，資金聚焦績優AI硬體與網通族群反彈動能",
+      "headline": "台股迎封關前基本面檢驗期，資金聚焦一線科技與績優供應鏈。",
       "items": [
         {
           "news_id": "N4",
-          "title": "台股築底法人建議鎖定三大主軸搶反彈",
-          "summary": "法人指出台股逐步尋求底部支撐，建議投資人密切留意具基本面支撐與產業前景明確的三大核心族群，逢低分批布局以掌握市場反彈契機。",
-          "takeaway": "短線以跌深反彈看待，中長線聚焦營運能見度高與政策支持題材。",
-          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE01MENSdnJ2TU82b1FHOWlpUWVZVmVudEZpZUJuNzhNS0RPVjhCSzBZazV1TlQyaVl5azFrc2NraXJ6UDkzRzdrVEVBd3NGcm1HOEE0U1BUX2swTHlfc1FxOVgyeWlPdmdwLUVN?oc=5"
+          "title": "盤勢回歸基本面檢驗 聚焦一線科技龍頭",
+          "summary": "法人提醒台股進入農曆年前震盪期，操作切忌追高，應以基本面為主軸，優先鎖定獲利能見度高的一線科技龍頭股，以因應假期前的調節賣壓。",
+          "takeaway": "短線防範長假前資金調節，中長線回歸一線績優電子股布局。",
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5KS19TSjMxV2Z0LUFXdkIxM1E3V2Q4cklRVno4bXBqN0t5TmtoeE9uWmtueG1sZ3YtV1A2Y29FSlFYd2UyNm9yUEtWazQ4SEk?oc=5"
         },
         {
-          "news_id": "N1",
-          "title": "法人點名啟碁與威剛等14檔領軍反攻",
-          "summary": "台股醞釀強彈，法人看好網通廠啟碁、記憶體模組廠威剛等14檔個股，受惠產業庫存去化告終與規格升級，可望成為引領大盤反攻的先鋒部隊。",
-          "takeaway": "網通與記憶體具備週期復甦與升級題材，成法人資金回流首選。",
-          "url": "https://news.google.com/rss/articles/CBMi1AJBVV95cUxQX0RpRkt6NlRMOV9mWkhMZGN5MmNmcE5IdFE0cUp4d28zN0JDRnM2bkwyYlhXdW1UMm5xb2FsV0NPZzNGWXJFTHVGX0Vsb29JQTlld0xkeERxZlJpYzRwY0lBb0VqOEFDT3FkbDVIRElELWhzYmstajA2UTYzNHV2XzNDZlZ3NUpWMS1fT2l2SHowRUFHN3VIZi1lU0Z0MWFVSklfeV9PYzNoLU1fLXNfRUs1MEdIdnhIeUM1NEk5UGtSbW1aNlJFbWh3ZzRmeVBvTmZSWVJJOTRYN2pQNmpTNnhvbWxnWUFpeWpzSVZDSC1mcVdkZHFvWkNZSnpUenE1bVUzVHUwemc5ZnBzRGVWWTBRQUtHRHhnYW93REtnT0FLXzhLOTBPd21DaVp4RWo1WUdQdG1oTzlVX0Q3dnhheE10am5meUJyOEM1UkNyYXVidnl1?oc=5"
+          "news_id": "N3",
+          "title": "指數反彈 法人看好三大供應鏈回溫",
+          "summary": "隨著台股延續反彈走勢，法人點名營運全面回溫的三大關鍵供應鏈，建議投資人逢拉回採取分批布局策略，掌握中長線產業復甦動能。",
+          "takeaway": "聚焦營運進入復甦週期的核心供應鏈，趁震盪逢低分批承接。",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE80S256MXBwQnkyVFJNa1dMMDZmWjZhS0x0VjdKdVp6aVNGRGMwNEdTNXhPMzBkRXNIeVYydWJ3SjNTUFFmdEhpOTFsZU0xbmRaamxfUVlEbzNlQQ?oc=5"
         },
         {
           "news_id": "N8",
-          "title": "大盤爆量震盪法人鎖定緯穎與技嘉",
-          "summary": "台股震盪劇烈且伴隨爆量換手，法人資金逆勢鎖定營收表現亮眼的AI伺服器與網通指標股，包含緯穎、技嘉及智邦，逢回積極承接具業績題材標的。",
-          "takeaway": "AI硬體營收動能扎實，爆量整理後績優龍頭股具備較佳抗跌性。",
-          "url": "https://news.google.com/rss/articles/CBMiuAVBVV95cUxQd0wtZGtoYnBMbGY2MTZuaDlCMGpkRXFIcV9ZLVRxclZtanNpY1MtdnVRalNGSG1GQTEzbkpHclJ5Tkg0bWtWdDZPRTZxSDhBTEVCZzE1TTdzQnJtcXdMdXhsSzFjV1oyeGxReTJrak1Vb3dDcnVkQXgwSWhVUzk2RzcxZVpxM19yVHVvSGE0RXpvRnEzRkxqOEM4cWRVTDlBZ3JZSi1xSW1FaFZLbFlhRkJDdjV5bGRmYzlqSGctQkVIcXBQdWI0N2ZYQUs0azhpMzJ6Mk1OZGd6WW4wb2RFcHhHOHFNQTBEb1pORnNQanVhTi03eXEtRGQtLVo1eXNCQVVWYmVkYW9LYWFlYUpTWktQaUZyckhxS2M2RUpPa0lQYnNYbW5qSkR3U2RIME5SeGJUZkdTRzFsejFwVERVVF8xTm5EdlF3blBhRFpLMFpqME9OR1lkVVN3VUhFMUdSZ09HY01EX21WV3B2QlU5alV0TDV6Ynl5X2tTN1V3V2ZCdEpVZEVLcE1SLXJ4RVA4ajZZWnIxcVJ2cEd3NVNoUjVDY0FsTTBhU1ZZWnBUMTJEWUdqVnJqUTRDcHk2VkM5QzljOGdvRGptVzRLM1lfRjV4UmZ3RG1Sc0RZYnE1N3BTS05JUXlKQUFwcUdUX21lYXVuMk1SUHg0T1FvMWIyQnZUYVZKUkFxNy1iWGNxSnBNRGNVeThPeVQ2VUY5TlpVZ0VQbjlvNzN2V0sya1NraHhmbGltUkhLSmJOUUtGN0w3N3phRmt3Nl80SmFyaWgxZ2VGZWxkMFdvTWo3VlhoTXFTSHRpVHhFVXZkZEgxejhraGJHN2ZqOUx3YWhlQmI3Wm1JVXVzQnMtZ3JWVzBiMWNRZXlWY04zZWUtVVlnRjFvNDN1Yzl4Q1VEZ2ZxVnBWeDNKcHJsVUQ?oc=5"
+          "title": "三大法人買超回流 鴻海啟碁中鋼受青睞",
+          "summary": "三大法人最新買超標的浮現，資金積極敲進AI與組裝龍頭鴻海、網通廠啟碁及原物料權值股中鋼，呈現多元產業輪動布局跡象。",
+          "takeaway": "資金流向兼顧AI權值、網通與低基期傳產龍頭，留意輪動節奏。",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPM0FBeExpOEdhRUtWRjRBeE9pMVNOODg5T2dDQWsxM19nZFlGX3pOalQtWGZVYVJIRDBSVTJoVkduODZ0ZFNGMjFma1ZlWmJDcG1oN3hqZlJRaGhUX3dxUWllVE9HYjE2dzcwT2pGUUlyNHRUbjhWTU42LTg1Y0FhWWdxTC1uVkll?oc=5"
         }
       ]
     }
