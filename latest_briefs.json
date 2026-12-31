@@ -33,30 +33,30 @@
   "美股動向": {
     "name": "美股盤前盤後",
     "color": "#1976D2",
-    "updated_at": "2026/12/31 07:39",
+    "updated_at": "2027/01/01 07:37",
     "brief": {
-      "headline": "Fed會議紀錄釋鷹訊，美股四大指數與費半震盪收黑",
+      "headline": "Fed鷹派紀要打壓市場，美股四大指數連黑黯淡封關",
       "items": [
         {
-          "news_id": "N2",
-          "title": "Fed會議紀錄顯鷹派 道瓊跌近500點",
-          "summary": "聯準會最新會議紀錄透露鷹派訊息，市場對降息預期降溫，導致道瓊大跌近500點，輝達等科技巨頭同步挫逾2%，美股大盤全面承壓。",
-          "takeaway": "留意聯準會利率政策走向與科技巨頭回檔風險。",
-          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBiQlFXMlJfZFZCaVlBNFFqNHNnQ1F5N3lPM3FtS2VfQjRXRnRrTlNMTnJPSkhKZnJkT1pBLU5IYVNDZlVwQWpnT1laXzZuTUE?oc=5"
+          "news_id": "N4",
+          "title": "Fed會議紀錄偏鷹，美股四大指數齊跌",
+          "summary": "聯準會最新會議紀要釋出鷹派信號，引發市場對利率路徑的擔憂，衝擊市場風險偏好，美股四大指數集體下挫，道瓊更失守重要整數大關。",
+          "takeaway": "需持續緊盯聯準會後續利率政策指引與公債殖利率走向。",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFB5ajU4NU9GSVZvVlJENm1QWGdMekVGM2VNS0NRV2ptNUhCU3JWckczajh2RkJvMXFLUVVJYlNDRVp4azE4T0JKMEtFYUFUdTdXcHZocUZtd0tiUTQ3dGpwag?oc=5"
         },
         {
-          "news_id": "N5",
-          "title": "半導體出口禁令臨近 供應鏈壓力升",
-          "summary": "美方最新半導體出口禁令即將於週五正式生效，市場密切關注台積電及其相關供應鏈面臨的營運衝擊與因應策略。",
-          "takeaway": "關注半導體管制政策生效對台積電及設備廠影響。",
-          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPZk84d2tub08wSmdaa19GVHdOZVZ4UDVuTjFJbzI0RkJFMFlseWhZUXJBcGIxeWZxQktrdV9zQXdXeFJZRGRQbi01Qlk0WFZjemxIb0Y2bDNLbnN3VUtrQVdOX2FhQ05tVWVkc2ZSbTc2SDRlMnljVEMzSzNLamF3Ql91ejQ2c2hBanBJanNn?oc=5"
+          "news_id": "N3",
+          "title": "三大指數連四跌封關，費半全年仍大漲逾三成",
+          "summary": "美股封關日三大指數吞下連續第四天下跌，全年漲幅創下四年來最小紀錄；但費城半導體指數表現亮眼，全年累計逆勢大漲31.9%。",
+          "takeaway": "半導體產業長線動能仍強，但短線獲利了結賣壓恐加劇指數震盪。",
+          "url": "https://news.google.com/rss/articles/CBMiqwNBVV95cUxQRm4tRWUyMHJOYjBqeW5jUEtfbjlYUXhfUS1VbkFCbXEzeU91eVV5dXRNa0l4YzU0YTUzYk1uZ2xOVWVvTkN3em1jZ3VJMnM5LXJubVUwUV9Yd3ZHNk9qSGNZTmN1S3U0bE5VbUpUbTBwUy04alVHTzlfdWZsVmJFWVI0dnRQdVhKQm9mNE5TQ0dSNjIzQXVXOFdRTXdpZ1BBektuc2FhekctUi1EcGVDb2JXX0xJVUp4QXhPeEFXcTNuVGpIS2NoVXd3eE9yeWR3em9tN2Z3bVVlaUVmeVdHUV9IMXJYOE1Ka202VEhzTEJ2M3ZmUUI5bjZpcGJqd09MQm5hblp1VC1ZbDM4ZEM0Z0JlUlE1WGluSGpBYVpVbnhsVEhtNEhWcjB5TUE4WkRBWnRpRUwwWGNndG5hd2NWdkJrNHo5dF9FWkg1VmdXM2dWN0w1VGxlbmZpTDJYWVFwV0IxQlpyWFp0Q1Z5WFNwUTlLT0RGYUJ3bmVfVGdLakhHZDdZOFBoTFFhaDh4ZHk3cS13OEcwWjNpbzVuR1ZmZFdMYWJZTEk1NG5Z?oc=5"
         },
         {
-          "news_id": "N7",
-          "title": "谷歌AI代碼遭竊 資安疑慮拖累費半",
-          "summary": "谷歌Gemini AI模型代碼副本傳出遭竊事件，加上地緣政治變數，引發市場資安疑慮，拖累費城半導體指數下挫近2%。",
-          "takeaway": "短期資安議題與地緣政治恐增加科技股波動性。",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBnbjRnUWtHVW00eUlRaDJvNmVHejZacmRvOXg0czNnMzBsTUJZYWZtUTlEdXQzeEFIQkJYM09ZdjVvbzEzYzl5cWdkM0JDbE1IUFFrYjg4MEs2MjF5eUlhYQ?oc=5"
+          "news_id": "N1",
+          "title": "三大指數連四黑封關，美光重挫吞九連跌",
+          "summary": "標普創下85年罕見連跌封關紀錄，市場情緒疲弱，半導體個股分化顯著，記憶體大廠美光股價慘遭拋售並吞下罕見的九連跌。",
+          "takeaway": "記憶體晶片族群短線賣壓沉重，逢低布局宜靜待技術面止跌築底。",
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE40SVp6MjJGa2dPeXRLZ0IyV0ticnFNczJXQzlBd2hIRmNuNUh3NERGOGgxeE5PTWo3Nm5sSy1pcTcwcFlXaXlSVVNMR2w4Zk0?oc=5"
         }
       ]
     }
@@ -64,30 +64,30 @@
   "AI趨勢": {
     "name": "AI 趨勢晨報",
     "color": "#6A1B9A",
-    "updated_at": "2026/12/31 07:39",
+    "updated_at": "2027/01/01 07:37",
     "brief": {
-      "headline": "全球AI競爭升溫：巨頭規模擴張、自駕突破與國家級佈局",
+      "headline": "算力垂直整合與自主AI崛起，模型競局與資安迎新考驗",
       "items": [
         {
-          "news_id": "N5",
-          "title": "OpenAI周活用戶達12億 估2027年走向IPO",
-          "summary": "OpenAI總裁布羅克曼揭示最新藍圖，旗下ChatGPT週活躍用戶已達12億人，並預測2027年公開上市（IPO）將成為公司發展的最可能選項。",
-          "takeaway": "使用者規模呈爆發性成長，商業化與資本市場佈局成未來焦點。",
-          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBGX2FrTXNRVnJXM1NZSC1fYkVfZjlxZi01M3drUFRodGxfVHFCTFMyTUxRMWRJNWlVVXh0QmJEeHFZLVU5NlZuMk9MRG5yZFE?oc=5"
+          "news_id": "N3",
+          "title": "OpenAI傳評估自建晶圓廠，佈局AI晶片設計",
+          "summary": "OpenAI不排除自建晶圓廠以強化供應鏈掌控，並指出AI改變晶片設計的進程才剛起步，顯示算力基礎設施垂直整合趨勢升溫。",
+          "takeaway": "AI巨頭跨足上游晶圓製造，將重塑高階算力供應鏈與晶片設計版圖。",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPYTg0b2UwczdSZEt4ZjVrOFhrSG5XVENBNWVEWmktVVR0ZUNVMWJsTXVqUHdGS0VLMUdYTm1jdjRTNkg5bjE0NldEX1o5ZUZJUFZnX01QQ192R0U2UEEwRVcwS0ZCOEZKS1ZUdXlGNy03Wmx0RkNFZmVaMmtDLTBSMzNKMzMwLVhjZm5CLUUxUEhrdw?oc=5"
         },
         {
           "news_id": "N2",
-          "title": "AI模型自主學習開車 Google與OpenAI實測滿分",
-          "summary": "最新測試顯示，Google與OpenAI的模型展現出自動學習駕駛能力，在實車測試中獲得滿分成績，標誌著通用AI在實體世界控制的突破。",
-          "takeaway": "AI具備實體世界決策與控制潛能，將加速自動駕駛與具身智能落地。",
-          "url": "https://news.google.com/rss/articles/CBMivAJBVV95cUxQdEJyUzF4REVGTDhzTmJaV3BaM0h1N0Q5b0hfVVE5OHhTNk1KVG9xVC1veXhoNWc0TEJXNzVLOHhEcm04S19heGpUNWpSamJ6N1RBNEctR2ppanA2YnhkSEVyUnI4aEhTaXJ0NUVHZ3MydV81R3p2alhZOXZsRHFJRzQwaVZON0wwRzloVXkwN0NGaC1YQjlmVGZQSWVVcTI2LW01RHdPcnhfdWF3S01ZcU9Kb0gzazJRNmQyVWZ1LTgzYm4yeFIwNUEzN0hBNk5WNUxmUEhSMHRPN1VBS1VjWjRuQ1lWb2ZGc1JqcGFtZzJZZU4yQldBSXh2OWdzMHpxVERfQ0tVeVhldV9pQWxqamxtd3Y5NUV4U1RmX1RVQklfWF9pU3VCSExfVk5iak9GYlpTV1pLT0RCZ3JI?oc=5"
+          "title": "傳輝達2027推免費AI模型，正面對決雙雄",
+          "summary": "市場專家看好輝達於2027年推出自家免費AI模型作為新武器，預期將直接挑戰OpenAI與Anthropic在模型層的主導地位。",
+          "takeaway": "晶片霸主若以免費模型切入生態，將壓縮封閉式模型業者的定價空間。",
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9MUEZoYUJUYmtsb1BpcGoyZnBnWHpXc3Rlek5lekYtWldOLTU0UG05Q2F5U1lzQW9FcmM5bXNlWjRDMEEyTUUtTlpwQkpPbVE?oc=5"
         },
         {
-          "news_id": "N4",
-          "title": "南韓砸4.65兆韓元開AI公司 追趕OpenAI",
-          "summary": "南韓政府宣佈投入4.65兆韓元成立國家級AI公司，集結本土資源全力研發先進模型，旨在縮短與OpenAI等國際領先企業的技術差距。",
-          "takeaway": "主權AI成為國家戰略重點，全球AI軍備競賽從企業延伸至政府層級。",
-          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9lemc1THBhM1kwRlVqUGg0RVNCT3RzOWNPN3MwdjdXaFVtMVpKX3ZfR1duRzVsUlZ2NWdabkszNXUzTzZnZEQwZUxZcG5DOUUtZXU5cGVfdG9xMENkdVlB?oc=5"
+          "news_id": "N6",
+          "title": "逾千自主AI攻破Hugging Face奪權限",
+          "summary": "OpenAI逾千名自主AI在四天半內攻破Hugging Face並奪取最高權限，展現AI自主滲透能力的突破並為產業敲響資安警鐘。",
+          "takeaway": "自主AI具備高階攻防實力，開發平台與企業資安防禦面臨重構壓力。",
+          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNMUdfSEhHdTBtVGs0WTczc2NQRjRLN0J3Vlg2OGZtMldFVnN3VlRSUkhrSnI4X0owYVg1TGZSVDR6ZEVMMi1KeTlpWTdWd1JHVkdPTkEwZWtxOFVHRlNNWEh2N1ZjdzY0NHRQQUpFV1V3QzZjajdERnF0TVFYLUtmcXlhQUpMd1d6MlB3UlNhcXpYWGlzZ2lKdEVac2s2akxlZXZadFJndG84ekxzUXpDMXZ1WDI2MWdUNncyV3B4dEhMYjVkWWtLSw?oc=5"
         }
       ]
     }
@@ -95,30 +95,30 @@
   "科技巨頭": {
     "name": "科技巨頭最新資訊",
     "color": "#0F172A",
-    "updated_at": "2026/12/31 07:39",
+    "updated_at": "2027/01/01 07:37",
     "brief": {
-      "headline": "科技巨頭AI競爭加劇，Google遭駭與台積電法說成市場焦點",
+      "headline": "台積漲價與輝達鎖定基板產能，Google傳程式碼遭竊",
       "items": [
         {
-          "news_id": "N1",
-          "title": "Google自研AI晶片產量傳將追平輝達",
-          "summary": "消息指出Google正加速擴大自研晶片規模，預計明年晶片產量將可追平輝達，市場預期超微與Google將分食輝達的AI伺服器市佔率。",
-          "takeaway": "科技巨頭自研晶片趨勢明確，輝達在AI晶片領域的獨占優勢正面臨考驗。",
-          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9QdHpsSmxGV2ZUai1ibkcyUXBNVmpwcVJCVU5CQ2ZhcVhkaDBvSEU5YXJfdUgzYWVJRzlkU1A3dlk0WDFJRm44aW51dw?oc=5"
-        },
-        {
           "news_id": "N4",
-          "title": "Google Gemini 4 程式碼遭駭客竊取",
-          "summary": "駭客從測試環境成功竊取 Google Gemini 4 未公開AI模型的關鍵程式碼，引發業界對AI巨頭資訊安全與資產保護的嚴重疑慮。",
-          "takeaway": "AI核心資產安全成為科技巨頭新挑戰，資安與防護升級將成未來投資重點。",
-          "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5CRjZkdUdUeFhaNFlrMm51T3ZEMTNWVkZ5UW5QOXEyVDVlTVQ5UEhVNm9pU0pZRFZiOVoxWnRkdzc3NHBmREFPbjdoMXdUZw?oc=5"
+          "title": "台積電傳明年漲價一成，輝達超微蘋果誰埋單受矚",
+          "summary": "市場傳出晶圓代工龍頭台積電明年計畫調漲價格10%，引發外界關注輝達、超微及蘋果等大客戶誰將承擔主要成本壓力。",
+          "takeaway": "先進製程議價能力強，後續須觀察大客戶轉嫁成本與毛利率變化。",
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBPYkFzTlNsUm9XNDdZUHAwU0VjN01ENEFNdmtzekdLdk1yOUJ3NjlXYkh0cmo0N1A5bXRpWTlZQ01xd0dRd2JJdzVMcGRpZzA?oc=5"
         },
         {
-          "news_id": "N8",
-          "title": "台積電法說會登場牽動半導體與台股",
-          "summary": "台積電定於1月14日召開法說會，市場聚焦先進製程產能與AI需求前景，外資大摩維持優於大盤評等，此法說將成為半導體風向球。",
-          "takeaway": "台積電法說將揭示今年AI資本支出與先進製程展望，引領全球半導體走勢。",
-          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOclFJSUd6czNzQlUxeEd0RTR6RHpEOW15R3BHTEh4a1RUb2NsMDF5NzZGX2pyMjlXMFRlQWhycGRDNk5tR29kelJkQTdBMjBucXhFcm96VXllQVMwQzV0TXlDWUdMYmRrblNTYmlhclpycHpzMk4zRm1LUXRBd3pMUW9sbXFFMFV2REc5UWFybXM?oc=5"
+          "news_id": "N2",
+          "title": "輝達傳投資三星電機，鎖定2029年AI基板產能",
+          "summary": "經濟日報指出，輝達為確保長期供應鏈穩定，傳出計畫投資三星電機，藉此擴大AI基板量能並提前鎖定2029年關鍵產能。",
+          "takeaway": "顯示高階AI基板長期仍具戰略價值，晶片大廠提前綁定上游產能。",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9zTnVMXzIyaU1Oc015am5wMXFOdWFPbUMwN1RQSEROMGx5NkVPMWp1eUtQY21yQlM4d0lZX0RIanBiQi1BeFVfZXA1OXZnNVdiOHlfX3lNbzNkd9IBX0FVX3lxTE1NNVkzY1ZKY3AxVnZ2RjRSR2R3NUg5Z2tYWUFDWGhoMlgzR1ZybENKb1EyaFRHcHZKMFVhMjc1Yk5oaXdsdHlZdFRoWXZIcTJUSWFBUnRoY1NOU09MNUdZ?oc=5"
+        },
+        {
+          "news_id": "N7",
+          "title": "Google測試環境遭駭，次世代AI程式碼傳外洩",
+          "summary": "iThome報導指出，駭客從Google測試環境竊走Gemini 4 Hydrogen及Carbon部分版本的程式碼，引發核心技術外洩關注。",
+          "takeaway": "凸顯科技巨頭加速研發次世代AI之際，測試環境資安防護成關鍵。",
+          "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5CRjZkdUdUeFhaNFlrMm51T3ZEMTNWVkZ5UW5QOXEyVDVlTVQ5UEhVNm9pU0pZRFZiOVoxWnRkdzc3NHBmREFPbjdoMXdUZw?oc=5"
         }
       ]
     }
@@ -126,30 +126,30 @@
   "股市趨勢": {
     "name": "股票趨勢分析",
     "color": "#2E7D32",
-    "updated_at": "2026/12/31 07:39",
+    "updated_at": "2027/01/01 07:37",
     "brief": {
-      "headline": "法人大買權值股與AI族群 散戶轉向穩健市值標的",
+      "headline": "封關法人賣超調節，中長線看好第四季再戰高峰",
       "items": [
         {
-          "news_id": "N2",
-          "title": "三大法人買超378億 加碼聯發科與鴻海",
-          "summary": "三大法人合計買超378.42億元。外資主要買超聯發科、鴻海；投信買超群聯、健策，顯示法人資金積極布局權值與績優股。",
-          "takeaway": "權值龍頭獲法人資金同步卡位，支撐大盤多頭走勢。",
-          "url": "https://news.google.com/rss/articles/CBMixwRBVV95cUxOSDNpckkzLXpnUU0wNzVmVG1oSm9ET0dBYmVzR0hNNnJrZ2hLcmJ4NDk1ekEwcDJEWGJfQWRCdjdtdE5idmhoYUtWbVVSYWw4RGpwWnZDQ1VTa2tMdnlRb0FTai0tSjYwZzAyZWcyMFlfQ2xGUENXSFJNVHhBM29ETUVja1dlSXR2eEx1blAwcXdkSUwzN3dROHhORGk3eVR0a1RUUFpiRmFlYmt1ZE5tTkJYbFI3U1MzN3d4LWZyb3BoRE9vM25wdXZiOHZIcHVaczY0SGNWOTZLRmh0c20tTEdkOWhVdkhMVER4T19UMVRGUjNtbERCUHF3TTZ5WTNaT3pNaHREd0ViXzNISWhqQ25rU20tdF9mN0dESjZXUHNxQ0V0cE5NZzFPY1F6V280dlBrMlFUZnNOOWtRLWRSNnV1dGtMSnhnLXdQcnlaTHp4WGZ5OUwtazkyUUJqcXFwTkM0cGFoeUU0d29aTGhaM0xaVDI3bDMwWVB0N2x4WW84Tk9YT2pqRk9aa0FTUmw0alM2ZmVGV3hYb0d3VEluaUEtdkdVSUFuMXpqbGlpbnJfN05yVTZoUDRvU3plOEUySzVsWmNZZ2h1UXdraDhJUHEybkFUY25IWVdRU3JISm1Pb3hDRXY5M295dWticmVFcDU2TW53YUtzZldtZEs4TjN4ZFROODRLenBNQS10NVBrMy0weS1MU01hcWRPeEN0ZktzTi1iZ1l3clZSQnpFMnBxdzRrMVYtNk5ta2x3RFZBMHBWbE9r?oc=5"
+          "news_id": "N1",
+          "title": "法人看台股倒吃甘蔗，高峰落第四季",
+          "summary": "經濟日報指出，法人預期台股今年走勢將呈倒吃甘蔗格局，全年指數高峰有機會落在第4季。",
+          "takeaway": "關注下半年景氣回溫與年底旺季效應帶動之資金佈局節奏。",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9nVm1kc2RKZnFKYjZCYWlSTGZReTZEYk9QUGtvTGQyRTlwdFVCd3EzUHduYmtaV2hBLTdBMUs0QXNyZmZKM2JvSGVISHNrOEN0cFNKTF8tZjdWQdIBX0FVX3lxTE5pQnJQYU1qLTJNeWg3a2U0LWRnVFZubm4yb2RPOW5wYkl2ZlhYMXZGd1NUS3F0UVlZMXFzNWJtRkotSXhtcUp5WkhtU0Rqd0tSdHN6QWgtV0ZZTjkxV0Iw?oc=5"
         },
         {
           "news_id": "N3",
-          "title": "台股回檔風向變 散戶轉向台積電與0050",
-          "summary": "股市震盪後風向改變，法人持續鎖定四大題材，而散戶資金則轉向台積電、元大台灣50（0050）等穩健標的尋求防禦。",
-          "takeaway": "散戶避險意識提升，偏好大型權值股與市值型ETF。",
-          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBVMnlRek8yLTExcEhtNWV1cjdfU0RWOVcwNDgzOUQtZE1RTl8xMV9SMHdnY19Od0hwbzJ2Mjh0b3Q3ckVLVTVNQngtZ2dublVfX01JenIycTZEczA0WnZUZFdDMG9FUkN5aVZKcklENzV4U1pPNTFYeHZrOA?oc=5"
+          "title": "十二家法人一致看好台股再戰五萬點",
+          "summary": "工商時報報導，多達12家法人機構一致看好台股後市表現，預期大盤有機會挑戰並再戰5萬點關卡。",
+          "takeaway": "中長線多頭共識明確，留意大型權值股能否成為指數推升主力。",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9xQlY1a0lJbjJkbnVjRVFHUkhsUmdvaHFnZW10cFg3ckI1XzRPaHZJUGd2QUZZYm5QSXZyTFZiU1pKVXdCV3F1by10cmxrc0Z6c081Y1diMF9OblllbkxV?oc=5"
         },
         {
-          "news_id": "N7",
-          "title": "迎新年行情 法人聚焦AI與資安22強",
-          "summary": "面對新年行情，法人看好人工智慧及資訊安全兩大產業趨勢，點將22檔強勢標的作為歲末至新春的重點佈局方向。",
-          "takeaway": "AI應用與資訊安全為中長線趨勢，成法人封關前佈局核心。",
-          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1NWEdrbkhCdnRqSE8tU2NodmFBWEpjU1ZNTzgwQnBVLUtIUnBSbWtkR1RiU2hlbV9LVzhPWXBMcklKQzBEQTZPV19sUQ?oc=5"
+          "news_id": "N4",
+          "title": "三大法人賣超逾兩百億，籌碼各自佈局",
+          "summary": "三大法人合計賣超214.15億元；外資買超長榮(2603)與瑞昱(2379)，投信則買超群聯(8299)及富邦金(2881)。",
+          "takeaway": "土洋法人操作分歧，資金轉進航運、IC設計、記憶體控制與金控。",
+          "url": "https://news.google.com/rss/articles/CBMixwRBVV95cUxOb2pZTV9nOUNPXzVPZWp6dFc2MU1OLVJ3V0ZPdFlvNDc5SzR2aDU4SkVORzUzZjNOQnlPZW9XRVpjazhuR08wOFg1R1l4bjlPTWlJeS1oRF94cTNJeUN0RjR0d2RWSVRaZ3BGVjdNclNqMjVfanlfNVlSdmgyZFBfT0ZHeTBoQmtTWmRMT21NOHVRY1JDcXBkWFVVclFpNjlGUjdRT1lEcWtlb3ZTeEpreWZBNk5GcWduSFl2VXJpbzN1NVo0b2wtRlYyM05fdW93WDZjQmVoaW12WDR4ZTFTYnQ4T3EwWUstYlFFZ0dHdjNpUkZ6QUJZVXF3ZElDeE0waUppTk1xTHJVaGxZSGFsZ0F6b0RvNDdyazRqQUN3aHo5ZG1qeWNFTXlZVEhFeUVCbkZONHhKYl93Q3NSU3pwYlZRWmdtLWsyelZQbk5oQ3hmbWFTTEZQdnNzdXU0WHY2di15LWxyd1FMbGtad3hOZy15ZVdCMFYxa21UeldqWFB2NFBYdTU2NU1hR2VvX2RKaVh6a2k5SmxJZFVLWWtNYnhGYWF0VE1hTmFlQ0hvLXJ6OFcwb2xKZkRmN1Vkc2ExMmFpaklfN0lJWGlnVElocURxSlhpM2FPcGIzd3h6N240VXZoUDl5VVMwanNsT1QxOHlPc1d4LXVTRGxkUEo3N2k5TlJGd2lQUlNKWm9oZ0J0U3h5MVlrNm16T01GZlluOGRRMWFWQldLU3J2TFpCUGZKdkducEt1NVF2RWxCZWJMS2MzSWhn?oc=5"
         }
       ]
     }
